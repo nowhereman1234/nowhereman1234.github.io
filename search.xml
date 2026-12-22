@@ -1,6 +1,34 @@
 <?xml version="1.0" encoding="utf-8"?>
 <search>
   <entry>
+    <title>数分笔记 · 第十七章 含参变量的积分</title>
+    <url>/2026/12/21/analysis-17-integrals-with-parameters/</url>
+    <content><![CDATA[<h2 id="含参变量的积分">含参变量的积分</h2>
+<h3 id="定义与定理">定义与定理</h3>
+<p><strong>定义</strong>　设函数 <eq> f(x,y) </eq> 在矩形 <eq> [a,b;c,d] </eq>（即 <eq> a\le x\le b,\ c\le y\le d </eq>）上连续。如果把 <eq> y </eq> 固定为 <eq> [c,d] </eq> 上的一点 <eq> y_0 </eq>，函数 <eq> f(x,y_0) </eq> 就成为一个变量 <eq> x </eq> 的函数了。若这个函数在 <eq> [a,b] </eq> 上可积，则 <eq> \int_a^b f(x,y_0)\,\mathrm{d}x </eq> 就是一个唯一确定的数，这个数当然与 <eq> y_0 </eq> 有关。当 <eq> y </eq> 在 <eq> [c,d] </eq> 上变动时，所得到的积分值一般说来是不同的，记为</p>
+<section><eqn> I(y)=\int_a^b f(x,y)\,\mathrm{d}x, </eqn></section><p>它是 <eq> y </eq> 的函数，定义域为 <eq> [c,d] </eq>。称积分 <eq> \int_a^b f(x,y)\,\mathrm{d}x </eq> 为含参变量的积分，参变量是 <eq> y </eq>。</p>
+<h3 id="例题">例题</h3>
+<p><strong>例 1</strong>　设 <eq> F(y)=\int_y^{y^2}\dfrac{\sin yx}{x}\,\mathrm{d}x </eq>，求 <eq> F&#x27;(y) </eq>。</p>
+<p><strong>解</strong>　容易知道定理 4 的条件是满足的，应用定理 4，有</p>
+<section><eqn> F&#x27;(y)=\int_y^{y^2}\cos yx\,\mathrm{d}x+2y\cdot\frac{\sin y^3}{y^2}-1\cdot\frac{\sin y^2}{y} </eqn></section><section><eqn> =\left.\frac{\sin yx}{y}\right|_y^{y^2}+\frac{2\sin y^3}{y}-\frac{\sin y^2}{y}=\frac{3\sin y^3-2\sin y^2}{y}. </eqn></section><p><strong>例 2</strong>　求 <eq> I(\theta)=\int_0^\pi\ln(1+\theta\cos x)\,\mathrm{d}x </eq>，其中 <eq> |\theta|&lt;1 </eq>。</p>
+<p><strong>解</strong>　利用积分号下求导数来求这个积分。对 <eq> |\theta|&lt;1 </eq> 中任一定值 <eq> \theta </eq>，一定存在 <eq> b </eq>，使 <eq> |\theta|\le b&lt;1 </eq>。这时 <eq> f(x,\theta) </eq> 和 <eq> f_\theta(x,\theta) </eq> 是 <eq> 0\le x\le\pi </eq>，<eq> -b\le\theta\le b </eq> 上的连续函数，利用定理 2，有</p>
+<section><eqn> I&#x27;(\theta)=\int_0^\pi\frac{\cos x}{1+\theta\cos x}\,\mathrm{d}x=\frac{1}{\theta}\int_0^\pi\left(1-\frac{1}{1+\theta\cos x}\right)\mathrm{d}x </eqn></section><section><eqn> =\frac{\pi}{\theta}-\frac{1}{\theta}\int_0^\pi\frac{\mathrm{d}x}{1+\theta\cos x}, </eqn></section><p>对最后一个积分，作代换 <eq> t=\tan\dfrac{x}{2} </eq>，求得一个原函数</p>
+<section><eqn> \int\frac{\mathrm{d}x}{1+\theta\cos x}=\int\frac{\dfrac{2}{1+t^2}\,\mathrm{d}t}{1+\theta\dfrac{1-t^2}{1+t^2}}=\int\frac{2\,\mathrm{d}t}{(1+\theta)+(1-\theta)t^2} </eqn></section><section><eqn> =\frac{2}{\sqrt{1-\theta^2}}\arctan\left(\sqrt{\frac{1-\theta}{1+\theta}}\tan\frac{x}{2}\right), </eqn></section><p>所以</p>
+<section><eqn> I&#x27;(\theta)=\frac{\pi}{\theta}-\frac{2}{\theta\sqrt{1-\theta^2}}\cdot\frac{\pi}{2}=\pi\left(\frac{1}{\theta}-\frac{1}{\theta\sqrt{1-\theta^2}}\right), </eqn></section><p>这个结论对于 <eq> -1&lt;\theta&lt;1 </eq> 中一切 <eq> \theta </eq> 是成立的。</p>
+<p>再对 <eq> \theta </eq> 积分，得</p>
+<section><eqn> I(\theta)=\pi\left(\ln\theta+\ln\frac{1+\sqrt{1-\theta^2}}{\theta}\right)+C=\pi\ln(1+\sqrt{1-\theta^2})+C, </eqn></section><p>现在再来确定常数 <eq> C </eq>。由原来的定义知 <eq> I(0)=0 </eq>，于是由上面的式子得</p>
+<section><eqn> C=-\pi\ln 2=\pi\ln\frac{1}{2}, </eqn></section><p>最后得</p>
+<section><eqn> I(\theta)=\pi\ln\frac{1+\sqrt{1-\theta^2}}{2}. </eqn></section><p><strong>例 3</strong>　求 <eq> I=\int_0^1\dfrac{x^b-x^a}{\ln x}\,\mathrm{d}x </eq>（<eq> a&gt;0,b&gt;0 </eq>）。</p>
+<p><strong>解</strong>　已经知道</p>
+<section><eqn> \int_a^b x^y\,\mathrm{d}y=\frac{x^b-x^a}{\ln x}, </eqn></section><p>所以</p>
+<section><eqn> I=\int_0^1\mathrm{d}x\int_a^b x^y\,\mathrm{d}y, </eqn></section><p>变换积分顺序得（定理 5 的条件是满足的）</p>
+<section><eqn> I=\int_a^b\mathrm{d}y\int_0^1 x^y\,\mathrm{d}x=\int_a^b\frac{1}{1+y}\,\mathrm{d}y=\ln\frac{1+b}{1+a}. </eqn></section>]]></content>
+      <categories>
+        <category>Mathematics</category>
+        <category>数学分析</category>
+      </categories>
+  </entry>
+  <entry>
     <title>数分笔记 · 第十一章 函数项级数与幂级数</title>
     <url>/2026/11/01/analysis-11-series-of-functions/</url>
     <content><![CDATA[<h2 id="§1-函数项级数的一致收敛">§1 函数项级数的一致收敛</h2>
@@ -191,6 +219,18 @@
       </categories>
   </entry>
   <entry>
+    <title>龙利鱼和甲鱼粥</title>
+    <url>/2026/10/03/basa-and-turtle-congee/</url>
+    <content><![CDATA[<p>二食堂的孜然龙利鱼感觉是深圳蛇口甲鱼粥的下位替代。龙利鱼是配上小米粥，甲鱼粥是配上炸豆腐，都是一个炸的配上粥蘸着吃，且都有味道，不过一个主要在炸的东西上，一个主要在粥上。龙利鱼配小米粥刚开始几口特别好吃，吃饱了后就感觉腻了，而炸豆腐配甲鱼粥就算肚子饱了，嘴巴还是想吃，所以龙利鱼是甲鱼粥的下位替代。但这龙利鱼可能不是真的龙利鱼，毕竟半盘也就不到10块。</p>
+]]></content>
+      <categories>
+        <category>Life</category>
+      </categories>
+      <tags>
+        <tag>Musings</tag>
+      </tags>
+  </entry>
+  <entry>
     <title>数分笔记 · 第十章 反常积分</title>
     <url>/2026/11/01/analysis-10-improper-integrals/</url>
     <content><![CDATA[<h2 id="§1-无穷限的反常积分">§1 无穷限的反常积分</h2>
@@ -365,34 +405,6 @@
 &amp;=\lim_{\eta\to 0}\left[\ln(c-x)\Big|_a^{c-\eta}+\ln(x-c)\Big|_{c+\eta}^b\right]\\
 &amp;=\ln\frac{b-c}{c-a}.
 \end{aligned} </eqn></section>]]></content>
-      <categories>
-        <category>Mathematics</category>
-        <category>数学分析</category>
-      </categories>
-  </entry>
-  <entry>
-    <title>数分笔记 · 第十七章 含参变量的积分</title>
-    <url>/2026/12/21/analysis-17-integrals-with-parameters/</url>
-    <content><![CDATA[<h2 id="含参变量的积分">含参变量的积分</h2>
-<h3 id="定义与定理">定义与定理</h3>
-<p><strong>定义</strong>　设函数 <eq> f(x,y) </eq> 在矩形 <eq> [a,b;c,d] </eq>（即 <eq> a\le x\le b,\ c\le y\le d </eq>）上连续。如果把 <eq> y </eq> 固定为 <eq> [c,d] </eq> 上的一点 <eq> y_0 </eq>，函数 <eq> f(x,y_0) </eq> 就成为一个变量 <eq> x </eq> 的函数了。若这个函数在 <eq> [a,b] </eq> 上可积，则 <eq> \int_a^b f(x,y_0)\,\mathrm{d}x </eq> 就是一个唯一确定的数，这个数当然与 <eq> y_0 </eq> 有关。当 <eq> y </eq> 在 <eq> [c,d] </eq> 上变动时，所得到的积分值一般说来是不同的，记为</p>
-<section><eqn> I(y)=\int_a^b f(x,y)\,\mathrm{d}x, </eqn></section><p>它是 <eq> y </eq> 的函数，定义域为 <eq> [c,d] </eq>。称积分 <eq> \int_a^b f(x,y)\,\mathrm{d}x </eq> 为含参变量的积分，参变量是 <eq> y </eq>。</p>
-<h3 id="例题">例题</h3>
-<p><strong>例 1</strong>　设 <eq> F(y)=\int_y^{y^2}\dfrac{\sin yx}{x}\,\mathrm{d}x </eq>，求 <eq> F&#x27;(y) </eq>。</p>
-<p><strong>解</strong>　容易知道定理 4 的条件是满足的，应用定理 4，有</p>
-<section><eqn> F&#x27;(y)=\int_y^{y^2}\cos yx\,\mathrm{d}x+2y\cdot\frac{\sin y^3}{y^2}-1\cdot\frac{\sin y^2}{y} </eqn></section><section><eqn> =\left.\frac{\sin yx}{y}\right|_y^{y^2}+\frac{2\sin y^3}{y}-\frac{\sin y^2}{y}=\frac{3\sin y^3-2\sin y^2}{y}. </eqn></section><p><strong>例 2</strong>　求 <eq> I(\theta)=\int_0^\pi\ln(1+\theta\cos x)\,\mathrm{d}x </eq>，其中 <eq> |\theta|&lt;1 </eq>。</p>
-<p><strong>解</strong>　利用积分号下求导数来求这个积分。对 <eq> |\theta|&lt;1 </eq> 中任一定值 <eq> \theta </eq>，一定存在 <eq> b </eq>，使 <eq> |\theta|\le b&lt;1 </eq>。这时 <eq> f(x,\theta) </eq> 和 <eq> f_\theta(x,\theta) </eq> 是 <eq> 0\le x\le\pi </eq>，<eq> -b\le\theta\le b </eq> 上的连续函数，利用定理 2，有</p>
-<section><eqn> I&#x27;(\theta)=\int_0^\pi\frac{\cos x}{1+\theta\cos x}\,\mathrm{d}x=\frac{1}{\theta}\int_0^\pi\left(1-\frac{1}{1+\theta\cos x}\right)\mathrm{d}x </eqn></section><section><eqn> =\frac{\pi}{\theta}-\frac{1}{\theta}\int_0^\pi\frac{\mathrm{d}x}{1+\theta\cos x}, </eqn></section><p>对最后一个积分，作代换 <eq> t=\tan\dfrac{x}{2} </eq>，求得一个原函数</p>
-<section><eqn> \int\frac{\mathrm{d}x}{1+\theta\cos x}=\int\frac{\dfrac{2}{1+t^2}\,\mathrm{d}t}{1+\theta\dfrac{1-t^2}{1+t^2}}=\int\frac{2\,\mathrm{d}t}{(1+\theta)+(1-\theta)t^2} </eqn></section><section><eqn> =\frac{2}{\sqrt{1-\theta^2}}\arctan\left(\sqrt{\frac{1-\theta}{1+\theta}}\tan\frac{x}{2}\right), </eqn></section><p>所以</p>
-<section><eqn> I&#x27;(\theta)=\frac{\pi}{\theta}-\frac{2}{\theta\sqrt{1-\theta^2}}\cdot\frac{\pi}{2}=\pi\left(\frac{1}{\theta}-\frac{1}{\theta\sqrt{1-\theta^2}}\right), </eqn></section><p>这个结论对于 <eq> -1&lt;\theta&lt;1 </eq> 中一切 <eq> \theta </eq> 是成立的。</p>
-<p>再对 <eq> \theta </eq> 积分，得</p>
-<section><eqn> I(\theta)=\pi\left(\ln\theta+\ln\frac{1+\sqrt{1-\theta^2}}{\theta}\right)+C=\pi\ln(1+\sqrt{1-\theta^2})+C, </eqn></section><p>现在再来确定常数 <eq> C </eq>。由原来的定义知 <eq> I(0)=0 </eq>，于是由上面的式子得</p>
-<section><eqn> C=-\pi\ln 2=\pi\ln\frac{1}{2}, </eqn></section><p>最后得</p>
-<section><eqn> I(\theta)=\pi\ln\frac{1+\sqrt{1-\theta^2}}{2}. </eqn></section><p><strong>例 3</strong>　求 <eq> I=\int_0^1\dfrac{x^b-x^a}{\ln x}\,\mathrm{d}x </eq>（<eq> a&gt;0,b&gt;0 </eq>）。</p>
-<p><strong>解</strong>　已经知道</p>
-<section><eqn> \int_a^b x^y\,\mathrm{d}y=\frac{x^b-x^a}{\ln x}, </eqn></section><p>所以</p>
-<section><eqn> I=\int_0^1\mathrm{d}x\int_a^b x^y\,\mathrm{d}y, </eqn></section><p>变换积分顺序得（定理 5 的条件是满足的）</p>
-<section><eqn> I=\int_a^b\mathrm{d}y\int_0^1 x^y\,\mathrm{d}x=\int_a^b\frac{1}{1+y}\,\mathrm{d}y=\ln\frac{1+b}{1+a}. </eqn></section>]]></content>
       <categories>
         <category>Mathematics</category>
         <category>数学分析</category>
@@ -776,16 +788,141 @@ e^{-\alpha x}\dfrac{\sin x}{x}, &amp; x\ne 0,
       </categories>
   </entry>
   <entry>
-    <title>龙利鱼和甲鱼粥</title>
-    <url>/2026/10/03/basa-and-turtle-congee/</url>
-    <content><![CDATA[<p>二食堂的孜然龙利鱼感觉是深圳蛇口甲鱼粥的下位替代。龙利鱼是配上小米粥，甲鱼粥是配上炸豆腐，都是一个炸的配上粥蘸着吃，且都有味道，不过一个主要在炸的东西上，一个主要在粥上。龙利鱼配小米粥刚开始几口特别好吃，吃饱了后就感觉腻了，而炸豆腐配甲鱼粥就算肚子饱了，嘴巴还是想吃，所以龙利鱼是甲鱼粥的下位替代。但这龙利鱼可能不是真的龙利鱼，毕竟半盘也就不到10块。</p>
+    <title>数分笔记 · 阿贝尔判别法与狄利克雷判别法总览</title>
+    <url>/2026/11/04/analysis-abel-dirichlet-overview/</url>
+    <content><![CDATA[<h2 id="一、结论">一、结论</h2>
+<p>数项级数、无穷限反常积分、无界函数反常积分、函数项级数、含参变量的反常积分五类对象上，阿贝尔判别法与狄利克雷判别法做的是同一件事：判断</p>
+<section><eqn> \sum a_n b_n \quad\text{或}\quad \int f g\,\mathrm{d}x </eqn></section><p>是否收敛。两个因子中，一个要求「本身收敛」或「部分和（部分积分）有界」，另一个要求「单调」。</p>
+<p>两条判别法的条件区别只有一处：</p>
+<ul>
+<li><strong>阿贝尔判别法</strong>：要求 <eq> b </eq> 的级数（或积分）<strong>本身收敛</strong>，要求 <eq> a </eq>（或 <eq> g </eq>）<strong>单调有界</strong>。</li>
+<li><strong>狄利克雷判别法</strong>：要求 <eq> b </eq> 的部分和（部分积分）<strong>有界</strong>，但要求 <eq> a </eq>（或 <eq> g </eq>）<strong>单调且趋于零</strong>。</li>
+</ul>
+<p>所以先看 <eq> b </eq>：<eq> b </eq> 的级数（积分）本身收敛就用阿贝尔判别法，只是部分和有界而本身不收敛（如 <eq> \sin x </eq>、<eq> (-1)^{n+1} </eq>）就用狄利克雷判别法。</p>
+<h2 id="二、五种情形的对照">二、五种情形的对照</h2>
+<table>
+<thead>
+<tr>
+<th>对象</th>
+<th>阿贝尔判别法</th>
+<th>狄利克雷判别法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>数项级数</strong><br><eq> \sum\limits_{n=1}^{\infty}a_n b_n </eq></td>
+<td>① <eq> \sum\limits_{n=1}^{\infty}b_n </eq> 收敛<br>② <eq> \{a_n\} </eq> 单调有界，<eq> \lvert a_n\rvert\le K </eq></td>
+<td>① <eq> \sum\limits_{n=1}^{\infty}b_n </eq> 的部分和 <eq> B_n </eq> 有界，<eq> \lvert B_n\rvert\le M </eq><br>② <eq> \{a_n\} </eq> 单调，且 <eq> a_n\to 0 </eq></td>
+</tr>
+<tr>
+<td><strong>无穷限反常积分</strong><br><eq> \int_a^{+\infty}f g\,\mathrm{d}x </eq></td>
+<td>① <eq> \int_a^{+\infty}f\,\mathrm{d}x </eq> 收敛<br>② <eq> g </eq> 单调有界</td>
+<td>① <eq> \left\lvert\int_a^A f\,\mathrm{d}x\right\rvert\le K </eq> 对一切 <eq> A&gt;a </eq> 成立<br>② <eq> g </eq> 单调，且 <eq> g\to 0\ (x\to+\infty) </eq></td>
+</tr>
+<tr>
+<td><strong>无界函数反常积分</strong><br><eq> \int_a^b f g\,\mathrm{d}x </eq>（<eq> a </eq> 为奇点）</td>
+<td>① <eq> \int_a^b f\,\mathrm{d}x </eq> 收敛<br>② <eq> g </eq> 单调有界</td>
+<td>① <eq> \int_{a+\eta}^b f\,\mathrm{d}x </eq> 是 <eq> \eta </eq> 的有界函数<br>② <eq> g </eq> 单调，且 <eq> g\to 0\ (x\to a) </eq></td>
+</tr>
+<tr>
+<td><strong>函数项级数</strong><br><eq> \sum\limits_{n=1}^{\infty}a_n(x)b_n(x) </eq> 在 <eq> X </eq> 上一致收敛</td>
+<td>① <eq> \sum\limits_{n=1}^{\infty}b_n(x) </eq> 在 <eq> X </eq> 上<strong>一致</strong>收敛<br>② 每个 <eq> x </eq> 上 <eq> \{a_n(x)\} </eq> 单调，且<strong>一致有界</strong> <eq> \lvert a_n(x)\rvert\le L </eq></td>
+<td>① <eq> \sum\limits_{n=1}^{\infty}b_n(x) </eq> 的部分和 <eq> B_n(x) </eq> 在 <eq> X </eq> 上<strong>一致</strong>有界<br>② 每个 <eq> x </eq> 上 <eq> \{a_n(x)\} </eq> 单调，且 <eq> \{a_n(x)\} </eq> <strong>一致</strong>收敛于零</td>
+</tr>
+<tr>
+<td><strong>含参变量的反常积分</strong><br><eq> \int_a^{+\infty}f(x,y)g(x,y)\,\mathrm{d}x </eq> 关于 <eq> y </eq> 在 <eq> [c,d] </eq> 上一致收敛</td>
+<td>① <eq> \int_a^{+\infty}f(x,y)\,\mathrm{d}x </eq> 关于 <eq> y\in[c,d] </eq> <strong>一致</strong>收敛<br>② <eq> g(x,y) </eq> 对 <eq> x </eq> 单调，且关于 <eq> y </eq> 为<strong>一致有界</strong>：<eq> \lvert g(x,y)\rvert&lt;L </eq></td>
+<td>① <eq> \left\lvert\int_a^A f(x,y)\,\mathrm{d}x\right\rvert\le K </eq> 对 <eq> A\ge a </eq>、<eq> y\in[c,d] </eq> <strong>一致</strong>有界<br>② <eq> g(x,y) </eq> 对 <eq> x </eq> 单调，且当 <eq> x\to+\infty </eq> 时关于 <eq> y\in[c,d] </eq> <strong>一致</strong>趋于零</td>
+</tr>
+</tbody>
+</table>
+<p>从数项级数推广到函数项级数、或推广到含参变量的反常积分，唯一需要改动的地方是把所有「有界」「收敛」加强为「一致有界」「一致收敛」。</p>
+<h2 id="三、证明所依据的工具">三、证明所依据的工具</h2>
+<p>五种情形用的是同一个方法，只是分部求和的对象不同：</p>
+<table>
+<thead>
+<tr>
+<th>对象</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>数项级数、函数项级数</td>
+<td><strong>阿贝尔变换</strong>，进而用<strong>阿贝尔引理</strong></td>
+</tr>
+<tr>
+<td>反常积分、含参变量的反常积分</td>
+<td><strong>第二中值定理</strong>（分部积分形式）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>阿贝尔变换</strong>　记 <eq> B_i=b_1+b_2+\cdots+b_i </eq>，则</p>
+<section><eqn> \sum_{i=1}^{m}a_i b_i=\sum_{i=1}^{m-1}(a_i-a_{i+1})B_i+a_m B_m. </eqn></section><p>它把逐项乘积改写为「相邻差乘以部分和」。因为 <eq> \{a_i\} </eq> 单调，所有 <eq> a_i-a_{i+1} </eq> 同号，于是差分的绝对值可以直接相加，得到</p>
+<p><strong>阿贝尔引理</strong>　若 <eq> \{a_i\} </eq> 单调，且 <eq> \lvert B_i\rvert\le M </eq>，则</p>
+<section><eqn> \left|\sum_{i=1}^{m}a_i b_i\right|\le M\left(\lvert a_1\rvert+2\lvert a_m\rvert\right). </eqn></section><p><strong>积分形式（第二中值定理）</strong>　<eq> g </eq> 单调时，在 <eq> [A,A&#x27;] </eq> 上存在 <eq> \xi </eq> 使</p>
+<section><eqn> \int_A^{A&#x27;}f(x)g(x)\,\mathrm{d}x=g(A)\int_A^{\xi}f(x)\,\mathrm{d}x+g(A&#x27;)\int_{\xi}^{A&#x27;}f(x)\,\mathrm{d}x. </eqn></section><p>两者得到的形式相同：右端都是「<eq> f </eq> 的局部积分或部分和」乘以「<eq> g </eq> 或 <eq> a </eq> 的值」。由于 <eq> f </eq> 的局部积分（部分和）被 <eq> \varepsilon </eq> 控制、<eq> g </eq> 有界或趋于零，整体被 <eq> \varepsilon </eq> 的常数倍控制，再用柯西收敛原理即得收敛。</p>
+<h2 id="四、逻辑关系">四、逻辑关系</h2>
+<section><eqn> \text{狄利克雷判别法}\ \Longrightarrow\ \text{阿贝尔判别法}\ \Longrightarrow\ \text{莱布尼茨定理} </eqn></section><p><strong>狄利克雷判别法推出阿贝尔判别法</strong>　由阿贝尔判别法的条件知 <eq> \{a_n\} </eq> 单调有界，故极限存在，记 <eq> a=\lim\limits_{n\to\infty}a_n </eq>。于是</p>
+<section><eqn> \sum_{n=1}^{\infty}a_n b_n=\sum_{n=1}^{\infty}(a_n-a)b_n+a\sum_{n=1}^{\infty}b_n . </eqn></section><p>右端第一项：<eq> \{a_n-a\} </eq> 单调趋于零，而 <eq> \sum b_n </eq> 的部分和有界，符合狄利克雷判别法的条件；第二项是常数乘收敛级数。故和收敛。</p>
+<p><strong>狄利克雷判别法推出莱布尼茨定理</strong>　取 <eq> a_n=u_n </eq>（单调趋于零）、<eq> b_n=(-1)^{n+1} </eq>，其部分和只在 <eq> 1 </eq> 与 <eq> 0 </eq> 之间取值，有界。狄利克雷判别法的条件成立，即得莱布尼茨定理。</p>
+<p>所以理论上只需记住狄利克雷判别法一条。但实际做题时，阿贝尔判别法与莱布尼茨定理的条件更好验证，用起来更直接。</p>
+<h2 id="五、选用对照">五、选用对照</h2>
+<table>
+<thead>
+<tr>
+<th>遇到</th>
+<th>选</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><eq> \sum a_n\sin nx </eq>、<eq> \sum a_n\cos nx </eq>，其中 <eq> a_n </eq> 单调趋于零</td>
+<td><strong>狄利克雷判别法</strong>（<eq> \sum\sin nx </eq> 的部分和有界）</td>
+</tr>
+<tr>
+<td>已知 <eq> \sum u_n </eq> 收敛，问 <eq> \sum\dfrac{u_n}{n} </eq>、<eq> \sum\dfrac{u_n}{\sqrt{n}} </eq>、<eq> \sum\dfrac{nu_n}{n+1} </eq> 是否收敛</td>
+<td><strong>阿贝尔判别法</strong>（<eq> \sum u_n </eq> 收敛，<eq> \left\{\frac1n\right\} </eq> 单调有界）</td>
+</tr>
+<tr>
+<td><eq> \sum(-1)^{n+1}u_n </eq>，<eq> u_n </eq> 单调趋于零</td>
+<td><strong>莱布尼茨定理</strong>（狄利克雷判别法的特例）</td>
+</tr>
+<tr>
+<td><eq> \int_1^{+\infty}\dfrac{\sin x}{x}\,\mathrm{d}x </eq></td>
+<td><strong>狄利克雷判别法</strong>（<eq> \int\sin x\,\mathrm{d}x </eq> 有界，<eq> \frac1x\searrow 0 </eq>）</td>
+</tr>
+<tr>
+<td><eq> \int_1^{+\infty}\dfrac{\sin x}{x^{\lambda}}\arctan x\,\mathrm{d}x </eq></td>
+<td><strong>阿贝尔判别法</strong>（<eq> \int\frac{\sin x}{x^\lambda}\,\mathrm{d}x </eq> 收敛，<eq> \arctan x </eq> 单调有界）</td>
+</tr>
+<tr>
+<td>幂级数在端点 <eq> x=\pm R </eq> 处的一致收敛</td>
+<td><strong>阿贝尔判别法</strong>（用于证明阿贝尔第二定理）</td>
+</tr>
+<tr>
+<td><eq> \int_0^{+\infty}e^{-\alpha x}\dfrac{\sin x}{x}\,\mathrm{d}x </eq> 关于 <eq> \alpha </eq> 在 <eq> [0,+\infty) </eq> 上一致收敛</td>
+<td><strong>阿贝尔判别法</strong>（<eq> \int_0^{+\infty}\frac{\sin x}{x}\,\mathrm{d}x </eq> 收敛，与 <eq> \alpha </eq> 无关；<eq> e^{-\alpha x} </eq> 对 <eq> x </eq> 单调且 <eq> 0\le e^{-\alpha x}\le 1 </eq> 关于 <eq> \alpha </eq> 一致有界）</td>
+</tr>
+</tbody>
+</table>
+<h2 id="六、另外两条以阿贝尔命名、但不是判别法的定理">六、另外两条以阿贝尔命名、但不是判别法的定理</h2>
+<p>第十一章幂级数部分还有两条定理，很容易与阿贝尔判别法混淆，一并列出：</p>
+<p><strong>阿贝尔第一定理</strong>　若 <eq> \sum\limits_{n=0}^{\infty}a_n(x-x_0)^n </eq> 在点 <eq> x=\xi </eq> 收敛，那么它必在 <eq> \lvert x-x_0\rvert&lt;\lvert\xi-x_0\rvert </eq> 内绝对收敛；又若在 <eq> x=\xi </eq> 发散，则它必在 <eq> \lvert x-x_0\rvert&gt;\lvert\xi-x_0\rvert </eq> 也发散。</p>
+<p>这一条的作用是由一个点的收敛性决定整个区间的收敛性，从而定义收敛半径 <eq> R </eq>。</p>
+<p><strong>阿贝尔第二定理</strong>　若 <eq> \sum\limits_{n=0}^{\infty}a_n(x-x_0)^n </eq> 的收敛半径为 <eq> R </eq>，则此级数在 <eq> (x_0-R,x_0+R) </eq> 内的任一个闭区间 <eq> [a,b] </eq> 上一致收敛（即内闭一致收敛）；又若级数在 <eq> x_0+R </eq> 点收敛，则它必在 <eq> [a,x_0+R] </eq> 上一致收敛。同理，当级数在 <eq> x_0-R </eq> 收敛时可得类似结论。</p>
+<p>这一条的作用是把一致收敛延拓到端点，用来证明和函数在端点连续，例如不必实际求和即可断定 <eq> \arctan x </eq> 在 <eq> x=\pm1 </eq> 处仍等于对应的幂级数。</p>
+<h2 id="七、其余几章的情况">七、其余几章的情况</h2>
+<ul>
+<li><strong>第十二章（傅里叶级数）</strong>：没有再出现以阿贝尔、狄利克雷命名的判别法。本章的「傅里叶级数的收敛判别法」判定的是傅里叶级数在一点的收敛性（条件为左右极限与两个广义单侧导数都存在），证明中用到狄利克雷积分、黎曼引理、局部性定理、迪尼定理、利普希茨判别法。</li>
+<li><strong>第十七章（含参变量的积分）</strong>：只讨论含参变量积分的连续性、可微性、可积性（积分号下求导、积分号下积分），没有这两条判别法。</li>
+<li><strong>第十八章（含参变量的反常积分）</strong>：第 4 节给出阿贝尔判别法与狄利克雷判别法，用于判断含参变量反常积分的一致收敛，已并入第二节表格的最后一行。</li>
+</ul>
 ]]></content>
       <categories>
-        <category>Life</category>
+        <category>Mathematics</category>
+        <category>数学分析</category>
       </categories>
-      <tags>
-        <tag>Musings</tag>
-      </tags>
   </entry>
   <entry>
     <title>数分笔记 · 第十二章 傅里叶级数和傅里叶变换</title>
@@ -1023,18 +1160,6 @@ h, &amp; |x|&lt;\dfrac{\tau}{2},\\[2mm]
       </categories>
   </entry>
   <entry>
-    <title>给阿嬷的情书</title>
-    <url>/2026/10/05/letter-to-grandma/</url>
-    <content><![CDATA[<p>非常好看。南枝真有实力，如果我是南枝我肯定选择和那个少爷走了，很真实。幸运咖9.9的拿铁很好喝，很有性价比。本来今天想出去吃北京烤鸭，看中了全聚德，结果竟然美团团购没有单人套餐，评论区又说分量很足，点2人餐肯定吃不完，所以晚上去二食堂吃了肥牛，米饭+素材4块，肥牛14，有点凉了。</p>
-]]></content>
-      <categories>
-        <category>Life</category>
-      </categories>
-      <tags>
-        <tag>Musings</tag>
-      </tags>
-  </entry>
-  <entry>
     <title>大一租房（图片太大传不上来）</title>
     <url>/2026/10/13/freshman-year-renting/</url>
     <content><![CDATA[<p>上面这几张图是第一套，洗衣机，床，各种架子和沙发套，桌布都是自己买的，但是洗澡水压太小，找了自来水公司的人和买增压喷头都没用，刚好又在网上看到第二套这个有人出租，所以违约了没要回来押金也搬走了（当时一次性付了一年房租，没住满只退了一部分）</p>
@@ -1048,128 +1173,6 @@ h, &amp; |x|&lt;\dfrac{\tau}{2},\\[2mm]
       <tags>
         <tag>Essay</tag>
       </tags>
-  </entry>
-  <entry>
-    <title>数分笔记 · 阿贝尔判别法与狄利克雷判别法总览</title>
-    <url>/2026/11/04/analysis-abel-dirichlet-overview/</url>
-    <content><![CDATA[<h2 id="一、结论">一、结论</h2>
-<p>数项级数、无穷限反常积分、无界函数反常积分、函数项级数四类对象上，阿贝尔判别法与狄利克雷判别法做的是同一件事：判断</p>
-<section><eqn> \sum a_n b_n \quad\text{或}\quad \int f g\,\mathrm{d}x </eqn></section><p>是否收敛。两个因子中，一个要求「本身收敛」或「部分和（部分积分）有界」，另一个要求「单调」。</p>
-<p>两条判别法的条件区别只有一处：</p>
-<ul>
-<li><strong>阿贝尔判别法</strong>：要求 <eq> b </eq> 的级数（或积分）<strong>本身收敛</strong>，要求 <eq> a </eq>（或 <eq> g </eq>）<strong>单调有界</strong>。</li>
-<li><strong>狄利克雷判别法</strong>：只要求 <eq> b </eq> 的部分和（部分积分）<strong>有界</strong>，但要求 <eq> a </eq>（或 <eq> g </eq>）<strong>单调且趋于零</strong>。</li>
-</ul>
-<p>所以先看 <eq> b </eq>：<eq> b </eq> 的级数（积分）本身收敛就用阿贝尔，只是部分和有界而本身不收敛（如 <eq> \sin x </eq>、<eq> (-1)^{n+1} </eq>）就用狄利克雷。</p>
-<h2 id="二、四种情形的对照">二、四种情形的对照</h2>
-<table>
-<thead>
-<tr>
-<th>对象</th>
-<th>阿贝尔判别法</th>
-<th>狄利克雷判别法</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>数项级数</strong><br><eq> \sum\limits_{n=1}^{\infty}a_n b_n </eq></td>
-<td>① <eq> \sum\limits_{n=1}^{\infty}b_n </eq> 收敛<br>② <eq> \{a_n\} </eq> 单调有界，<eq> \lvert a_n\rvert\le K </eq></td>
-<td>① <eq> \sum\limits_{n=1}^{\infty}b_n </eq> 的部分和 <eq> B_n </eq> 有界，<eq> \lvert B_n\rvert\le M </eq><br>② <eq> \{a_n\} </eq> 单调，且 <eq> a_n\to 0 </eq></td>
-</tr>
-<tr>
-<td><strong>无穷限反常积分</strong><br><eq> \int_a^{+\infty}f g\,\mathrm{d}x </eq></td>
-<td>① <eq> \int_a^{+\infty}f\,\mathrm{d}x </eq> 收敛<br>② <eq> g </eq> 单调有界</td>
-<td>① <eq> \left\lvert\int_a^A f\,\mathrm{d}x\right\rvert\le K </eq> 对一切 <eq> A&gt;a </eq> 成立<br>② <eq> g </eq> 单调，且 <eq> g\to 0\ (x\to+\infty) </eq></td>
-</tr>
-<tr>
-<td><strong>无界函数反常积分</strong><br><eq> \int_a^b f g\,\mathrm{d}x </eq>（<eq> a </eq> 为奇点）</td>
-<td>① <eq> \int_a^b f\,\mathrm{d}x </eq> 收敛<br>② <eq> g </eq> 单调有界</td>
-<td>① <eq> \int_{a+\eta}^b f\,\mathrm{d}x </eq> 是 <eq> \eta </eq> 的有界函数<br>② <eq> g </eq> 单调，且 <eq> g\to 0\ (x\to a) </eq></td>
-</tr>
-<tr>
-<td><strong>函数项级数</strong><br><eq> \sum\limits_{n=1}^{\infty}a_n(x)b_n(x) </eq> 在 <eq> X </eq> 上一致收敛</td>
-<td>① <eq> \sum\limits_{n=1}^{\infty}b_n(x) </eq> 在 <eq> X </eq> 上<strong>一致</strong>收敛<br>② 每个 <eq> x </eq> 上 <eq> \{a_n(x)\} </eq> 单调，且<strong>一致有界</strong> <eq> \lvert a_n(x)\rvert\le L </eq></td>
-<td>① <eq> \sum\limits_{n=1}^{\infty}b_n(x) </eq> 的部分和 <eq> B_n(x) </eq> 在 <eq> X </eq> 上<strong>一致</strong>有界<br>② 每个 <eq> x </eq> 上 <eq> \{a_n(x)\} </eq> 单调，且 <eq> \{a_n(x)\} </eq> <strong>一致</strong>收敛于零</td>
-</tr>
-</tbody>
-</table>
-<p>从数项级数推广到函数项级数，唯一需要改动的地方是把所有「有界」「收敛」加强为「一致有界」「一致收敛」。</p>
-<h2 id="三、证明所依据的工具">三、证明所依据的工具</h2>
-<p>四种情形用的是同一个方法，只是分部求和的对象不同：</p>
-<table>
-<thead>
-<tr>
-<th>对象</th>
-<th>依据</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>数项级数、函数项级数</td>
-<td><strong>阿贝尔变换</strong>，进而用<strong>阿贝尔引理</strong></td>
-</tr>
-<tr>
-<td>反常积分</td>
-<td><strong>第二中值定理</strong>（分部积分形式）</td>
-</tr>
-</tbody>
-</table>
-<p><strong>阿贝尔变换</strong>　记 <eq> B_i=b_1+b_2+\cdots+b_i </eq>，则</p>
-<section><eqn> \sum_{i=1}^{m}a_i b_i=\sum_{i=1}^{m-1}(a_i-a_{i+1})B_i+a_m B_m. </eqn></section><p>它把逐项乘积改写为「相邻差乘以部分和」。因为 <eq> \{a_i\} </eq> 单调，所有 <eq> a_i-a_{i+1} </eq> 同号，于是差分的绝对值可以直接相加，得到</p>
-<p><strong>阿贝尔引理</strong>　若 <eq> \{a_i\} </eq> 单调，且 <eq> \lvert B_i\rvert\le M </eq>，则</p>
-<section><eqn> \left|\sum_{i=1}^{m}a_i b_i\right|\le M\left(\lvert a_1\rvert+2\lvert a_m\rvert\right). </eqn></section><p><strong>积分形式（第二中值定理）</strong>　<eq> g </eq> 单调时，在 <eq> [A,A&#x27;] </eq> 上存在 <eq> \xi </eq> 使</p>
-<section><eqn> \int_A^{A&#x27;}f(x)g(x)\,\mathrm{d}x=g(A)\int_A^{\xi}f(x)\,\mathrm{d}x+g(A&#x27;)\int_{\xi}^{A&#x27;}f(x)\,\mathrm{d}x. </eqn></section><p>两者得到的形式相同：右端都是「<eq> f </eq> 的局部积分或部分和」乘以「<eq> g </eq> 或 <eq> a </eq> 的值」。由于 <eq> f </eq> 的局部积分（部分和）被 <eq> \varepsilon </eq> 控制、<eq> g </eq> 有界或趋于零，整体被 <eq> \varepsilon </eq> 的常数倍控制，再用柯西收敛原理即得收敛。</p>
-<h2 id="四、四者的逻辑关系">四、四者的逻辑关系</h2>
-<section><eqn> \text{狄利克雷判别法}\ \Longrightarrow\ \text{阿贝尔判别法}\ \Longrightarrow\ \text{莱布尼茨定理} </eqn></section><p><strong>狄利克雷判别法推出阿贝尔判别法</strong>　由阿贝尔判别法的条件知 <eq> \{a_n\} </eq> 单调有界，故极限存在，记 <eq> a=\lim\limits_{n\to\infty}a_n </eq>。于是</p>
-<section><eqn> \sum_{n=1}^{\infty}a_n b_n=\sum_{n=1}^{\infty}(a_n-a)b_n+a\sum_{n=1}^{\infty}b_n . </eqn></section><p>右端第一项：<eq> \{a_n-a\} </eq> 单调趋于零，而 <eq> \sum b_n </eq> 的部分和有界，符合狄利克雷判别法的条件；第二项是常数乘收敛级数。故和收敛。</p>
-<p><strong>狄利克雷判别法推出莱布尼茨定理</strong>　取 <eq> a_n=u_n </eq>（单调趋于零）、<eq> b_n=(-1)^{n+1} </eq>，其部分和只在 <eq> 1 </eq> 与 <eq> 0 </eq> 之间取值，有界。狄利克雷判别法的条件成立，即得莱布尼茨定理。</p>
-<p>所以理论上只需记住狄利克雷判别法一条。但实际做题时，阿贝尔判别法与莱布尼茨定理的条件更好验证，用起来更直接。</p>
-<h2 id="五、选用对照">五、选用对照</h2>
-<table>
-<thead>
-<tr>
-<th>遇到</th>
-<th>选</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><eq> \sum a_n\sin nx </eq>、<eq> \sum a_n\cos nx </eq>，其中 <eq> a_n </eq> 单调趋于零</td>
-<td><strong>狄利克雷判别法</strong>（<eq> \sum\sin nx </eq> 的部分和有界）</td>
-</tr>
-<tr>
-<td>已知 <eq> \sum u_n </eq> 收敛，问 <eq> \sum\dfrac{u_n}{n} </eq>、<eq> \sum\dfrac{u_n}{\sqrt{n}} </eq>、<eq> \sum\dfrac{nu_n}{n+1} </eq> 是否收敛</td>
-<td><strong>阿贝尔判别法</strong>（<eq> \sum u_n </eq> 收敛，<eq> \left\{\frac1n\right\} </eq> 单调有界）</td>
-</tr>
-<tr>
-<td><eq> \sum(-1)^{n+1}u_n </eq>，<eq> u_n </eq> 单调趋于零</td>
-<td><strong>莱布尼茨定理</strong>（狄利克雷判别法的特例）</td>
-</tr>
-<tr>
-<td><eq> \int_1^{+\infty}\dfrac{\sin x}{x}\,\mathrm{d}x </eq></td>
-<td><strong>狄利克雷判别法</strong>（<eq> \int\sin x\,\mathrm{d}x </eq> 有界，<eq> \frac1x\searrow 0 </eq>）</td>
-</tr>
-<tr>
-<td><eq> \int_1^{+\infty}\dfrac{\sin x}{x^{\lambda}}\arctan x\,\mathrm{d}x </eq></td>
-<td><strong>阿贝尔判别法</strong>（<eq> \int\frac{\sin x}{x^\lambda}\,\mathrm{d}x </eq> 收敛，<eq> \arctan x </eq> 单调有界）</td>
-</tr>
-<tr>
-<td>幂级数在端点 <eq> x=\pm R </eq> 处的一致收敛</td>
-<td><strong>阿贝尔判别法</strong>（用于证明阿贝尔第二定理）</td>
-</tr>
-</tbody>
-</table>
-<h2 id="六、另外两条以阿贝尔命名、但不是判别法的定理">六、另外两条以阿贝尔命名、但不是判别法的定理</h2>
-<p>第十一章幂级数部分还有两条定理，很容易与阿贝尔判别法混淆，一并列出：</p>
-<p><strong>阿贝尔第一定理</strong>　若 <eq> \sum\limits_{n=0}^{\infty}a_n(x-x_0)^n </eq> 在点 <eq> x=\xi </eq> 收敛，那么它必在 <eq> \lvert x-x_0\rvert&lt;\lvert\xi-x_0\rvert </eq> 内绝对收敛；又若在 <eq> x=\xi </eq> 发散，则它必在 <eq> \lvert x-x_0\rvert&gt;\lvert\xi-x_0\rvert </eq> 也发散。</p>
-<p>这一条的作用是由一个点的收敛性决定整个区间的收敛性，从而定义收敛半径 <eq> R </eq>。</p>
-<p><strong>阿贝尔第二定理</strong>　若 <eq> \sum\limits_{n=0}^{\infty}a_n(x-x_0)^n </eq> 的收敛半径为 <eq> R </eq>，则此级数在 <eq> (x_0-R,x_0+R) </eq> 内的任一个闭区间 <eq> [a,b] </eq> 上一致收敛（即内闭一致收敛）；又若级数在 <eq> x_0+R </eq> 点收敛，则它必在 <eq> [a,x_0+R] </eq> 上一致收敛。同理，当级数在 <eq> x_0-R </eq> 收敛时可得类似结论。</p>
-<p>这一条的作用是把一致收敛延拓到端点，用来证明和函数在端点连续，例如不必实际求和即可断定 <eq> \arctan x </eq> 在 <eq> x=\pm1 </eq> 处仍等于对应的幂级数。</p>
-]]></content>
-      <categories>
-        <category>Mathematics</category>
-        <category>数学分析</category>
-      </categories>
   </entry>
   <entry>
     <title>你好，世界</title>
@@ -1222,6 +1225,18 @@ h, &amp; |x|&lt;\dfrac{\tau}{2},\\[2mm]
       </tags>
   </entry>
   <entry>
+    <title>全聚德</title>
+    <url>/2026/10/06/quanjude/</url>
+    <content><![CDATA[<p>结果还是去吃了，全聚德家的双人【东北超】套餐，160多，避雷了，配的菜全是容易腻的，有个炸茄子，有个老式锅包肉，有个乾隆白菜，乾隆白菜里有芥末真的呛，吃到后面锅包肉都下不了嘴，太腻了，烤鸭也很慢，说是现烤，吃起来也配不上现烤的，端上来盘子也没有加热的，吃了一会就有点凉了，更腻了，最猎奇的是鸭皮蘸白糖，太难吃了。以前没吃过全聚德，不知道是不是其他店也是这样还是就这家这样，感觉还没成都家旁边开的烤鸭店好吃</p>
+]]></content>
+      <categories>
+        <category>Life</category>
+      </categories>
+      <tags>
+        <tag>Musings</tag>
+      </tags>
+  </entry>
+  <entry>
     <title>有人从秦皇岛来了</title>
     <url>/2026/10/03/someone-from-qinhuangdao/</url>
     <content><![CDATA[<p>昨天有人从秦皇岛校区来了，也是数学系的，带着他的室友。他们那的宿舍竟然还有校外的，他们那届数学系就住在校外的宿舍里。那个宿舍有四人寝有六人寝而且都是带着独立卫浴的。有个宿舍楼没有空调而且修成了回字形，夏天热死，学校还只给每人发个小风扇，为啥不安空调呢，不过倒是暖气全覆盖。秦皇岛校区从南门一眼望过去就能望到头，只有一座靠学校外部的高楼，学校里的路还很窄，他室友说有次差点被别人的自行车撞了。他说秦皇岛比沈阳差多了，他们那的食堂也差，很羡慕这，唯一的是食堂里有家蜜雪冰城，不过竟然还没一食堂一楼那个奶茶店便宜，培训食堂的也挺便宜的。</p>
@@ -1238,9 +1253,9 @@ h, &amp; |x|&lt;\dfrac{\tau}{2},\\[2mm]
       </tags>
   </entry>
   <entry>
-    <title>全聚德</title>
-    <url>/2026/10/06/quanjude/</url>
-    <content><![CDATA[<p>结果还是去吃了，全聚德家的双人【东北超】套餐，160多，避雷了，配的菜全是容易腻的，有个炸茄子，有个老式锅包肉，有个乾隆白菜，乾隆白菜里有芥末真的呛，吃到后面锅包肉都下不了嘴，太腻了，烤鸭也很慢，说是现烤，吃起来也配不上现烤的，端上来盘子也没有加热的，吃了一会就有点凉了，更腻了，最猎奇的是鸭皮蘸白糖，太难吃了。以前没吃过全聚德，不知道是不是其他店也是这样还是就这家这样，感觉还没成都家旁边开的烤鸭店好吃</p>
+    <title>给阿嬷的情书</title>
+    <url>/2026/10/05/letter-to-grandma/</url>
+    <content><![CDATA[<p>非常好看。南枝真有实力，如果我是南枝我肯定选择和那个少爷走了，很真实。幸运咖9.9的拿铁很好喝，很有性价比。本来今天想出去吃北京烤鸭，看中了全聚德，结果竟然美团团购没有单人套餐，评论区又说分量很足，点2人餐肯定吃不完，所以晚上去二食堂吃了肥牛，米饭+素材4块，肥牛14，有点凉了。</p>
 ]]></content>
       <categories>
         <category>Life</category>
