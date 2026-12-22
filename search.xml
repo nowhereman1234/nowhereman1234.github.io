@@ -1,236 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <search>
   <entry>
-    <title>数分笔记 · 第十七章 含参变量的积分</title>
-    <url>/2026/12/21/analysis-17-integrals-with-parameters/</url>
-    <content><![CDATA[<h2 id="含参变量的积分">含参变量的积分</h2>
-<h3 id="定义与定理">定义与定理</h3>
-<p><strong>定义</strong>　设函数 <eq> f(x,y) </eq> 在矩形 <eq> [a,b;c,d] </eq>（即 <eq> a\le x\le b,\ c\le y\le d </eq>）上连续。如果把 <eq> y </eq> 固定为 <eq> [c,d] </eq> 上的一点 <eq> y_0 </eq>，函数 <eq> f(x,y_0) </eq> 就成为一个变量 <eq> x </eq> 的函数了。若这个函数在 <eq> [a,b] </eq> 上可积，则 <eq> \int_a^b f(x,y_0)\,\mathrm{d}x </eq> 就是一个唯一确定的数，这个数当然与 <eq> y_0 </eq> 有关。当 <eq> y </eq> 在 <eq> [c,d] </eq> 上变动时，所得到的积分值一般说来是不同的，记为</p>
-<section><eqn> I(y)=\int_a^b f(x,y)\,\mathrm{d}x, </eqn></section><p>它是 <eq> y </eq> 的函数，定义域为 <eq> [c,d] </eq>。称积分 <eq> \int_a^b f(x,y)\,\mathrm{d}x </eq> 为含参变量的积分，参变量是 <eq> y </eq>。</p>
-<h3 id="例题">例题</h3>
-<p><strong>例 1</strong>　设 <eq> F(y)=\int_y^{y^2}\dfrac{\sin yx}{x}\,\mathrm{d}x </eq>，求 <eq> F&#x27;(y) </eq>。</p>
-<p><strong>解</strong>　容易知道定理 4 的条件是满足的，应用定理 4，有</p>
-<section><eqn> F&#x27;(y)=\int_y^{y^2}\cos yx\,\mathrm{d}x+2y\cdot\frac{\sin y^3}{y^2}-1\cdot\frac{\sin y^2}{y} </eqn></section><section><eqn> =\left.\frac{\sin yx}{y}\right|_y^{y^2}+\frac{2\sin y^3}{y}-\frac{\sin y^2}{y}=\frac{3\sin y^3-2\sin y^2}{y}. </eqn></section><p><strong>例 2</strong>　求 <eq> I(\theta)=\int_0^\pi\ln(1+\theta\cos x)\,\mathrm{d}x </eq>，其中 <eq> |\theta|&lt;1 </eq>。</p>
-<p><strong>解</strong>　利用积分号下求导数来求这个积分。对 <eq> |\theta|&lt;1 </eq> 中任一定值 <eq> \theta </eq>，一定存在 <eq> b </eq>，使 <eq> |\theta|\le b&lt;1 </eq>。这时 <eq> f(x,\theta) </eq> 和 <eq> f_\theta(x,\theta) </eq> 是 <eq> 0\le x\le\pi </eq>，<eq> -b\le\theta\le b </eq> 上的连续函数，利用定理 2，有</p>
-<section><eqn> I&#x27;(\theta)=\int_0^\pi\frac{\cos x}{1+\theta\cos x}\,\mathrm{d}x=\frac{1}{\theta}\int_0^\pi\left(1-\frac{1}{1+\theta\cos x}\right)\mathrm{d}x </eqn></section><section><eqn> =\frac{\pi}{\theta}-\frac{1}{\theta}\int_0^\pi\frac{\mathrm{d}x}{1+\theta\cos x}, </eqn></section><p>对最后一个积分，作代换 <eq> t=\tan\dfrac{x}{2} </eq>，求得一个原函数</p>
-<section><eqn> \int\frac{\mathrm{d}x}{1+\theta\cos x}=\int\frac{\dfrac{2}{1+t^2}\,\mathrm{d}t}{1+\theta\dfrac{1-t^2}{1+t^2}}=\int\frac{2\,\mathrm{d}t}{(1+\theta)+(1-\theta)t^2} </eqn></section><section><eqn> =\frac{2}{\sqrt{1-\theta^2}}\arctan\left(\sqrt{\frac{1-\theta}{1+\theta}}\tan\frac{x}{2}\right), </eqn></section><p>所以</p>
-<section><eqn> I&#x27;(\theta)=\frac{\pi}{\theta}-\frac{2}{\theta\sqrt{1-\theta^2}}\cdot\frac{\pi}{2}=\pi\left(\frac{1}{\theta}-\frac{1}{\theta\sqrt{1-\theta^2}}\right), </eqn></section><p>这个结论对于 <eq> -1&lt;\theta&lt;1 </eq> 中一切 <eq> \theta </eq> 是成立的。</p>
-<p>再对 <eq> \theta </eq> 积分，得</p>
-<section><eqn> I(\theta)=\pi\left(\ln\theta+\ln\frac{1+\sqrt{1-\theta^2}}{\theta}\right)+C=\pi\ln(1+\sqrt{1-\theta^2})+C, </eqn></section><p>现在再来确定常数 <eq> C </eq>。由原来的定义知 <eq> I(0)=0 </eq>，于是由上面的式子得</p>
-<section><eqn> C=-\pi\ln 2=\pi\ln\frac{1}{2}, </eqn></section><p>最后得</p>
-<section><eqn> I(\theta)=\pi\ln\frac{1+\sqrt{1-\theta^2}}{2}. </eqn></section><p><strong>例 3</strong>　求 <eq> I=\int_0^1\dfrac{x^b-x^a}{\ln x}\,\mathrm{d}x </eq>（<eq> a&gt;0,b&gt;0 </eq>）。</p>
-<p><strong>解</strong>　已经知道</p>
-<section><eqn> \int_a^b x^y\,\mathrm{d}y=\frac{x^b-x^a}{\ln x}, </eqn></section><p>所以</p>
-<section><eqn> I=\int_0^1\mathrm{d}x\int_a^b x^y\,\mathrm{d}y, </eqn></section><p>变换积分顺序得（定理 5 的条件是满足的）</p>
-<section><eqn> I=\int_a^b\mathrm{d}y\int_0^1 x^y\,\mathrm{d}x=\int_a^b\frac{1}{1+y}\,\mathrm{d}y=\ln\frac{1+b}{1+a}. </eqn></section>]]></content>
-      <categories>
-        <category>Mathematics</category>
-        <category>数学分析</category>
-      </categories>
-  </entry>
-  <entry>
-    <title>数分笔记 · 第十一章 函数项级数与幂级数</title>
-    <url>/2026/11/01/analysis-11-series-of-functions/</url>
-    <content><![CDATA[<h2 id="§1-函数项级数的一致收敛">§1 函数项级数的一致收敛</h2>
-<h3 id="定义与定理">定义与定理</h3>
-<p><strong>一、函数项级数的概念</strong></p>
-<p>设 <eq> u_n(x)\ (n=1,2,3,\cdots) </eq> 是定义在实数集 <eq> X </eq> 上的函数，称</p>
-<section><eqn> \sum_{n=1}^{\infty}u_n(x)=u_1(x)+u_2(x)+\cdots+u_n(x)+\cdots </eqn></section><p>是函数项级数，并称</p>
-<section><eqn> S_n(x)=\sum_{k=1}^{n}u_k(x) </eqn></section><p>是这一级数的 <eq> n </eq> 次部分和。</p>
-<p>如果对 <eq> X </eq> 中的一点 <eq> x_0 </eq>，数项级数</p>
-<section><eqn> \sum_{n=1}^{\infty}u_n(x_0)=u_1(x_0)+u_2(x_0)+\cdots+u_n(x_0)+\cdots </eqn></section><p>收敛，就说函数项级数在 <eq> x_0 </eq> 点收敛，否则就说它在 <eq> x_0 </eq> 点发散。如果对 <eq> X </eq> 中任何一点 <eq> x </eq>，级数 <eq> \sum\limits_{n=1}^{\infty}u_n(x) </eq> 收敛，就说函数项级数 <eq> \sum\limits_{n=1}^{\infty}u_n(x) </eq> 在 <eq> X </eq> 上收敛（即在每一点都收敛）。这时，对每一点 <eq> x\in X </eq>，级数 <eq> \sum\limits_{n=1}^{\infty}u_n(x) </eq> 有和，记此和为 <eq> S(x) </eq>，即</p>
-<section><eqn> \sum_{n=1}^{\infty}u_n(x)=S(x), </eqn></section><p>可见，<eq> S(x) </eq> 是 <eq> X </eq> 上的函数。例如级数</p>
-<section><eqn> \sum_{n=0}^{\infty}x^n=1+x+x^2+\cdots </eqn></section><p>在 <eq> X=(-1,1) </eq> 内收敛，其和为 <eq> \dfrac{1}{1-x} </eq>。这就表明，函数项级数在某点 <eq> x </eq> 的收敛问题实质上是数项级数的收敛问题。因此，就可以应用已经学过的数项级数的有关知识来考察函数项级数的收敛问题。</p>
-<p>与数项级数一样，给定了函数项级数 <eq> \sum\limits_{n=1}^{\infty}u_n(x)\ (x\in X) </eq>，可以得到一个部分和序列 <eq> \{S_n(x)\} </eq>，它是一个定义在 <eq> X </eq> 上的函数序列。反过来，给定一个定义在 <eq> X </eq> 上的函数序列 <eq> \{f_n(x)\} </eq>，总可以作出一个函数项级数 <eq> \sum\limits_{n=1}^{\infty}u_n(x)\ (x\in X) </eq>，使得这一级数的部分和序列正好就是 <eq> \{f_n(x)\} </eq>。这样一来，就可以把对函数项级数的研究化为对函数序列的研究，这样做有时会方便些。</p>
-<p><strong>二、一致收敛的定义</strong></p>
-<p>先说明为什么要引进一致收敛的概念。我们知道，有限个连续函数的和仍为连续函数，有限个可导函数之和仍为可导函数，并且其和的导数等于每一个函数的导数之和。对于积分也有类似的性质。然而，现在遇到的不是有限个函数之和，而是函数项级数 <eq> \sum\limits_{n=1}^{\infty}u_n(x) </eq>。如果每一项 <eq> u_n(x) </eq> 在 <eq> X </eq> 上连续，并且级数在 <eq> X </eq> 上收敛，其和为 <eq> S(x) </eq>，现在要问：<eq> S(x) </eq> 是否也在 <eq> X </eq> 上连续？再如果每一项 <eq> u_n(x) </eq> 在 <eq> X </eq> 上可导，继续要问：<eq> S(x) </eq> 是否也在 <eq> X </eq> 上可导？以及如果 <eq> S(x) </eq> 可导，等式</p>
-<section><eqn> u_1&#x27;(x)+u_2&#x27;(x)+\cdots+u_n&#x27;(x)+\cdots=S&#x27;(x) </eqn></section><p>是否成立？又如果每一项 <eq> u_n(x) </eq> 在 <eq> X </eq> 内的一个区间 <eq> [a,b] </eq> 上可积，要问 <eq> S(x) </eq> 是否也在 <eq> [a,b] </eq> 上可积？是否等式</p>
-<section><eqn> \int_a^b u_1(x)\,\mathrm{d}x+\int_a^b u_2(x)\,\mathrm{d}x+\cdots+\int_a^b u_n(x)\,\mathrm{d}x+\cdots=\int_a^b S(x)\,\mathrm{d}x </eqn></section><p>仍旧成立？</p>
-<p>答案是：都不一定。</p>
-<p>这就提出了一个问题：设级数 <eq> \sum\limits_{n=1}^{\infty}u_n(x) </eq> 在 <eq> X </eq> 上收敛于 <eq> S(x) </eq>，又设级数的每一项 <eq> u_n(x) </eq> 在 <eq> X </eq> 上连续。我们要问：在什么条件下才可以保证其和 <eq> S(x) </eq> 也在 <eq> X </eq> 上连续？对于求导和求积，也有类似的问题。要回答这些问题，必须引进一个非常重要的概念——一致收敛。</p>
-<p>函数列 <eq> \{S_n(x)\} </eq>（可以把它看作函数项级数 <eq> \sum\limits_{n=1}^{\infty}u_n(x) </eq> 的部分和序列）在 <eq> X </eq> 上收敛于 <eq> S(x) </eq>，就是在 <eq> X </eq> 上每一点 <eq> x_0 </eq> 收敛于 <eq> S(x_0) </eq>。按数列极限的定义，也就是，对任给的 <eq> \varepsilon&gt;0 </eq>，在每一点 <eq> x_0 </eq> 都能找到正整数 <eq> N </eq>，使当 <eq> n&gt;N </eq> 时，恒有</p>
-<section><eqn> \left|S_n(x_0)-S(x_0)\right|&lt;\varepsilon </eqn></section><p>（对函数项级数，此式还可写为 <eq> \left|r_n(x_0)\right|=\left|\sum\limits_{k=n+1}^{\infty}u_k(x_0)\right|&lt;\varepsilon </eq>）。</p>
-<p>一般来说，这种 <eq> N </eq> 不仅依赖于 <eq> \varepsilon </eq>，并且也依赖于 <eq> x_0 </eq>，记它为 <eq> N(\varepsilon,x_0) </eq>。一致收敛要求能找到只依赖于 <eq> \varepsilon </eq> 而不依赖于 <eq> x_0 </eq> 的 <eq> N(\varepsilon) </eq>，也就是对 <eq> X </eq> 上每点都适用的公共的 <eq> N(\varepsilon) </eq>，于是可给出下面的定义。</p>
-<p><strong>定义 1</strong>　设有函数列 <eq> \{S_n(x)\} </eq>（或函数项级数 <eq> \sum\limits_{n=1}^{\infty}u_n(x) </eq> 的部分和序列）。若对任给的 <eq> \varepsilon&gt;0 </eq>，存在只依赖于 <eq> \varepsilon </eq> 的正整数 <eq> N(\varepsilon) </eq>，使 <eq> n&gt;N(\varepsilon) </eq> 时，不等式</p>
-<section><eqn> \left|S_n(x)-S(x)\right|&lt;\varepsilon </eqn></section><p>（对函数项级数，此式也可写为 <eq> \left|r_n(x)\right|=\left|\sum\limits_{k=n+1}^{\infty}u_k(x)\right|&lt;\varepsilon </eq>）对 <eq> X </eq> 上一切 <eq> x </eq> 都成立，则称 <eq> \{S_n(x)\}\ \left(\sum\limits_{n=1}^{\infty}u_n(x)\right) </eq> 在 <eq> X </eq> 上一致收敛于 <eq> S(x) </eq>。</p>
-<p>一致收敛的定义还可以用下面的方式来表述。</p>
-<p><strong>定义 2</strong>　设 <eq> \left\|S_n-S\right\|=\sup\limits_{x\in X}\left|S_n(x)-S(x)\right| </eq>，如果</p>
-<section><eqn> \lim_{n\to\infty}\left\|S_n-S\right\|=0, </eqn></section><p>就称 <eq> S_n(x) </eq> 在 <eq> X </eq> 上一致收敛于 <eq> S(x) </eq>。</p>
-<p>这两个定义的等价性请读者证明。</p>
-<p><strong>三、一致收敛级数的性质</strong></p>
-<p>有了一致收敛的概念，就可以回答上一段中所提出的问题。</p>
-<p><strong>定理 5（和的连续性）</strong>　若在 <eq> [a,b] </eq> 上级数 <eq> \sum\limits_{n=1}^{\infty}u_n(x) </eq> 的每项 <eq> u_n(x) </eq> 都连续，并且 <eq> \sum\limits_{n=1}^{\infty}u_n(x) </eq> 一致收敛于 <eq> S(x) </eq>，则 <eq> S(x) </eq> 也在 <eq> [a,b] </eq> 上连续。</p>
-<p><strong>定理 6（逐项求积）</strong>　设 <eq> \sum\limits_{n=1}^{\infty}u_n(x) </eq> 在 <eq> [a,b] </eq> 上一致收敛于 <eq> S(x) </eq>，并且每一 <eq> u_n(x) </eq> 都在 <eq> [a,b] </eq> 上连续，则</p>
-<section><eqn> \sum_{n=1}^{\infty}\int_a^b u_n(x)\,\mathrm{d}x=\int_a^b S(x)\,\mathrm{d}x=\int_a^b \sum_{n=1}^{\infty}u_n(x)\,\mathrm{d}x, </eqn></section><p>亦即和号可以与积分号交换。又在 <eq> [a,b] </eq> 上，函数项级数 <eq> \sum\limits_{n=1}^{\infty}\int_a^x u_n(t)\,\mathrm{d}t </eq> 也一致收敛于 <eq> \int_a^x S(t)\,\mathrm{d}t </eq>。</p>
-<p><strong>定理 7（逐项求导）</strong>　若在 <eq> [a,b] </eq> 上，<eq> \sum\limits_{n=1}^{\infty}u_n(x) </eq> 的每一项都具有连续导数 <eq> u_n&#x27;(x) </eq>，并且 <eq> \sum\limits_{n=1}^{\infty}u_n&#x27;(x) </eq> 一致收敛于 <eq> \sigma(x) </eq>，又 <eq> \sum\limits_{n=1}^{\infty}u_n(x) </eq> 收敛于 <eq> S(x) </eq>，则 <eq> S&#x27;(x)=\sigma(x) </eq>，亦即</p>
-<section><eqn> \frac{\mathrm{d}}{\mathrm{d}x}\sum_{n=1}^{\infty}u_n(x)=\sum_{n=1}^{\infty}\frac{\mathrm{d}}{\mathrm{d}x}u_n(x) </eqn></section><p>且 <eq> \sum\limits_{n=1}^{\infty}u_n(x) </eq> 一致收敛于 <eq> S(x) </eq>。</p>
-<p>这定理说明了和号与求导运算可以交换，但要注意的是，仅仅在条件「<eq> \sum\limits_{n=1}^{\infty}u_n(x) </eq> 一致收敛」之下，即使 <eq> u&#x27;(x) </eq> 存在且连续，也不能保证和号与求导数号可以交换（参见本节习题 13）。</p>
-<p><strong>四、一致收敛级数的判别法</strong></p>
-<p>如何判别一个级数是不是一致收敛呢？这里引进一个最常用的重要判别法：魏尔斯特拉斯判别法。</p>
-<p><strong>定理 8（魏尔斯特拉斯判别法）</strong>　若对充分大的 <eq> n </eq>，存在实数 <eq> a_n </eq>，使得</p>
-<section><eqn> \left|u_n(x)\right|\le a_n </eqn></section><p>对 <eq> X </eq> 上任意的 <eq> x </eq> 都成立，并且数项级数 <eq> \sum\limits_{n=1}^{\infty}a_n </eq> 收敛，则 <eq> \sum\limits_{n=1}^{\infty}u_n(x) </eq> 在 <eq> X </eq> 上一致收敛。</p>
-<p><strong>证明</strong>　由 <eq> \sum\limits_{n=1}^{\infty}a_n </eq> 的收敛性，对任给的 <eq> \varepsilon&gt;0 </eq>，可得 <eq> N(\varepsilon) </eq>，使 <eq> n&gt;N(\varepsilon) </eq> 时</p>
-<section><eqn> a_{n+1}+a_{n+2}+\cdots+a_{n+p}&lt;\varepsilon\qquad(p=1,2,\cdots), </eqn></section><p>对 <eq> X </eq> 上一切的 <eq> x </eq> 有</p>
-<section><eqn> \left|u_{n+1}(x)+\cdots+u_{n+p}(x)\right|\le\left|u_{n+1}(x)\right|+\cdots+\left|u_{n+p}(x)\right| </eqn></section><section><eqn> \le a_{n+1}+\cdots+a_{n+p}&lt;\varepsilon, </eqn></section><p>由一致收敛的柯西充要条件即得定理的结论。</p>
-<p>由定理的证明还可以看到满足定理条件的级数 <eq> \sum\limits_{n=1}^{\infty}u_n(x) </eq> 在 <eq> X </eq> 上是绝对收敛的，亦即函数项级数 <eq> \sum\limits_{n=1}^{\infty}\left|u_n(x)\right| </eq> 是收敛的。</p>
-<p><strong>定理 9（阿贝尔判别法）</strong>　若在 <eq> X </eq> 上 <eq> \sum\limits_{n=1}^{\infty}b_n(x) </eq> 一致收敛，又对 <eq> X </eq> 中每一固定的 <eq> x </eq>，数列 <eq> a_n(x) </eq> 单调。而对任意的 <eq> n </eq> 和 <eq> X </eq> 中每个 <eq> x </eq>，有 <eq> \left|a_n(x)\right|\le L </eq>（<eq> L </eq> 不依赖于 <eq> x </eq> 和 <eq> n </eq> 的定数），那么 <eq> \sum\limits_{n=1}^{\infty}a_n(x)b_n(x) </eq> 在 <eq> X </eq> 上一致收敛。</p>
-<p>这个定理与数项级数的阿贝尔定理相似，其证明也大体相同，只要利用阿贝尔引理即可。事实上，由 <eq> \sum\limits_{n=1}^{\infty}b_n(x) </eq> 的一致收敛性，对任意给定的 <eq> \varepsilon&gt;0 </eq>，可得 <eq> N(\varepsilon) </eq>，使 <eq> n&gt;N(\varepsilon) </eq> 时恒有</p>
-<section><eqn> \left|b_{n+1}(x)+\cdots+b_{n+p}(x)\right|&lt;\varepsilon\qquad(p=1,2,\cdots), </eqn></section><p>固定 <eq> x </eq>，由上式及 <eq> a_n(x) </eq> 的单调性，利用阿贝尔引理得到</p>
-<section><eqn> \left|a_{n+1}(x)b_{n+1}(x)+\cdots+a_{n+p}(x)b_{n+p}(x)\right| </eqn></section><section><eqn> &lt;\varepsilon\left(\left|a_{n+1}(x)\right|+2\left|a_{n+p}(x)\right|\right) </eqn></section><section><eqn> \le 3L\varepsilon\qquad\left(n&gt;N(\varepsilon);\ p=1,2,\cdots\right). </eqn></section><p>再从一致收敛的柯西充要条件即得。</p>
-<p>在定理中，条件「对任意的 <eq> n </eq> 和 <eq> X </eq> 中的每一个 <eq> x </eq>，<eq> \left|a_n(x)\right|\le L </eq>」称为函数列 <eq> \{a_n(x)\} </eq> 在 <eq> X </eq> 上一致有界，需要注意的是：由函数列的每一项 <eq> a_n(x) </eq> 在 <eq> X </eq> 上有界不能推出 <eq> \{a_n(x)\} </eq> 在 <eq> X </eq> 上一致有界，事实上，<eq> \left|a_n(x)\right| </eq> 在 <eq> X </eq> 上的上确界 <eq> M_n </eq> 是随 <eq> n </eq> 而变的，可能 <eq> \{M_n\} </eq> 是一个无界的数列，例如</p>
-<section><eqn> a_n(x)=nx </eqn></section><p>在任意的有限区间 <eq> [a,b] </eq> 上有界，但 <eq> \{a_n(x)\} </eq> 非一致有界。</p>
-<p><strong>定理 10（狄利克雷判别法）</strong>　设 <eq> \sum\limits_{n=1}^{\infty}b_n(x) </eq> 的部分和</p>
-<section><eqn> B_n(x)=\sum_{i=1}^{n}b_i(x) </eqn></section><p>在 <eq> X </eq> 上一致有界，又对 <eq> X </eq> 内每一 <eq> x </eq>，数列 <eq> a_n(x) </eq> 单调，并且函数列 <eq> \{a_n(x)\} </eq> 在 <eq> X </eq> 上一致收敛于零，则 <eq> \sum\limits_{n=1}^{\infty}a_n(x)b_n(x) </eq> 在 <eq> X </eq> 上一致收敛。</p>
-<p><strong>证明</strong>　设 <eq> \left|\sum\limits_{i=1}^{n}b_i(x)\right|\le L </eq>（不依赖于 <eq> n </eq> 和 <eq> x </eq> 的定数），那么对 <eq> X </eq> 上任意的 <eq> x </eq> 和任意的正整数 <eq> p </eq> 恒有</p>
-<section><eqn> \left|\sum_{i=n+1}^{n+p}b_i(x)\right|\le\left|\sum_{i=1}^{n+p}b_i(x)\right|+\left|\sum_{i=1}^{n}b_i(x)\right|\le 2L. </eqn></section><p>因此，利用阿贝尔引理</p>
-<section><eqn> \left|\sum_{i=n+1}^{n+p}a_i(x)b_i(x)\right|\le 2L\left(\left|a_{n+1}(x)\right|+2\left|a_{n+p}(x)\right|\right), </eqn></section><p>再由 <eq> a_n(x) </eq> 一致收敛于零即得。</p>
-<p>在历史上曾经有一段时间，人们认为连续函数可能除个别点外都是可导的，甚至一些大数学家也这样认为。可是后来，魏尔斯特拉斯首先利用函数项级数构造出一个和函数，它在 <eq> (-\infty,+\infty) </eq> 连续，但在任何点都不可导。</p>
-<h3 id="例题">例题</h3>
-<p><strong>例 1</strong>　<eq> \sum\limits_{n=1}^{\infty}u_n(x)=x+(x^2-x)+(x^3-x^2)+\cdots </eq>，它的每一项在 <eq> 0\le x\le 1 </eq> 上都连续，其 <eq> n </eq> 次部分和为 <eq> S_n(x)=x^n </eq>。很明显有</p>
-<section><eqn> \lim_{n\to\infty}S_n(x)=S(x)=\begin{cases}0, &amp; 0\le x&lt;1,\\ 1, &amp; x=1,\end{cases} </eqn></section><p>级数的和 <eq> S(x) </eq> 在 <eq> x=1 </eq> 不连续，因此，它不是 <eq> [0,1] </eq> 上的连续函数。这个例子还进一步表明，上述级数的每一项都在 <eq> [0,1] </eq> 上可导，但它的和函数 <eq> S(x) </eq> 在 <eq> x=1 </eq> 不可导。</p>
-<p><strong>例 2</strong>　考察函数序列 <eq> \{S_n(x)\} </eq>，其中 <eq> S_n(x)=2n^2x\mathrm{e}^{-n^2x^2} </eq>。对任何 <eq> x </eq></p>
-<section><eqn> \lim_{n\to\infty}S_n(x)=S(x)=0, </eqn></section><p>故</p>
-<section><eqn> \int_0^1 S(x)\,\mathrm{d}x=0. </eqn></section><p>但</p>
-<section><eqn> \int_0^1 S_n(x)\,\mathrm{d}x=1-\mathrm{e}^{-n^2}\to 1\qquad(n\to\infty), </eqn></section><p>这表明：在本例中，虽然</p>
-<section><eqn> \lim_{n\to\infty}S_n(x)=S(x), </eqn></section><p>但</p>
-<section><eqn> \lim_{n\to\infty}\int_0^1 S_n(x)\,\mathrm{d}x\ne\int_0^1 S(x)\,\mathrm{d}x. </eqn></section><p><strong>例 3</strong>　<eq> S_n(x)=\dfrac{x}{1+n^2x^2} </eq> 在 <eq> X=(-\infty,+\infty) </eq> 一致收敛。</p>
-<p><strong>解</strong>　显然 <eq> S(x)=0 </eq>，现在来看能否找到定义 1 中的 <eq> N(\varepsilon) </eq>，由于</p>
-<section><eqn> \left|S_n(x)-S(x)\right|=\frac{|x|}{1+n^2x^2}=\frac{1}{2n}\cdot\frac{2n|x|}{1+n^2x^2}\le\frac{1}{2n}, </eqn></section><p>因此对任意 <eq> \varepsilon&gt;0 </eq>，只要取 <eq> N(\varepsilon)=\left[\dfrac{1}{2\varepsilon}\right] </eq> 便证明了结论。</p>
-<p>这个函数列的图形为图 11-1，由图可知，只要 <eq> N </eq> 相当大时，从第 <eq> N </eq> 项以后，在 <eq> (-\infty,+\infty) </eq> 内每一条曲线 <eq> y=S_n(x) </eq> 整个位于曲线 <eq> y=S(x)+\varepsilon </eq> 和 <eq> y=S(x)-\varepsilon </eq> 之间，这也是一般的一致收敛函数列或一致收敛级数的几何解释（如图 11-2）。</p>
-<p>也可以用定义 2 来考察例 3 中函数列的一致收敛性。</p>
-<section><eqn> \left\|S_n-S\right\|=\sup_{x\in(-\infty,+\infty)}\left|S_n(x)-S(x)\right|=\sup_{x\in(-\infty,+\infty)}\left|\frac{x}{1+n^2x^2}\right|, </eqn></section><p>利用求极值的方法可以求得 <eq> \left|S_n(x)\right| </eq> 的最大值是 <eq> \dfrac{1}{2n} </eq>，于是有</p>
-<section><eqn> \left\|S_n-S\right\|=\frac{1}{2n}\to 0\qquad(n\to\infty), </eqn></section><p>故</p>
-<section><eqn> S_n(x)=\frac{x}{1+n^2x^2} </eqn></section><p>在 <eq> (-\infty,+\infty) </eq> 内一致收敛于零。</p>
-<p><strong>例 4</strong>　讨论</p>
-<section><eqn> S_n(x)=\frac{nx}{1+n^2x^2} </eqn></section><p>在 <eq> X=[0,1] </eq> 的一致收敛性。</p>
-<p><strong>解</strong>　由于 <eq> S(x)=0 </eq>，故</p>
-<section><eqn> \left\|S_n-S\right\|=\max_{0\le x\le 1}\left|S_n(x)\right|=\left|S_n\left(\frac{1}{n}\right)\right|=\frac{1}{2}, </eqn></section><p>不收敛于零，故在 <eq> [0,1] </eq> 上非一致收敛（如图 11-3）。</p>
-<p><strong>例 5</strong>　以例 1 的函数列</p>
-<section><eqn> S_n(x)=x^n,\quad X=[0,1] </eqn></section><p>为例，因为</p>
-<section><eqn> \left|S_n(x)-S(x)\right|=\begin{cases}x^n, &amp; 0\le x&lt;1,\\ 0, &amp; x=1,\end{cases} </eqn></section><p>故 <eq> \sup\limits_x\left|S_n(x)-S(x)\right|=1 </eq>，亦即 <eq> \left\|S_n-S\right\|=1 </eq>，因此 <eq> \{x^n\} </eq> 在 <eq> [0,1] </eq> 上不一致收敛。</p>
-<p>还可看到 <eq> S_n(x)=x^n </eq> 在 <eq> (0,1) </eq> 也不是一致收敛的，但它在任意一个区间 <eq> [0,c] </eq>（<eq> c </eq> 是小于 <eq> 1 </eq> 的任一正数）却是一致收敛的，这是因为</p>
-<section><eqn> \sup_{0\le x\le c}\left|S_n(x)-S(x)\right|=\sup_{0\le x\le c}x^n=c^n\to 0\qquad(\text{当 } n\to\infty \text{ 时}). </eqn></section><p>同理可知 <eq> S_n(x)=\dfrac{nx}{1+n^2x^2} </eq> 在任一区间 <eq> [c,1] </eq>（<eq> c </eq> 为小于 <eq> 1 </eq> 的任一正数）一致收敛，但在 <eq> (0,1) </eq> 非一致收敛。这说明了一致收敛性与所讨论的区间有关，当 <eq> S_n(x) </eq> 在某一区间一致收敛时，它当然在含于这区间内的任一区间一致收敛。另一方面，这两个例子也说明了 <eq> \{S_n(x)\} </eq> 虽然在 <eq> (a,b) </eq> 内的任一闭区间上一致收敛，但 <eq> S_n(x) </eq> 在区间 <eq> (a,b) </eq> 却不一定一致收敛。当 <eq> S_n(x) </eq> 在 <eq> (a,b) </eq> 内任一闭区间上一致收敛时，称 <eq> S_n(x) </eq> 在区间 <eq> (a,b) </eq> 内闭一致收敛。因此在 <eq> (a,b) </eq> 一致收敛一定内闭一致收敛，但反之不然。但从 <eq> S_n(x) </eq> 在 <eq> (a,b) </eq> 内闭收敛，却可得到它在区间 <eq> (a,b) </eq> 也收敛，这是因为对 <eq> (a,b) </eq> 上每一点，总可取 <eq> (a,b) </eq> 内的一个闭区间包含这个点，于是从 <eq> S_n(x) </eq> 在这闭区间上的收敛性就得到它在这个点收敛。这正是由于一致收敛是整体性质而收敛是局部性质的缘故。</p>
-<p><strong>例 6</strong>　<eq> S_n(x)=2n^2x\mathrm{e}^{-n^2x^2} </eq> 在 <eq> (0,1) </eq> 非一致收敛。</p>
-<p><strong>解</strong>　事实上，<eq> S_n(x)\to S(x)=0 </eq>，若取 <eq> x_n=\dfrac{1}{n} </eq>，则</p>
-<section><eqn> \left\|S_n-S\right\|\ge\left|S_n(x_n)-S(x_n)\right|=2n\mathrm{e}^{-1}\to\infty, </eqn></section><p>但 <eq> S_n(x) </eq> 在 <eq> (0,1) </eq> 内闭一致收敛于零。</p>
-<p><strong>例 7</strong>　若 <eq> \sum\limits_{n=1}^{\infty}a_n </eq> 绝对收敛，则 <eq> \sum\limits_{n=1}^{\infty}a_n\sin nx </eq> 和 <eq> \sum\limits_{n=1}^{\infty}a_n\cos nx </eq> 在 <eq> (-\infty,+\infty) </eq> 内都是绝对收敛和一致收敛的级数。</p>
-<p><strong>解</strong>　事实上，</p>
-<section><eqn> \left|a_n\sin nx\right|\le\left|a_n\right|,\qquad\left|a_n\cos nx\right|\le\left|a_n\right|, </eqn></section><p>由魏尔斯特拉斯判别法即可得证。</p>
-<p><strong>例 8</strong>　若 <eq> \sum\limits_{n=1}^{\infty}a_n </eq> 收敛，则 <eq> \sum\limits_{n=1}^{\infty}a_nx^n </eq> 在 <eq> [0,1] </eq> 上一致收敛。</p>
-<p><strong>解</strong>　事实上，<eq> b_n(x)=x^n </eq> 对每一固定的 <eq> x </eq>，<eq> x^n </eq> 单调，又对任意的 <eq> x </eq> 和 <eq> n </eq>，<eq> \left|b_n(x)\right|\le 1\ (0\le x\le 1) </eq>，应用阿贝尔判别法即得。</p>
-<p><strong>例 9</strong>　若 <eq> a_n </eq> 单调地趋于零，则 <eq> \sum\limits_{n=1}^{\infty}a_n\sin nx </eq> 在 <eq> [\delta,2\pi-\delta] </eq> 上一致收敛，这里 <eq> \delta </eq> 是小于 <eq> \pi </eq> 的任一正数。</p>
-<p><strong>解</strong>　事实上，当 <eq> x\in[\delta,2\pi-\delta] </eq> 时</p>
-<section><eqn> \left|\sum_{k=1}^{n}\sin kx\right|=\left|\frac{\cos\dfrac{1}{2}x-\cos\left(n+\dfrac{1}{2}\right)x}{2\sin\dfrac{1}{2}x}\right| </eqn></section><section><eqn> \le\frac{1}{\left|\sin\dfrac{1}{2}x\right|}\le\frac{1}{\sin\dfrac{1}{2}\delta}, </eqn></section><p>故满足定理 10 的条件。</p>
-<hr>
-<h2 id="§2-幂级数">§2 幂级数</h2>
-<h3 id="定义与定理-2">定义与定理</h3>
-<p><strong>一、收敛半径</strong></p>
-<p>形如</p>
-<section><eqn> \sum_{n=0}^{\infty}a_n(x-x_0)^n=a_0+a_1(x-x_0)+a_2(x-x_0)^2+\cdots </eqn></section><p>的函数项级数称为幂级数。它的部分和是多项式，它的一般项为 <eq> a_n(x-x_0)^n\ (n=0,1,2,\cdots) </eq>。它是一种比较简单的函数项级数，因而具有一些特殊的性质。</p>
-<p>根据柯西判别法，如果级数 <eq> \sum\limits_{n=1}^{\infty}u_n(x) </eq> 在某个 <eq> x </eq> 处有</p>
-<section><eqn> \varlimsup_{n\to\infty}\sqrt[n]{\left|u_n(x)\right|}&lt;1, </eqn></section><p>那么它在 <eq> x </eq> 处绝对收敛，而当 <eq> \varlimsup\limits_{n\to\infty}\sqrt[n]{\left|u_n(x)\right|}&gt;1 </eq> 时，它发散。对一般的函数项级数来说，解这个不等式不是很容易的，但对幂级数来说，却容易多了，它取决于</p>
-<section><eqn> \varlimsup_{n\to\infty}\sqrt[n]{\left|a_n(x-x_0)^n\right|}=|x-x_0|\varlimsup_{n\to\infty}\sqrt[n]{\left|a_n\right|} </eqn></section><p>小于 <eq> 1 </eq> 或大于 <eq> 1 </eq>。也就是，当 <eq> |x-x_0|&lt;\dfrac{1}{\varlimsup\limits_{n\to\infty}\sqrt[n]{\left|a_n\right|}} </eq> 时幂级数绝对收敛，而当 <eq> |x-x_0|&gt;\dfrac{1}{\varlimsup\limits_{n\to\infty}\sqrt[n]{\left|a_n\right|}} </eq> 时发散。又当 <eq> \varlimsup\limits_{n\to\infty}\sqrt[n]{\left|a_n\right|}=0 </eq> 时，幂级数在每点都绝对收敛。当 <eq> \varlimsup\limits_{n\to\infty}\sqrt[n]{\left|a_n\right|}=\infty </eq> 时，除点 <eq> x_0 </eq> 外，它在每点都发散。假若规定</p>
-<section><eqn> R=\begin{cases}\dfrac{1}{\varlimsup\limits_{n\to\infty}\sqrt[n]{\left|a_n\right|}}, &amp; 0&lt;\varlimsup\limits_{n\to\infty}\sqrt[n]{\left|a_n\right|}&lt;+\infty,\\[2mm] \infty, &amp; \varlimsup\limits_{n\to\infty}\sqrt[n]{\left|a_n\right|}=0,\\[2mm] 0, &amp; \varlimsup\limits_{n\to\infty}\sqrt[n]{\left|a_n\right|}=\infty,\end{cases} </eqn></section><p>那么可把上述结果归结为下面的定理。</p>
-<p><strong>定理 1（柯西-阿达马(Hadamard)定理）</strong>　幂级数</p>
-<section><eqn> \sum_{n=0}^{\infty}a_n(x-x_0)^n </eqn></section><p>在 <eq> |x-x_0|&lt;R </eq> 内绝对收敛，在 <eq> |x-x_0|&gt;R </eq> 内发散。</p>
-<p>由此可见，对任何一个幂级数，都存在一个以 <eq> x_0 </eq> 为中心，以 <eq> R </eq> 为半径的区间，在这个区间内幂级数绝对收敛，而在区间外，幂级数发散。在区间的端点 <eq> x=x_0-R </eq> 和 <eq> x=x_0+R </eq> 处，幂级数的敛散性尚需作进一步的判别。称此 <eq> R </eq> 是幂级数的收敛半径。</p>
-<p>由定理 1 即可得到下面的结论。</p>
-<p><strong>定理 2（阿贝尔第一定理）</strong>　若 <eq> \sum\limits_{n=0}^{\infty}a_n(x-x_0)^n </eq> 在点 <eq> x=\xi </eq> 收敛，那么它必在 <eq> |x-x_0|&lt;|\xi-x_0| </eq> 内绝对收敛，又若 <eq> \sum\limits_{n=0}^{\infty}a_n(x-x_0)^n </eq> 在 <eq> x=\xi </eq> 发散，则它必在 <eq> |x-x_0|&gt;|\xi-x_0| </eq> 也发散。</p>
-<p>事实上，在前一情况下，<eq> |\xi-x_0|\le R </eq>，而在后一情况下，<eq> |\xi-x_0|\ge R </eq>。这里加上等号是因为在区间 <eq> (x_0-R,x_0+R) </eq> 的端点，幂级数可能收敛也可能发散。</p>
-<p><strong>定理 3（阿贝尔第二定理）</strong>　若 <eq> \sum\limits_{n=0}^{\infty}a_n(x-x_0)^n </eq> 的收敛半径为 <eq> R </eq>，则此级数在 <eq> (x_0-R,x_0+R) </eq> 内的任一个闭区间 <eq> [a,b] </eq> 上一致收敛，也就是在 <eq> (x_0-R,x_0+R) </eq> 内闭一致收敛；又若级数在 <eq> x_0+R </eq> 点收敛，则它必在 <eq> [a,x_0+R] </eq> 一致收敛。同理，当级数在 <eq> x_0-R </eq> 收敛时可得类似结论。</p>
-<p><strong>证明</strong>　不妨就 <eq> \sum\limits_{n=0}^{\infty}a_nx^n </eq> 的情形来证明，这不过是把上面的 <eq> x-x_0 </eq> 作为这里的 <eq> x </eq>。</p>
-<p>设 <eq> \xi=\max\{|a|,|b|\} </eq>，由于在 <eq> [a,b] </eq> 上任一点 <eq> x </eq>，恒有</p>
-<section><eqn> \left|a_nx^n\right|\le\left|a_n\xi^n\right|, </eqn></section><p>而 <eq> \sum\limits_{n=0}^{\infty}a_n\xi^n </eq> 绝对收敛，按魏尔斯特拉斯判别法即得定理的第一部分。</p>
-<p>现若 <eq> \sum\limits_{n=0}^{\infty}a_nR^n </eq> 收敛，先证明级数在 <eq> [0,R] </eq> 上一致收敛。由</p>
-<section><eqn> \sum_{n=0}^{\infty}a_nx^n=\sum_{n=0}^{\infty}\frac{x^n}{R^n}a_nR^n </eqn></section><p>及 <eq> \dfrac{x^n}{R^n} </eq> 在 <eq> [0,R] </eq> 上一致有界，且对每一 <eq> x </eq>，<eq> \dfrac{x^n}{R^n} </eq> 单调，按函数项级数的阿贝尔判别法，<eq> \sum\limits_{n=0}^{\infty}a_nx^n </eq> 在 <eq> [0,R] </eq> 上一致收敛，因此若 <eq> a&gt;0 </eq>，级数在 <eq> [a,R] </eq> 上也一致收敛，再考虑 <eq> -R&lt;a&lt;0 </eq> 的情形，利用上面已证得的结果：<eq> \sum\limits_{n=0}^{\infty}a_nx^n </eq> 在 <eq> [a,0] </eq> 一致收敛，故级数在 <eq> [a,R] </eq> 上一致收敛。</p>
-<p><strong>三、函数的幂级数展开</strong></p>
-<p>幂级数不仅形式简单，而且有很多特殊的性质，这就使我们想到，能否把一个函数表示为幂级数来进行研究。首先，假若函数 <eq> f(x) </eq> 在某点 <eq> x_0 </eq> 及其某一邻域 <eq> (x_0-\delta,x_0+\delta) </eq> 内能表示为幂级数，也就是在 <eq> (x_0-\delta,x_0+\delta) </eq> 内恒有</p>
-<section><eqn> f(x)=a_0+a_1(x-x_0)+a_2(x-x_0)^2+\cdots, </eqn></section><p>那么，它在这个邻域内必有任意阶的导数，并且</p>
-<section><eqn> f^{(n)}(x)=n!a_n+\frac{(n+1)!}{1!}a_{n+1}(x-x_0)+\cdots\qquad(n=0,1,2,\cdots). </eqn></section><p>在此式两端令 <eq> x=x_0 </eq>，即得</p>
-<section><eqn> f(x_0)=a_0,\quad f&#x27;(x_0)=1!a_1,\quad f&#x27;&#x27;(x_0)=2!a_2,\cdots </eqn></section><p>这说明了函数 <eq> f(x) </eq> 在 <eq> x_0 </eq> 点的幂级数展开式的系数为</p>
-<section><eqn> a_0=f(x_0),\quad a_1=\frac{f&#x27;(x_0)}{1!},\quad a_2=\frac{f&#x27;&#x27;(x_0)}{2!},\cdots </eqn></section><p>这时</p>
-<section><eqn> f(x)=f(x_0)+f&#x27;(x_0)(x-x_0)+\frac{f&#x27;&#x27;(x_0)}{2!}(x-x_0)^2+\cdots+\frac{f^{(n)}(x_0)}{n!}(x-x_0)^n+\cdots. </eqn></section><p>要注意的是：在假定 <eq> f(x) </eq> 可以表示为幂级数的前提下，才获得上述结果的。现在要问：如果 <eq> f(x) </eq> 在 <eq> x_0 </eq> 点的某个邻域 <eq> (x_0-\delta,x_0+\delta) </eq> 内有任意阶的导数，是否成立</p>
-<section><eqn> f(x)=f(x_0)+f&#x27;(x_0)(x-x_0)+\frac{f&#x27;&#x27;(x_0)}{2!}(x-x_0)^2+\cdots+\frac{f^{(n)}(x_0)}{n!}(x-x_0)^n+\cdots? </eqn></section><p>回答是否定的。例如</p>
-<section><eqn> f(x)=\begin{cases}\mathrm{e}^{-\frac{1}{x^2}}, &amp; x\ne 0,\\ 0, &amp; x=0,\end{cases} </eqn></section><p>可以验证它在原点的任何一个邻域内有任意阶导数，并且对任何 <eq> n </eq>，<eq> f^{(n)}(0)=0 </eq>。将它代入上述表示式的右端</p>
-<section><eqn> f(0)+f&#x27;(0)x+\cdots+\frac{f^{(n)}(0)}{n!}x^n+\cdots </eqn></section><p>中得到系数全为零的幂级数，因而整个右端为零，但当 <eq> x\ne 0 </eq> 时，它显然不等于 <eq> f(x) </eq>。那么，在怎样的条件下，一个任意阶可导的函数能够表示为一个幂级数呢？</p>
-<p>设</p>
-<section><eqn> R_n(x)=f(x)-\left[f(x_0)+f&#x27;(x_0)(x-x_0)+\cdots+\frac{f^{(n)}(x_0)}{n!}(x-x_0)^n\right], </eqn></section><p>由级数收敛的概念知道，如果在某个区间 <eq> (x_0-R,x_0+R) </eq> 内 <eq> R_n(x)\to 0\ (n\to\infty) </eq>，那么</p>
-<section><eqn> f(x)=f(x_0)+f&#x27;(x_0)(x-x_0)+\cdots+\frac{f^{(n)}(x_0)}{n!}(x-x_0)^n+\cdots, </eqn></section><p>这就是函数 <eq> f(x) </eq> 的幂级数展开，上式右端的幂级数称为 <eq> f(x) </eq> 的泰勒级数。因此，一个函数在某个区间内是否可以展开成幂级数，关键在于考察余项 <eq> R_n(x) </eq> 在这一区间内是否趋于零。</p>
-<p>在本书上册（第六章 §2）中曾经给出了 <eq> R_n(x) </eq> 的拉格朗日形式</p>
-<section><eqn> R_n(x)=\frac{f^{(n+1)}(\xi)}{(n+1)!}(x-x_0)^{n+1}, </eqn></section><p>其中 <eq> \xi </eq> 是介于 <eq> x_0 </eq> 和 <eq> x </eq> 之间的一个数。</p>
-<p>在实际应用中，为了简单起见，往往取 <eq> x_0=0 </eq>，这时的泰勒级数</p>
-<section><eqn> f(0)+\frac{f&#x27;(0)}{1!}x+\frac{f&#x27;&#x27;(0)}{2!}x^2+\cdots </eqn></section><p>称为麦克劳林级数。</p>
-<p>1）<eq> \mathrm{e}^x </eq> 的展开式</p>
-<p>由于 <eq> \mathrm{e}^x </eq> 在 <eq> x=0 </eq> 的任意阶导数等于 <eq> 1 </eq>，因此</p>
-<section><eqn> \mathrm{e}^x=1+x+\frac{1}{2!}x^2+\cdots+\frac{1}{n!}x^n+R_n(x), </eqn></section><section><eqn> R_n(x)=\frac{\mathrm{e}^{\theta x}}{(n+1)!}x^{n+1}. </eqn></section><p>因为对任意固定的 <eq> x </eq>，<eq> \mathrm{e}^{\theta x} </eq> 在 <eq> 1 </eq> 与 <eq> \mathrm{e}^x </eq> 之间变动，从而 <eq> n\to\infty </eq> 时，<eq> \mathrm{e}^{\theta x} </eq> 保持有界。另一方面，当 <eq> n\to\infty </eq> 时，<eq> \dfrac{x^{n+1}}{(n+1)!}\to 0 </eq>，因此</p>
-<section><eqn> \lim_{n\to\infty}R_n(x)=\lim_{n\to\infty}\frac{\mathrm{e}^{\theta x}}{(n+1)!}x^{n+1}=0, </eqn></section><p>这就证明了</p>
-<section><eqn> \mathrm{e}^x=1+x+\frac{x^2}{2!}+\frac{x^3}{3!}+\cdots\qquad(-\infty&lt;x&lt;+\infty). </eqn></section><p>2）<eq> \sin x </eq> 和 <eq> \cos x </eq> 的展开式</p>
-<p>对于 <eq> f(x)=\sin x </eq>，显然有</p>
-<section><eqn> f^{(n)}(x)=\sin\left(\frac{n\pi}{2}+x\right), </eqn></section><p>因此</p>
-<section><eqn> f(0)=0,\quad f&#x27;(0)=1,\quad f&#x27;&#x27;(0)=0,\quad f&#x27;&#x27;&#x27;(0)=-1,\cdots, </eqn></section><section><eqn> f^{(2m)}(0)=0,\quad f^{(2m+1)}(0)=(-1)^m, </eqn></section><p>取 <eq> n=2k+2 </eq>，因为</p>
-<section><eqn> f^{(2k+2)}(0)=0,\quad f^{(2k+3)}(x)=\sin\left(\frac{2k+3}{2}\pi+x\right), </eqn></section><p>故</p>
-<section><eqn> \sin x=x-\frac{x^3}{3!}+\frac{x^5}{5!}-\frac{x^7}{7!}+\cdots+(-1)^k\frac{x^{2k+1}}{(2k+1)!}+R_{2k+2}(x) </eqn></section><section><eqn> R_{2k+2}(x)=\sin\left(\frac{2k+3}{2}\pi+\theta x\right)\frac{x^{2k+3}}{(2k+3)!}, </eqn></section><p>但对任一 <eq> x </eq>，由于正弦函数的有界性，得到</p>
-<section><eqn> \lim_{k\to\infty}R_{2k+2}(x)=\lim_{n\to\infty}\sin\left(\frac{2k+3}{2}\pi+\theta x\right)\frac{x^{2k+3}}{(2k+3)!}=0, </eqn></section><p>从而</p>
-<section><eqn> \sin x=x-\frac{x^3}{3!}+\frac{x^5}{5!}-\frac{x^7}{7!}+\cdots\qquad(-\infty&lt;x&lt;+\infty), </eqn></section><p>同理</p>
-<section><eqn> \cos x=1-\frac{x^2}{2!}+\frac{x^4}{4!}-\frac{x^6}{6!}+\cdots\qquad(-\infty&lt;x&lt;+\infty), </eqn></section><p>也可以将 <eq> \sin x </eq> 的展开式逐项微分，获得 <eq> \cos x </eq> 的展开式。</p>
-<p>3）<eq> \ln(1+x)=x-\dfrac{x^2}{2}+\dfrac{x^3}{3}-\dfrac{x^4}{4}+\cdots\quad(-1&lt;x\le 1) </eq>，</p>
-<p>这在例 5 中已经给出了这一展开式。</p>
-<p>4）<eq> \arctan x </eq> 的展开式</p>
-<p>由于</p>
-<section><eqn> \frac{1}{1+x^2}=1-x^2+x^4-x^6+\cdots\qquad(-1&lt;x&lt;1), </eqn></section><p>两边求积分即得</p>
-<section><eqn> \arctan x=x-\frac{x^3}{3}+\frac{x^5}{5}-\frac{x^7}{7}+\cdots\qquad(-1\le x\le 1), </eqn></section><p>上面加上了区间的端点，是由于右边的幂级数在 <eq> x=\pm 1 </eq> 时也是收敛的，再由阿贝尔第二定理和 <eq> \arctan x </eq> 的连续性即得。</p>
-<p>下面举两个例子说明幂级数在近似计算中的应用。</p>
-<h3 id="例题-2">例题</h3>
-<p><strong>例 1</strong>　判断 <eq> \sum\limits_{n=1}^{\infty}\dfrac{x^n}{n} </eq> 的敛散性。</p>
-<p><strong>解</strong>　由于 <eq> \lim\limits_{n\to\infty}n^{\frac{1}{n}}=1 </eq>，故</p>
-<section><eqn> R=\frac{1}{\varlimsup\limits_{n\to\infty}\sqrt[n]{\dfrac{1}{n}}}=\frac{1}{\lim\limits_{n\to\infty}\dfrac{1}{n^{\frac{1}{n}}}}=1, </eqn></section><p>于是级数在 <eq> |x|&lt;1 </eq> 内绝对收敛，在 <eq> |x|&gt;1 </eq> 内发散。在端点处，级数在一个端点 <eq> x=-1 </eq> 收敛，而在另一端点 <eq> x=1 </eq> 发散。</p>
-<p><strong>例 2</strong>　<eq> \sum\limits_{n=1}^{\infty}n^nx^n </eq> 在不等于零的点都发散。</p>
-<p><strong>解</strong>　事实上，</p>
-<section><eqn> R=\frac{1}{\varlimsup\limits_{n\to\infty}\sqrt[n]{n^n}}=\frac{1}{\lim\limits_{n\to\infty}n}=0. </eqn></section><p><strong>例 3</strong>　<eq> \sum\limits_{n=0}^{\infty}\dfrac{x^n}{n!} </eq> 在任何点绝对收敛。</p>
-<p><strong>解</strong>　对这种情况，用达朗贝尔判别法较好，因为对任一 <eq> x </eq>，有</p>
-<section><eqn> \lim_{n\to\infty}\left|\frac{u_{n+1}}{u_n}\right|=\lim_{n\to\infty}\frac{|x|}{n+1}=0, </eqn></section><p>所以 <eq> \sum\limits_{n=0}^{\infty}\dfrac{x^n}{n!} </eq> 在任何点绝对收敛。</p>
-<p>例 3 告诉我们这样一个事实：对幂级数 <eq> \sum\limits_{n=0}^{\infty}a_n(x-x_0)^n </eq>，如果 <eq> \lim\limits_{n\to\infty}\left|\dfrac{a_{n+1}}{a_n}\right| </eq> 存在，则此级数的收敛半径 <eq> R </eq> 是</p>
-<section><eqn> R=\frac{1}{\lim\limits_{n\to\infty}\left|\dfrac{a_{n+1}}{a_n}\right|}=\lim_{n\to\infty}\left|\frac{a_n}{a_{n+1}}\right|. </eqn></section><p>又若 <eq> \lim\limits_{n\to\infty}\left|\dfrac{a_{n+1}}{a_n}\right|=0 </eq>，则 <eq> R=+\infty </eq>，若 <eq> \lim\limits_{n\to\infty}\left|\dfrac{a_{n+1}}{a_n}\right|=\infty </eq>，则 <eq> R=0 </eq>。其证明与利用柯西判别法导出收敛半径相仿，只不过这里是利用达朗贝尔判别法。</p>
-<p><strong>例 4</strong>　<eq> \sum\limits_{n=0}^{\infty}\left(3+(-1)^n\right)^nx^n </eq> 在 <eq> \left(-\dfrac{1}{4},\dfrac{1}{4}\right) </eq> 绝对收敛，在其他点发散。</p>
-<p><strong>解</strong>　事实上，</p>
-<section><eqn> \varlimsup_{n\to\infty}\sqrt[n]{\left|a_n\right|}=\varlimsup_{n\to\infty}\left[3+(-1)^n\right]=4, </eqn></section><p>因此 <eq> R=\dfrac{1}{4} </eq>。又当 <eq> x=\pm\dfrac{1}{4} </eq> 时，级数的一般项不趋于零，因此在收敛区间的两个端点上，级数发散。</p>
-<p><strong>例 5</strong>　由于在 <eq> (-1,1) </eq> 内</p>
-<section><eqn> 1-x+x^2-x^3+\cdots=\frac{1}{1+x}, </eqn></section><p>故在此区间内逐项积分得</p>
-<section><eqn> x-\frac{x^2}{2}+\frac{x^3}{3}-\frac{x^4}{4}+\cdots=\ln(1+x). </eqn></section><p>又由于左边的级数在 <eq> x=1 </eq> 也是收敛的，因此它的和 <eq> S(x) </eq> 在这点左连续，故</p>
-<section><eqn> S(1)=1-\frac{1}{2}+\frac{1}{3}-\frac{1}{4}+\cdots </eqn></section><section><eqn> =\lim_{x\to 1-0}S(x)=\lim_{x\to 1-0}\ln(1+x)=\ln 2. </eqn></section><p><strong>例 6</strong>　求级数 <eq> \sum\limits_{n=1}^{\infty}\dfrac{2n-1}{2^n} </eq> 的和。</p>
-<p><strong>解</strong>　由于</p>
-<section><eqn> \sum_{n=1}^{\infty}\frac{2n-1}{2^n}=2\sum_{n=1}^{\infty}(n+1)\left(\frac{1}{2}\right)^n-3\sum_{n=1}^{\infty}\left(\frac{1}{2}\right)^n, </eqn></section><p>考虑幂级数</p>
-<section><eqn> 1+\sum_{n=1}^{\infty}x^n=\frac{1}{1-x} </eqn></section><p>的收敛半径为 <eq> 1 </eq>，在 <eq> (-1,1) </eq> 内逐项求导，得</p>
-<section><eqn> 1+\sum_{n=1}^{\infty}(n+1)x^n=\frac{1}{(1-x)^2}. </eqn></section><p>将 <eq> x=\dfrac{1}{2} </eq> 代入上面两个幂级数中，得</p>
-<section><eqn> \sum_{n=1}^{\infty}\left(\frac{1}{2}\right)^n=1,\qquad\sum_{n=1}^{\infty}(n+1)\left(\frac{1}{2}\right)^n=3, </eqn></section><p>所以</p>
-<section><eqn> \sum_{n=1}^{\infty}\frac{2n-1}{2^n}=3. </eqn></section><p><strong>例 7</strong>　求 <eq> \mathrm{e} </eq> 的近似值，精确到六位小数。</p>
-<p><strong>解</strong>　首先决定究竟取多少项才能达到所要的精确度。由于</p>
-<section><eqn> \mathrm{e}=1+1+\frac{1}{2!}+\frac{1}{3!}+\cdots, </eqn></section><p>故若一直取到 <eq> \dfrac{1}{n!} </eq>，则级数的余和</p>
-<section><eqn> r_n=\frac{1}{(n+1)!}+\frac{1}{(n+2)!}+\cdots </eqn></section><section><eqn> =\frac{1}{(n+1)!}\left[1+\frac{1}{(n+2)}+\frac{1}{(n+2)(n+3)}+\cdots\right] </eqn></section><section><eqn> &lt;\frac{1}{(n+1)!}\left[1+\frac{1}{n+1}+\frac{1}{(n+1)^2}+\cdots\right]=\frac{1}{n\cdot n!}, </eqn></section><p>经过计算知道，只要取 <eq> n=9 </eq>，并取七位小数进行计算，可得</p>
-<section><eqn> \mathrm{e}\approx 2.718281. </eqn></section><p><strong>例 8</strong>　计算 <eq> I=\int_0^1\mathrm{e}^{-x^2}\,\mathrm{d}x </eq>，精确到 <eq> 0.0001 </eq>。</p>
-<p><strong>解</strong>　在 <eq> \mathrm{e}^t </eq> 的展开式</p>
-<section><eqn> \mathrm{e}^t=1+\frac{t}{1!}+\frac{t^2}{2!}+\frac{t^3}{3!}+\cdots </eqn></section><p>中，令 <eq> t=-x^2 </eq>，得 <eq> \mathrm{e}^{-x^2} </eq> 的展开式</p>
-<section><eqn> \mathrm{e}^{-x^2}=1-\frac{x^2}{1!}+\frac{x^4}{2!}-\frac{x^6}{3!}+\cdots, </eqn></section><p>从 <eq> 0 </eq> 到 <eq> 1 </eq> 积分，得到</p>
-<section><eqn> I=1-\frac{1}{3}+\frac{1}{10}-\frac{1}{42}+\frac{1}{216}-\frac{1}{1320}+\frac{1}{9360}-\frac{1}{75600}+\cdots, </eqn></section><p>这是交错级数，它的余和的绝对值小于余和第一项的绝对值，现由于 <eq> \dfrac{1}{75600}&lt;1.5\times 10^{-5} </eq>，故取前七项即可，经计算可得</p>
-<section><eqn> I\approx 0.7468. </eqn></section>]]></content>
-      <categories>
-        <category>Mathematics</category>
-        <category>数学分析</category>
-      </categories>
-  </entry>
-  <entry>
-    <title>龙利鱼和甲鱼粥</title>
-    <url>/2026/10/03/basa-and-turtle-congee/</url>
-    <content><![CDATA[<p>二食堂的孜然龙利鱼感觉是深圳蛇口甲鱼粥的下位替代。龙利鱼是配上小米粥，甲鱼粥是配上炸豆腐，都是一个炸的配上粥蘸着吃，且都有味道，不过一个主要在炸的东西上，一个主要在粥上。龙利鱼配小米粥刚开始几口特别好吃，吃饱了后就感觉腻了，而炸豆腐配甲鱼粥就算肚子饱了，嘴巴还是想吃，所以龙利鱼是甲鱼粥的下位替代。但这龙利鱼可能不是真的龙利鱼，毕竟半盘也就不到10块。</p>
-]]></content>
-      <categories>
-        <category>Life</category>
-      </categories>
-      <tags>
-        <tag>Musings</tag>
-      </tags>
-  </entry>
-  <entry>
     <title>数分笔记 · 第十章 反常积分</title>
     <url>/2026/11/01/analysis-10-improper-integrals/</url>
     <content><![CDATA[<h2 id="§1-无穷限的反常积分">§1 无穷限的反常积分</h2>
@@ -411,514 +181,28 @@
       </categories>
   </entry>
   <entry>
-    <title>数分笔记 · 第十八章 含参变量的反常积分</title>
-    <url>/2026/12/21/analysis-18-improper-integrals-with-parameters/</url>
-    <content><![CDATA[<h2 id="一、一致收敛的定义">一、一致收敛的定义</h2>
+    <title>数分笔记 · 第十七章 含参变量的积分</title>
+    <url>/2026/12/21/analysis-17-integrals-with-parameters/</url>
+    <content><![CDATA[<h2 id="含参变量的积分">含参变量的积分</h2>
 <h3 id="定义与定理">定义与定理</h3>
-<p>形如 <eq> \int_a^{+\infty} f(x,y)\,\mathrm{d}x </eq> 的积分，称为含参变量 <eq> y </eq> 的反常积分，在数理方程和概率论中经常出现这种形式的积分。</p>
-<p>和含参变量常义积分的情形一样，往往需要讨论这类积分的性质，如连续性、可微性等。但是这些性质的建立比含参变量的常义积分情形要复杂些。我们首先来定义积分的一致收敛性，它和函数项级数的一致收敛性的意义是相当的。设 <eq> f(x,y) </eq> 在 <eq> a\le x&lt;+\infty </eq>，<eq> c\le y\le d </eq> 上有定义，并且对每一个 <eq> y\in[c,d] </eq>，无穷限积分 <eq> \int_a^{+\infty} f(x,y)\,\mathrm{d}x </eq> 存在，也就是对任意给定的 <eq> \varepsilon&gt;0 </eq>，总存在 <eq> A_0(\varepsilon,y)&gt;a </eq>，使得当 <eq> A&#x27;,A\ge A_0 </eq> 时，成立</p>
-<section><eqn> \left|\int_A^{A&#x27;} f(x,y)\,\mathrm{d}x\right|&lt;\varepsilon \quad \text{或}\quad \left|\int_A^{+\infty} f(x,y)\,\mathrm{d}x\right|&lt;\varepsilon, </eqn></section><p>注意，这里的 <eq> A_0(\varepsilon,y) </eq> 不仅与 <eq> \varepsilon </eq> 有关而且与 <eq> y </eq> 有关。如果存在与 <eq> y\in[c,d] </eq> 无关的 <eq> A </eq>，就获得一致收敛的定义如下：</p>
-<p><strong>定义 1</strong>　若对任意给定的 <eq> \varepsilon&gt;0 </eq>，存在 <eq> A_0(\varepsilon)&gt;a </eq>（此 <eq> A(\varepsilon) </eq> 仅与 <eq> \varepsilon </eq> 有关），当 <eq> A&#x27; </eq>，<eq> A\ge A_0 </eq> 时，对一切 <eq> y\in[c,d] </eq>，成立</p>
-<section><eqn> \left|\int_A^{A&#x27;} f(x,y)\,\mathrm{d}x\right|&lt;\varepsilon \quad \text{或}\quad \left|\int_A^{+\infty} f(x,y)\,\mathrm{d}x\right|&lt;\varepsilon, </eqn></section><p>就称 <eq> \int_a^{+\infty} f(x,y)\,\mathrm{d}x </eq> 关于 <eq> y\in[c,d] </eq> 为一致收敛。</p>
-<p>这里的区间 <eq> [c,d] </eq> 可以换为其他区间，如 <eq> [c,d) </eq>，<eq> (c,d) </eq>，<eq> [c,+\infty) </eq> 等。对于无界函数的积分，也有类似的定义。</p>
-<p><strong>定义 2</strong>　设 <eq> \int_a^b f(x,y)\,\mathrm{d}x </eq> 对于 <eq> [c,d] </eq> 上的每一个 <eq> y </eq> 值，有一个奇点 <eq> x=b </eq>，又设对每一个 <eq> y </eq>，这个有奇点的反常积分存在，如果对于任何 <eq> \varepsilon&gt;0 </eq>，存在与 <eq> [c,d] </eq> 上的 <eq> y </eq> 无关的 <eq> \delta_0(\varepsilon) </eq>，使当 <eq> 0&lt;\eta,\eta&#x27;&lt;\delta_0(\varepsilon) </eq> 时</p>
-<section><eqn> \left|\int_{b-\eta}^{b-\eta&#x27;} f(x,y)\,\mathrm{d}x\right|&lt;\varepsilon \quad \text{或}\quad \left|\int_{b-\eta}^{b} f(x,y)\,\mathrm{d}x\right|&lt;\varepsilon </eqn></section><p>成立，就称 <eq> \int_a^b f(x,y)\,\mathrm{d}x </eq> 关于 <eq> y </eq> 在 <eq> [c,d] </eq> 上一致收敛。</p>
-<h2 id="二、一致收敛积分的判别法">二、一致收敛积分的判别法</h2>
-<h3 id="定义与定理-2">定义与定理</h3>
-<p>现在只对无穷限的积分 <eq> \int_a^{+\infty} f(x,y)\,\mathrm{d}x </eq> 来讲述一个最常用的判别法，对于其他类型的含参变量反常积分 <eq> \int_{-\infty}^b f(x,y)\,\mathrm{d}x </eq> 和无界函数的积分可以类似地叙述，这里就不一一说明。</p>
-<p>以下常假定积分 <eq> \int_a^{+\infty} f(x,y)\,\mathrm{d}x </eq> 已经收敛。</p>
-<p><strong>魏尔斯特拉斯判别法</strong>　设有函数 <eq> F(x) </eq>，使</p>
-<section><eqn> |f(x,y)|\le F(x),\quad a\le x&lt;+\infty,\quad c\le y\le d, </eqn></section><p>如果积分</p>
-<section><eqn> \int_a^{+\infty} F(x)\,\mathrm{d}x </eqn></section><p>收敛，那么 <eq> \int_a^{+\infty} f(x,y)\,\mathrm{d}x </eq> 关于 <eq> y </eq> 在 <eq> [c,d] </eq> 上一致收敛。</p>
-<p><strong>证明</strong>　由一致收敛性定义和不等式</p>
-<section><eqn> \left|\int_A^{A&#x27;} f(x,y)\,\mathrm{d}x\right|\le\int_A^{A&#x27;}|f(x,y)|\,\mathrm{d}x\le\left|\int_A^{A&#x27;} F(x)\,\mathrm{d}x\right| </eqn></section><p>就可推出结论。因为这时对 <eq> \varepsilon&gt;0 </eq>，有 <eq> A_0 </eq>，使当 <eq> A&#x27;,A\ge A_0 </eq> 时</p>
-<section><eqn> \left|\int_A^{A&#x27;} F(x)\,\mathrm{d}x\right|&lt;\varepsilon </eqn></section><p>成立。</p>
+<p><strong>定义</strong>　设函数 <eq> f(x,y) </eq> 在矩形 <eq> [a,b;c,d] </eq>（即 <eq> a\le x\le b,\ c\le y\le d </eq>）上连续。如果把 <eq> y </eq> 固定为 <eq> [c,d] </eq> 上的一点 <eq> y_0 </eq>，函数 <eq> f(x,y_0) </eq> 就成为一个变量 <eq> x </eq> 的函数了。若这个函数在 <eq> [a,b] </eq> 上可积，则 <eq> \int_a^b f(x,y_0)\,\mathrm{d}x </eq> 就是一个唯一确定的数，这个数当然与 <eq> y_0 </eq> 有关。当 <eq> y </eq> 在 <eq> [c,d] </eq> 上变动时，所得到的积分值一般说来是不同的，记为</p>
+<section><eqn> I(y)=\int_a^b f(x,y)\,\mathrm{d}x, </eqn></section><p>它是 <eq> y </eq> 的函数，定义域为 <eq> [c,d] </eq>。称积分 <eq> \int_a^b f(x,y)\,\mathrm{d}x </eq> 为含参变量的积分，参变量是 <eq> y </eq>。</p>
 <h3 id="例题">例题</h3>
-<p><strong>例 1</strong>　<eq> \int_0^{+\infty} e^{-\alpha x}\sin x\,\mathrm{d}x </eq> 在 <eq> \alpha\in[\alpha_0,+\infty) </eq>（<eq> \alpha_0&gt;0 </eq>）内是一致收敛的。</p>
-<p><strong>解</strong>　这是因为当 <eq> \alpha\in[\alpha_0,+\infty) </eq> 时</p>
-<section><eqn> \left|e^{-\alpha x}\sin x\right|\le e^{-\alpha_0 x}, </eqn></section><p>而 <eq> \int_0^{+\infty} e^{-\alpha_0 x}\,\mathrm{d}x </eq> 是收敛的，由魏尔斯特拉斯判别法得 <eq> \int_0^{+\infty} e^{-\alpha x}\sin x\,\mathrm{d}x </eq> 在 <eq> \alpha\in[\alpha_0,+\infty) </eq> 内一致收敛。</p>
-<h2 id="三、一致收敛积分的性质">三、一致收敛积分的性质</h2>
-<h3 id="定义与定理-3">定义与定理</h3>
-<p>这一节只对无穷限积分来讨论，对于无界函数的积分有类似的结论，就不一一叙述。还应该注意到，这些定理的条件和结论是和函数项级数中所讨论的完全一样。</p>
-<p><strong>1. 连续性定理</strong></p>
-<p>设 <eq> f(x,y) </eq> 在 <eq> [a,+\infty;c,d] </eq> 上连续，<eq> \int_a^{+\infty} f(x,y)\,\mathrm{d}x </eq> 关于 <eq> y </eq> 在 <eq> [c,d] </eq> 上一致收敛，那么 <eq> I(y)=\int_a^{+\infty} f(x,y)\,\mathrm{d}x </eq> 是 <eq> y </eq> 在 <eq> [c,d] </eq> 上的连续函数。</p>
-<p><strong>证明</strong>　因为 <eq> \int_a^{+\infty} f(x,y)\,\mathrm{d}x </eq> 在 <eq> [c,d] </eq> 上一致收敛，所以对于任意给定的 <eq> \varepsilon&gt;0 </eq>，常存在 <eq> A_0(\varepsilon) </eq>，使当 <eq> A\ge A_0 </eq> 时</p>
-<section><eqn> \left|\int_A^{+\infty} f(x,y)\,\mathrm{d}x\right|&lt;\varepsilon </eqn></section><p>对 <eq> [c,d] </eq> 上一切 <eq> y </eq> 成立，因此当 <eq> y+\Delta y </eq> 在 <eq> [c,d] </eq> 上时，也对一切 <eq> \Delta y </eq> 成立</p>
-<section><eqn> \left|\int_A^{+\infty} f(x,y+\Delta y)\,\mathrm{d}x\right|&lt;\varepsilon, </eqn></section><p>又 <eq> f(x,y) </eq> 在 <eq> [a,A;c,d] </eq> 上连续，所以 <eq> \int_a^A f(x,y)\,\mathrm{d}x </eq> 是 <eq> y </eq> 在 <eq> [c,d] </eq> 上的连续函数，对 <eq> \varepsilon&gt;0 </eq>，存在 <eq> \delta&gt;0 </eq>，使当 <eq> |\Delta y|&lt;\delta </eq> 时</p>
-<section><eqn> \left|\int_a^A f(x,y+\Delta y)\,\mathrm{d}x-\int_a^A f(x,y)\,\mathrm{d}x\right|&lt;\varepsilon, </eqn></section><p>因此，当 <eq> |\Delta y|&lt;\delta </eq> 时，有</p>
-<section><eqn> \begin{aligned}
-|I(y+\Delta y)-I(y)|
-&amp;\le\left|\int_a^A f(x,y+\Delta y)\,\mathrm{d}x-\int_a^A f(x,y)\,\mathrm{d}x\right|\\
-&amp;\quad+\left|\int_A^{+\infty} f(x,y+\Delta y)\,\mathrm{d}x\right|+\left|\int_A^{+\infty} f(x,y)\,\mathrm{d}x\right|\\
-&amp;&lt;3\varepsilon,
-\end{aligned} </eqn></section><p>即 <eq> I(y) </eq> 是 <eq> [c,d] </eq> 上的连续函数。</p>
-<p><strong>2. 积分顺序交换定理</strong></p>
-<p>设函数 <eq> f(x,y) </eq> 在 <eq> [a,+\infty;c,d] </eq> 上连续，<eq> \int_a^{+\infty} f(x,y)\,\mathrm{d}x </eq> 关于 <eq> y\in[c,d] </eq> 一致收敛，那么 <eq> I(y)=\int_a^{+\infty} f(x,y)\,\mathrm{d}x </eq> 在 <eq> [c,d] </eq> 上的积分可以在积分号下进行</p>
-<section><eqn> \int_c^d \mathrm{d}y\int_a^{+\infty} f(x,y)\,\mathrm{d}x=\int_a^{+\infty}\mathrm{d}x\int_c^d f(x,y)\,\mathrm{d}y, </eqn></section><p>或者说，积分顺序可交换。</p>
-<p><strong>证明</strong>　利用含参变量积分与函数项级数的联系来证明定理。为此先说明一下它们之间的联系。</p>
-<p>设积分 <eq> \int_a^{+\infty} f(x,y)\,\mathrm{d}x </eq> 在 <eq> [c,d] </eq> 上一致收敛，并设 <eq> \{A_n\} </eq> 为一单调增加数列，<eq> A_0=a </eq>，<eq> A_n\to+\infty\ (n\to+\infty) </eq>。记</p>
-<section><eqn> u_n(y)=\int_{A_{n-1}}^{A_n} f(x,y)\,\mathrm{d}x, </eqn></section><p>那么级数 <eq> \sum\limits_{n=1}^{\infty} u_n(y) </eq> 在 <eq> [c,d] </eq> 上是否也一致收敛？对于任意给定的 <eq> \varepsilon&gt;0 </eq>，由反常积分的一致收敛，总存在 <eq> \overline{A} </eq>，当 <eq> A&#x27;,A\ge\overline{A} </eq> 时，对一切 <eq> y\in[c,d] </eq> 成立</p>
-<section><eqn> \left|\int_A^{A&#x27;} f(x,y)\,\mathrm{d}x\right|&lt;\varepsilon, </eqn></section><p>现在 <eq> A_n\to+\infty </eq>，故存在 <eq> N </eq>，当 <eq> k&gt;N </eq> 时成立</p>
-<section><eqn> A_k&gt;\overline{A}, </eqn></section><p>因此，当 <eq> m&gt;n-1&gt;N </eq> 时，对一切 <eq> y\in[c,d] </eq> 有</p>
-<section><eqn> \left|u_n(y)+u_{n+1}(y)+\cdots+u_m(y)\right|&lt;\left|\int_{A_{n-1}}^{A_m} f(x,y)\,\mathrm{d}x\right|&lt;\varepsilon, </eqn></section><p>这说明 <eq> \sum\limits_{n=1}^{\infty} u_n(y) </eq> 在 <eq> [c,d] </eq> 上一致收敛。</p>
-<p>反过来，设对任何一列单调增加的数列 <eq> A_n </eq>，<eq> A_0=a </eq>，<eq> A_n\to+\infty\ (n\to+\infty) </eq>，记 <eq> u_n(y)=\int_{A_{n-1}}^{A_n} f(x,y)\,\mathrm{d}y </eq>，如果级数 <eq> \sum\limits_{n=1}^{\infty} u_n(y) </eq> 在 <eq> [c,d] </eq> 上一致收敛，则积分 <eq> \int_a^{+\infty} f(x,y)\,\mathrm{d}x </eq> 关于 <eq> y </eq> 在 <eq> [c,d] </eq> 上也一致收敛。这是不难证明的，请读者考虑。</p>
-<p>利用以上事实来证明积分顺序交换定理。</p>
-<p>由假定，按以上所述可推知级数 <eq> \sum\limits_{n=1}^{\infty} u_n(y) </eq> 在 <eq> [c,d] </eq> 上一致收敛，并且 <eq> \int_{A_{n-1}}^{A_n} f(x,y)\,\mathrm{d}x=u_n(y) </eq> 在 <eq> [c,d] </eq> 上都连续。所以</p>
-<section><eqn> \int_c^d I(y)\,\mathrm{d}y=\int_c^d \sum_{n=1}^{\infty} u_n(y)\,\mathrm{d}y=\sum_{n=1}^{\infty}\int_c^d u_n(y)\,\mathrm{d}y </eqn></section><section><eqn> =\sum_{n=1}^{\infty}\int_c^d \mathrm{d}y\int_{A_{n-1}}^{A_n} f(x,y)\,\mathrm{d}x=\sum_{n=1}^{\infty}\int_{A_{n-1}}^{A_n}\mathrm{d}x\int_c^d f(x,y)\,\mathrm{d}y </eqn></section><section><eqn> =\int_a^{+\infty}\mathrm{d}x\int_c^d f(x,y)\,\mathrm{d}y. </eqn></section><p>如果 <eq> y </eq> 的变化范围也是无限区间 <eq> [c,+\infty) </eq>，就有下面的积分顺序交换定理：设 <eq> f(x,y) </eq> 在 <eq> [a,+\infty;c,+\infty) </eq> 连续，并且两个积分 <eq> \int_a^{+\infty} f(x,y)\,\mathrm{d}x </eq> 和 <eq> \int_c^{+\infty} f(x,y)\,\mathrm{d}y </eq> 分别关于 <eq> y </eq> 在任何 <eq> [c,C] </eq> 上和关于 <eq> x </eq> 在任何 <eq> [a,A] </eq> 上一致收敛，并且</p>
-<section><eqn> \int_a^{+\infty}\mathrm{d}x\int_c^{+\infty}|f(x,y)|\,\mathrm{d}y,\quad \int_c^{+\infty}\mathrm{d}y\int_a^{+\infty}|f(x,y)|\,\mathrm{d}x </eqn></section><p>中有一个存在，那么</p>
-<section><eqn> \int_a^{+\infty}\mathrm{d}x\int_c^{+\infty} f(x,y)\,\mathrm{d}y=\int_c^{+\infty}\mathrm{d}y\int_a^{+\infty} f(x,y)\,\mathrm{d}x. </eqn></section><p>这一定理的证明比较复杂。但在数学系的后继课程实函数论中，一旦把积分的概念加以必要的拓广以后，积分次序的交换问题将变得很容易解决。因此，这里不证明这个定理了。</p>
-<p><strong>3. 积分号下求导的定理</strong></p>
-<p>设 <eq> f(x,y) </eq>，<eq> f_y(x,y) </eq> 在 <eq> [a,+\infty;c,d] </eq> 上连续，<eq> \int_a^{+\infty} f(x,y)\,\mathrm{d}x </eq> 存在，<eq> \int_a^{+\infty} f_y(x,y)\,\mathrm{d}x </eq> 关于 <eq> y </eq> 在 <eq> [c,d] </eq> 上一致收敛，那么</p>
-<section><eqn> I(y)=\int_a^{+\infty} f(x,y)\,\mathrm{d}x </eqn></section><p>的导数存在，且</p>
-<section><eqn> \frac{\mathrm{d}}{\mathrm{d}y}\int_a^{+\infty} f(x,y)\,\mathrm{d}x=\int_a^{+\infty}\frac{\partial f(x,y)}{\partial y}\,\mathrm{d}x. </eqn></section><p>或者说，求导和积分可交换。</p>
-<p><strong>证明</strong>　记 <eq> \varphi(y)=\int_a^{+\infty} f_y(x,y)\,\mathrm{d}x </eq>，由连续性定理知 <eq> \varphi(y) </eq> 是 <eq> [c,d] </eq> 上的连续函数，沿区间 <eq> [c,y] </eq>（<eq> c&lt;y\le d </eq>）积分 <eq> \varphi(y) </eq>，得到</p>
-<section><eqn> \int_c^y \varphi(y)\,\mathrm{d}y=\int_c^y \mathrm{d}y\int_a^{+\infty} f_y(x,y)\,\mathrm{d}x=\int_a^{+\infty}\mathrm{d}x\int_c^y f_y(x,y)\,\mathrm{d}y </eqn></section><section><eqn> =\int_a^{+\infty} f(x,y)\,\mathrm{d}x-\int_a^{+\infty} f(x,c)\,\mathrm{d}x=I(y)-I(c), </eqn></section><p>对上式两边求导，由于 <eq> \varphi(y) </eq> 连续，得到</p>
-<section><eqn> I&#x27;(y)=\varphi(y), </eqn></section><p>这就是所要证明的。</p>
-<h3 id="例题-2">例题</h3>
-<p><strong>例 2</strong>　计算 <eq> I(y)=\int_0^{+\infty} e^{-a^2x^2}\cos 2yx\,\mathrm{d}x\ (a&gt;0) </eq> 之值。</p>
-<p><strong>解</strong>　记 <eq> f(x,y)=e^{-a^2x^2}\cos 2yx </eq>，考虑积分</p>
-<section><eqn> \int_0^{+\infty} f_y(x,y)\,\mathrm{d}x=-2\int_0^{+\infty} x e^{-a^2x^2}\sin 2yx\,\mathrm{d}x, </eqn></section><p>由于 <eq> |x e^{-a^2x^2}\sin 2yx|\le x e^{-a^2x^2} </eq>，又 <eq> \int_0^{+\infty} x e^{-a^2x^2}\,\mathrm{d}x </eq> 收敛，所以</p>
-<section><eqn> \int_0^{+\infty} f_y(x,y)\,\mathrm{d}x </eqn></section><p>一致收敛。从而</p>
-<section><eqn> I&#x27;(y)=-2\int_0^{+\infty} x e^{-a^2x^2}\sin 2yx\,\mathrm{d}x, </eqn></section><p>对右边分部积分，得到</p>
-<section><eqn> I&#x27;(y)=\left.\frac{1}{a^2}e^{-a^2x^2}\sin 2yx\right|_{x=0}^{x=+\infty}-\frac{2y}{a^2}\int_0^{+\infty} e^{-a^2x^2}\cos 2yx\,\mathrm{d}x </eqn></section><section><eqn> =-\frac{2y}{a^2}I(y), </eqn></section><p>积分这个方程，得到 <eq> I(y)=C e^{-\frac{y^2}{a^2}} </eq>。常数 <eq> C </eq> 的确定如下：令 <eq> y=0 </eq> 得</p>
-<section><eqn> C=I(0)=\int_0^{+\infty} e^{-a^2x^2}\,\mathrm{d}x=\frac{1}{a}\int_0^{+\infty} e^{-u^2}\,\mathrm{d}u, </eqn></section><p>右端的 <eq> \int_0^{+\infty} e^{-u^2}\,\mathrm{d}u </eq> 是一个著名的积分，它在概率论中有重要应用，其值 <eq> \int_0^{+\infty} e^{-u^2}\,\mathrm{d}u=\frac{\sqrt{\pi}}{2} </eq>，参见下面的例 6 或第二十章 §4 的例 2。</p>
-<p>所以</p>
-<section><eqn> \int_0^{+\infty} e^{-a^2x^2}\cos 2yx\,\mathrm{d}x=\frac{\sqrt{\pi}}{2a}e^{-\frac{y^2}{a^2}}. </eqn></section><h2 id="四、阿贝尔判别法、狄利克雷判别法">*四、阿贝尔判别法、狄利克雷判别法</h2>
-<h3 id="定义与定理-4">定义与定理</h3>
-<p>和级数相仿，含参变量反常积分也有阿贝尔判别法和狄利克雷判别法。</p>
-<p><strong>1. 阿贝尔判别法</strong></p>
-<p>设 <eq> \int_a^{+\infty} f(x,y)\,\mathrm{d}x </eq> 关于 <eq> y\in[c,d] </eq> 为一致收敛，<eq> g(x,y) </eq> 对 <eq> x </eq> 单调（即对每个固定的 <eq> y\in[c,d] </eq>，<eq> g(x,y) </eq> 作为 <eq> x </eq> 的函数是单调的），并且关于 <eq> y </eq> 为一致有界，即存在正数 <eq> L </eq>，对所讨论范围内的一切 <eq> x,y </eq> 成立 <eq> |g(x,y)|&lt;L </eq>，那么积分</p>
-<section><eqn> \int_a^{+\infty} f(x,y)g(x,y)\,\mathrm{d}x </eqn></section><p>关于 <eq> y </eq> 在 <eq> [c,d] </eq> 上一致收敛。</p>
-<p><strong>证明</strong>　根据 <eq> \int_a^{+\infty} f(x,y)\,\mathrm{d}x </eq> 的一致收敛性，对任意正数 <eq> \varepsilon&gt;0 </eq>，都存在 <eq> A_0\ge a </eq>，使当 <eq> A&#x27;,A\ge A_0 </eq> 时，成立</p>
-<section><eqn> \left|\int_A^{A&#x27;} f(x,y)\,\mathrm{d}x\right|&lt;\varepsilon, </eqn></section><p>因此，当 <eq> A&#x27;,A\ge A_0 </eq> 时，按积分第二中值定理中的公式</p>
-<section><eqn> \begin{aligned}
-\int_A^{A&#x27;} f(x,y)g(x,y)\,\mathrm{d}x
-&amp;=g(A,y)\int_A^{\xi(y)} f(x,y)\,\mathrm{d}x\\
-&amp;\quad+g(A&#x27;,y)\int_{\xi(y)}^{A&#x27;} f(x,y)\,\mathrm{d}x,
-\end{aligned} </eqn></section><p>有</p>
-<section><eqn> \left|\int_A^{A&#x27;} f(x,y)g(x,y)\,\mathrm{d}x\right|\le 2L\varepsilon, </eqn></section><p>所以 <eq> \int_a^{+\infty} f(x,y)g(x,y)\,\mathrm{d}x </eq> 关于 <eq> y </eq> 在 <eq> [c,d] </eq> 上一致收敛。</p>
-<p><strong>2. 狄利克雷判别法</strong></p>
-<p>设积分 <eq> \int_a^A f(x,y)\,\mathrm{d}x </eq> 对于 <eq> A\ge a </eq> 和 <eq> y\in[c,d] </eq> 一致有界，即存在正数 <eq> K </eq>，使对上述的 <eq> A,y </eq> 成立</p>
-<section><eqn> \left|\int_a^A f(x,y)\,\mathrm{d}x\right|\le K. </eqn></section><p>又 <eq> g(x,y) </eq> 关于 <eq> x </eq> 为单调，并且当 <eq> x\to+\infty </eq> 时，<eq> g(x,y) </eq> 关于 <eq> [c,d] </eq> 上的 <eq> y </eq> 一致趋于零，即对任意给定的正数 <eq> \varepsilon </eq>，有 <eq> A_0 </eq>，当 <eq> x\ge A_0 </eq> 时，对一切 <eq> y\in[c,d] </eq> 成立</p>
-<section><eqn> |g(x,y)|&lt;\varepsilon, </eqn></section><p>那么积分 <eq> \int_a^{+\infty} f(x,y)g(x,y)\,\mathrm{d}x </eq> 关于 <eq> y </eq> 在 <eq> [c,d] </eq> 上一致收敛。</p>
-<p><strong>证明</strong>　由所设的条件可推出对任何 <eq> A&#x27;,A\ge a </eq>，有</p>
-<section><eqn> \left|\int_A^{A&#x27;} f(x,y)\,\mathrm{d}x\right|\le\left|\int_a^A f(x,y)\,\mathrm{d}x\right|+\left|\int_a^{A&#x27;} f(x,y)\,\mathrm{d}x\right|\le 2K, </eqn></section><p>由此及 <eq> |g(x,y)|&lt;\varepsilon </eq> 推知当 <eq> A,A&#x27;\ge A_0 </eq> 时</p>
-<section><eqn> \begin{aligned}
-\left|\int_A^{A&#x27;} f(x,y)g(x,y)\,\mathrm{d}x\right|
-&amp;\le |g(A,y)|\left|\int_A^{\xi(y)} f(x,y)\,\mathrm{d}x\right|\\
-&amp;\quad+|g(A&#x27;,y)|\left|\int_{\xi(y)}^{A&#x27;} f(x,y)\,\mathrm{d}x\right|\\
-&amp;&lt;\varepsilon\cdot 2K+\varepsilon\cdot 2K=4K\varepsilon,
-\end{aligned} </eqn></section><p>所以 <eq> \int_a^{+\infty} f(x,y)g(x,y)\,\mathrm{d}x </eq> 关于 <eq> y </eq> 在 <eq> [c,d] </eq> 上一致收敛。</p>
-<p>注意：在以上两个判别法中，如果 <eq> f(x,y) </eq> 或 <eq> g(x,y) </eq> 中不含 <eq> y </eq>，有关的条件中的一致性自然就满足了。</p>
-<h3 id="例题-3">例题</h3>
-<p><strong>例 3</strong>　<eq> \int_0^{+\infty} e^{-\alpha x}\dfrac{\sin x}{x}\,\mathrm{d}x </eq> 关于 <eq> \alpha </eq> 在 <eq> [0,+\infty) </eq> 内一致收敛。</p>
-<p><strong>解</strong>　因为 <eq> \int_0^{+\infty}\dfrac{\sin x}{x}\,\mathrm{d}x </eq> 收敛，不含参数 <eq> \alpha </eq>，所以关于 <eq> \alpha </eq> 一致收敛。<eq> e^{-\alpha x} </eq> 关于 <eq> x </eq> 是单调函数，关于 <eq> \alpha </eq> 是 <eq> x </eq> 的一致有界函数</p>
-<section><eqn> 0\le e^{-\alpha x}\le 1\quad(\alpha\ge 0,\ x\ge 0). </eqn></section><p>由阿贝尔判别法知道 <eq> \int_0^{+\infty} e^{-\alpha x}\dfrac{\sin x}{x}\,\mathrm{d}x </eq> 关于 <eq> \alpha </eq> 在 <eq> [0,+\infty) </eq> 内一致收敛。</p>
-<p><strong>例 4</strong>　求狄利克雷积分</p>
-<section><eqn> I=\int_0^{+\infty}\frac{\sin x}{x}\,\mathrm{d}x. </eqn></section><p><strong>解</strong>　引入一个因子 <eq> e^{-\alpha x} </eq> 到被积函数，而考虑积分</p>
-<section><eqn> I(\alpha)=\int_0^{+\infty} e^{-\alpha x}\frac{\sin x}{x}\,\mathrm{d}x\quad(\alpha\ge 0), </eqn></section><p>这是含参变量 <eq> \alpha </eq> 的积分。有了因子 <eq> e^{-\alpha x} </eq>，能保持积分有一致收敛性，这时 <eq> I=I(0) </eq>。</p>
-<p>记</p>
-<section><eqn> f(x,\alpha)=
-\begin{cases}
-1, &amp; x=0,\\
-e^{-\alpha x}\dfrac{\sin x}{x}, &amp; x\ne 0,
-\end{cases} </eqn></section><p>那么 <eq> f_\alpha(x,\alpha)=-e^{-\alpha x}\sin x </eq>，并且 <eq> f(x,\alpha) </eq>，<eq> f_\alpha(x,\alpha) </eq> 是 <eq> 0\le x&lt;+\infty </eq>，<eq> 0\le\alpha&lt;+\infty </eq> 上的连续函数，又</p>
-<section><eqn> \int_0^{+\infty} e^{-\alpha x}\frac{\sin x}{x}\,\mathrm{d}x </eqn></section><p>由例 3 知道关于 <eq> \alpha\ge 0 </eq> 为一致收敛。所以 <eq> I(\alpha) </eq> 是 <eq> [0,+\infty) </eq> 上的连续函数，从而</p>
-<section><eqn> I=I(0)=\lim_{\alpha\to 0}I(\alpha). </eqn></section><p>下面来求 <eq> I(\alpha) </eq>。为此考虑 <eq> I&#x27;(\alpha) </eq>（<eq> \alpha&gt;0 </eq>）。因为</p>
-<section><eqn> \int_0^{+\infty} f_\alpha(x,\alpha)\,\mathrm{d}x=-\int_0^{+\infty} e^{-\alpha x}\sin x\,\mathrm{d}x, </eqn></section><p>这个积分关于 <eq> \alpha </eq> 在任何区间 <eq> [\varepsilon,+\infty) </eq>（<eq> \varepsilon&gt;0 </eq>）上一致收敛，这是因为 <eq> |e^{-\alpha x}\sin x|\le e^{-\varepsilon x} </eq>，而 <eq> \int_0^{+\infty} e^{-\varepsilon x}\,\mathrm{d}x </eq> 收敛。由积分号下求导的定理，得到在 <eq> (\varepsilon,+\infty) </eq> 内成立</p>
-<section><eqn> I&#x27;(\alpha)=\int_0^{+\infty}-e^{-\alpha x}\sin x\,\mathrm{d}x=\left.\frac{e^{-\alpha x}(\alpha\sin x+\cos x)}{1+\alpha^2}\right|_{x=0}^{x=+\infty} </eqn></section><section><eqn> =-\frac{1}{1+\alpha^2}. </eqn></section><p>但对任何 <eq> \alpha&gt;0 </eq>，可取 <eq> \varepsilon&gt;0 </eq>，使 <eq> \varepsilon&lt;\alpha </eq> 即 <eq> [\varepsilon,+\infty) </eq> 中含有 <eq> \alpha </eq>。因此 <eq> I&#x27;(\alpha) </eq> 存在，也就是</p>
-<section><eqn> I&#x27;(\alpha)=-\frac{1}{1+\alpha^2} </eqn></section><p>对 <eq> \alpha&gt;0 </eq> 成立。所以当 <eq> \alpha&gt;0 </eq> 时</p>
-<section><eqn> I(\alpha)=-\arctan\alpha+C. </eqn></section><p>另一方面</p>
-<section><eqn> |I(\alpha)|=\left|\int_0^{+\infty} e^{-\alpha x}\frac{\sin x}{x}\,\mathrm{d}x\right|\le\int_0^{+\infty} e^{-\alpha x}\,\mathrm{d}x=\frac{1}{\alpha}, </eqn></section><p>当 <eq> \alpha\to+\infty </eq> 时，<eq> I(\alpha)\to 0 </eq>。因此得到</p>
-<section><eqn> 0=-\frac{\pi}{2}+C, </eqn></section><p>即</p>
-<section><eqn> C=\frac{\pi}{2}, </eqn></section><p>所以</p>
-<section><eqn> I=I(0)=\lim_{\alpha\to 0}I(\alpha)=\lim_{\alpha\to 0}\left(-\arctan\alpha+\frac{\pi}{2}\right)=\frac{\pi}{2}. </eqn></section><h2 id="五、欧拉积分，B函数和Γ函数">五、欧拉积分，B函数和Γ函数</h2>
-<h3 id="定义与定理-5">定义与定理</h3>
-<p>在数理方程、概率论中会经常遇到以下的含参变量的积分</p>
-<section><eqn> \mathrm{B}(p,q)=\int_0^1 x^{p-1}(1-x)^{q-1}\,\mathrm{d}x,\quad \Gamma(s)=\int_0^{+\infty} x^{s-1}e^{-x}\,\mathrm{d}x, </eqn></section><p>它们依次称为第一类和第二类欧拉积分，或依次称为 Beta 函数和 Gamma 函数，简记为 B 函数和 Γ 函数。不难知道，当 <eq> p&gt;0,q&gt;0 </eq> 时 <eq> \mathrm{B}(p,q) </eq> 收敛；当 <eq> s&gt;0 </eq> 时 <eq> \Gamma(s) </eq> 收敛，其他情形发散。这表明 <eq> \mathrm{B}(p,q) </eq> 的定义域是 <eq> p&gt;0,q&gt;0 </eq>。<eq> \Gamma(s) </eq> 的定义域是 <eq> s&gt;0 </eq>。下面讨论 B 函数和 Γ 函数的一些重要性质。</p>
-<p><strong>1. B函数和Γ函数的连续性</strong></p>
-<p><eq> 1^\circ </eq> B函数的连续性。对任何 <eq> p&gt;0 </eq>，<eq> q&gt;0 </eq>，存在 <eq> p_0,q_0 </eq>，使 <eq> p\ge p_0&gt;0 </eq>，<eq> q\ge q_0&gt;0 </eq>，因为 <eq> x^{p-1}(1-x)^{q-1}\le x^{p_0-1}(1-x)^{q_0-1} </eq>，而 <eq> \int_0^1 x^{p_0-1}(1-x)^{q_0-1}\,\mathrm{d}x </eq> 收敛，所以 <eq> \mathrm{B}(p,q) </eq> 在 <eq> [p_0,+\infty;q_0,+\infty) </eq> 上一致收敛，从而 <eq> \mathrm{B}(p,q) </eq> 在 <eq> p&gt;0,q&gt;0 </eq> 时连续。</p>
-<p><eq> 2^\circ </eq> Γ函数的连续性。<eq> \Gamma(s)=\int_0^{+\infty} x^{s-1}e^{-x}\,\mathrm{d}x </eq> 在任何 <eq> [s_0,S_0] </eq>（<eq> 0&lt;s_0&lt;S_0 </eq>）上一致收敛。事实上，</p>
-<section><eqn> \Gamma(s)=\int_0^1 x^{s-1}e^{-x}\,\mathrm{d}x+\int_1^{+\infty} x^{s-1}e^{-x}\,\mathrm{d}x=I_1(s)+I_2(s). </eqn></section><p>对 <eq> I_1 </eq>，<eq> x^{s-1}e^{-x}\le x^{s_0-1}e^{-x} </eq>，而 <eq> \int_0^1 x^{s_0-1}e^{-x}\,\mathrm{d}x </eq> 收敛，所以 <eq> I_1 </eq> 关于 <eq> s </eq> 在 <eq> [s_0,S_0] </eq> 上一致收敛。</p>
-<p>对 <eq> I_2 </eq>，<eq> x^{s-1}e^{-x}\le x^{S_0-1}e^{-x} </eq>，而 <eq> \int_1^{+\infty} x^{S_0-1}e^{-x}\,\mathrm{d}x </eq> 收敛，所以 <eq> I_2 </eq> 关于 <eq> s </eq> 在 <eq> [s_0,S_0] </eq> 上一致收敛。因此 <eq> \Gamma(s) </eq> 在 <eq> s&gt;0 </eq> 的范围内连续。</p>
-<p>可见 <eq> \mathrm{B}(p,q) </eq>，<eq> \Gamma(s) </eq> 在它们的定义域内是连续函数。</p>
-<p><strong>2. Γ函数的递推公式</strong></p>
-<section><eqn> \Gamma(s+1)=s\Gamma(s)\quad(s&gt;0). </eqn></section><p>这个公式由</p>
-<section><eqn> \Gamma(s+1)=\int_0^{+\infty} x^s e^{-x}\,\mathrm{d}x </eqn></section><section><eqn> =\left.-x^s e^{-x}\right|_0^{+\infty}+s\int_0^{+\infty} x^{s-1}e^{-x}\,\mathrm{d}x=s\Gamma(s) </eqn></section><p>立即得到。</p>
-<p>设 <eq> n&lt;s\le n+1 </eq>，即 <eq> 0&lt;s-n\le 1 </eq>，应用这个公式 <eq> n </eq> 次，得到</p>
-<section><eqn> \Gamma(s+1)=s\Gamma(s)=s(s-1)\Gamma(s-1) </eqn></section><section><eqn> =\cdots=s(s-1)\cdots(s-n)\Gamma(s-n), </eqn></section><p>从这个公式知道，如果 <eq> \Gamma(s) </eq> 在 <eq> 0&lt;s\le 1 </eq> 中之值已知，那么在其他范围的数值由乘法可以计算。</p>
-<p>设 <eq> s=n+1 </eq> 为正整数，那么</p>
-<section><eqn> \Gamma(n+1)=n(n-1)\cdots 2\cdot 1\cdot\Gamma(1) </eqn></section><section><eqn> =n!\int_0^{+\infty} e^{-x}\,\mathrm{d}x=n!, </eqn></section><p>即 <eq> n!=\Gamma(n+1)=\int_0^{+\infty} x^n e^{-x}\,\mathrm{d}x </eq>。因此 <eq> \Gamma(s+1) </eq> 可以看成 <eq> n! </eq> 的推广。</p>
-<p><strong>3. B函数的另一表达式</strong></p>
-<section><eqn> \mathrm{B}(p,q)=2\int_0^{\pi/2}\cos^{2p-1}\theta\sin^{2q-1}\theta\,\mathrm{d}\theta. </eqn></section><p>这只要在 <eq> \mathrm{B}(p,q)=\int_0^1 x^{p-1}(1-x)^{q-1}\,\mathrm{d}x </eq> 中令 <eq> x=\cos^2\theta </eq>，那么 <eq> x^{p-1}=\cos^{2p-2}\theta </eq>，<eq> (1-x)^{q-1}=\sin^{2q-2}\theta </eq>，<eq> \mathrm{d}x=-2\sin\theta\cos\theta\,\mathrm{d}\theta </eq>，于是得到 <eq> \mathrm{B}(p,q)=2\int_0^{\pi/2}\cos^{2p-1}\theta\sin^{2q-1}\theta\,\mathrm{d}\theta </eq>。</p>
-<p><strong>4. 写出（但略去证明）B函数和Γ函数的关系</strong></p>
-<section><eqn> \mathrm{B}(p,q)=\frac{\Gamma(p)\Gamma(q)}{\Gamma(p+q)}\quad(p&gt;0,q&gt;0). </eqn></section><p>这一关系式表明，B函数可以用Γ函数表示，有了Γ函数值，就可以求得B函数的值。</p>
-<h3 id="例题-4">例题</h3>
-<p><strong>例 5</strong>　求二项式积分 <eq> \int_0^1 x^{p-1}(1-x^m)^{q-1}\,\mathrm{d}x </eq>（<eq> p,q,m&gt;0 </eq>）之值。</p>
-<p><strong>解</strong>　作代换 <eq> x^m=t </eq>，便有</p>
-<section><eqn> \int_0^1 x^{p-1}(1-x^m)^{q-1}\,\mathrm{d}x=\frac{1}{m}\int_0^1 t^{\frac{p}{m}-1}(1-t)^{q-1}\,\mathrm{d}t </eqn></section><section><eqn> =\frac{1}{m}\mathrm{B}\left(\frac{p}{m},q\right)=\frac{1}{m}\frac{\Gamma\left(\frac{p}{m}\right)\Gamma(q)}{\Gamma\left(\frac{p}{m}+q\right)}. </eqn></section><p><strong>例 6</strong>　求积分 <eq> \int_0^{+\infty} e^{-x^2}\,\mathrm{d}x </eq> 的值。</p>
-<p><strong>解</strong>　令 <eq> x^2=t </eq>，则</p>
-<section><eqn> \int_0^{+\infty} e^{-x^2}\,\mathrm{d}x=\frac{1}{2}\int_0^{+\infty} t^{-\frac{1}{2}}e^{-t}\,\mathrm{d}t=\frac{1}{2}\Gamma\left(\frac{1}{2}\right). </eqn></section><p>利用 B 函数与 Γ 函数的关系式得</p>
-<section><eqn> \mathrm{B}\left(\frac{1}{2},\frac{1}{2}\right)=\frac{\Gamma\left(\frac{1}{2}\right)\Gamma\left(\frac{1}{2}\right)}{\Gamma(1)}=\left(\Gamma\left(\frac{1}{2}\right)\right)^2, </eqn></section><p>再利用 B 函数的另一表达式，得</p>
-<section><eqn> \mathrm{B}\left(\frac{1}{2},\frac{1}{2}\right)=2\int_0^{\pi/2}\mathrm{d}\theta=\pi, </eqn></section><p>所以</p>
-<section><eqn> \Gamma\left(\frac{1}{2}\right)=\sqrt{\pi},\quad \int_0^{+\infty} e^{-x^2}\,\mathrm{d}x=\frac{\sqrt{\pi}}{2}. </eqn></section>]]></content>
-      <categories>
-        <category>Mathematics</category>
-        <category>数学分析</category>
-      </categories>
-  </entry>
-  <entry>
-    <title>数分笔记 · 第九章 数项级数</title>
-    <url>/2026/11/01/analysis-9-series-number-series/</url>
-    <content><![CDATA[<h2 id="§1-预备知识：上极限和下极限">§1 预备知识：上极限和下极限</h2>
-<h3 id="定义与定理">定义与定理</h3>
-<p><strong>定义</strong>　设 <eq> \{a_n\} </eq> 为有界数列。去掉它最初 <eq> k </eq> 项后，剩下的仍是一个有界数列，记这个数列的上确界为 <eq> \beta_k </eq>，下确界为 <eq> \alpha_k </eq>，亦即</p>
-<section><eqn> \beta_k=\sup_{n&gt;k}\{a_n\}=\sup\{a_{k+1},a_{k+2},a_{k+3},\cdots\}, </eqn></section><section><eqn> \alpha_k=\inf_{n&gt;k}\{a_n\}=\inf\{a_{k+1},a_{k+2},a_{k+3},\cdots\}. </eqn></section><p>可见 <eq> \alpha_k\le\beta_k </eq>。令 <eq> k=1,2,3,\cdots </eq>，于是得到一列 <eq> \{\beta_k\} </eq> 和一列 <eq> \{\alpha_k\} </eq>。显然数列 <eq> \{\beta_k\} </eq> 是单调减少的，<eq> \{\alpha_k\} </eq> 是单调增加的，所以这两个数列的极限都存在。我们称 <eq> \{\beta_k\} </eq> 的极限是 <eq> \{a_n\} </eq> 的上极限，记它是 <eq> H </eq>；<eq> \{\alpha_k\} </eq> 的极限是 <eq> \{a_n\} </eq> 的下极限，记它是 <eq> h </eq>，并分别将上极限和下极限记为 <eq> \varlimsup\limits_{n\to\infty}a_n </eq> 和 <eq> \varliminf\limits_{n\to\infty}a_n </eq>，也就是</p>
-<section><eqn> H=\varlimsup_{n\to\infty}a_n=\lim_{k\to\infty}\sup_{n&gt;k}\{a_n\}=\lim_{k\to\infty}\beta_k, </eqn></section><section><eqn> h=\varliminf_{n\to\infty}a_n=\lim_{k\to\infty}\inf_{n&gt;k}\{a_n\}=\lim_{k\to\infty}\alpha_k. </eqn></section><p>由于 <eq> \alpha_k\le\beta_k </eq>，得 <eq> h\le H </eq>。</p>
-<p>如果数列 <eq> \{a_n\} </eq> 无上界，我们就说 <eq> H=\varlimsup\limits_{n\to\infty}a_n=+\infty </eq>；如果数列 <eq> \{a_n\} </eq> 无下界，就说 <eq> h=\varliminf\limits_{n\to\infty}a_n=-\infty </eq>。</p>
-<h3 id="例题">例题</h3>
-<p><strong>例 1</strong>　<eq> a_n=n+(-1)^{n}\quad(n=1,2,3,\cdots) </eq>。</p>
-<p><strong>解</strong>　它只有两个具有极限的子数列（包括极限为 <eq> \infty </eq> 的情形）：<eq> a_{2k} </eq> 和 <eq> a_{2k+1}\ (k=1,2,3,\cdots) </eq>。前者极限为 <eq> +\infty </eq>，后者极限为 <eq> 0 </eq>，于是</p>
-<section><eqn> \varlimsup_{n\to\infty}a_n=+\infty,\qquad \varliminf_{n\to\infty}a_n=0. </eqn></section><p><strong>例 2</strong>　<eq> a_n=\cos\dfrac{n}{4}\pi\quad(n=0,1,2,\cdots) </eq>。</p>
-<p><strong>解</strong>　由于 <eq> -1\le\cos\dfrac{n}{4}\pi\le 1 </eq>，当 <eq> n=8k\ (k=1,2,\cdots) </eq> 时，<eq> a_{8k}\to 1\ (k\to\infty) </eq>；当 <eq> n=4(2k+1)\ (k=1,2,3,\cdots) </eq> 时，<eq> a_{4(2k+1)}\to-1\ (k\to\infty) </eq>。于是有</p>
-<section><eqn> \varlimsup_{n\to\infty}a_n=1,\qquad \varliminf_{n\to\infty}a_n=-1. </eqn></section><hr>
-<h2 id="§2-级数的收敛性和基本性质">§2 级数的收敛性和基本性质</h2>
-<h3 id="定义与定理-2">定义与定理</h3>
-<p><strong>定义</strong>　若级数 <eq> \sum\limits_{n=1}^{\infty}u_n </eq> 的部分和数列 <eq> \{S_n\} </eq> 收敛于有限值 <eq> S </eq>，即</p>
-<section><eqn> \lim_{n\to\infty}S_n=\lim_{n\to\infty}\sum_{k=1}^{n}u_k=S, </eqn></section><p>则称级数 <eq> \sum\limits_{n=1}^{\infty}u_n </eq> 收敛，记为</p>
-<section><eqn> \sum_{n=1}^{\infty}u_n=S, </eqn></section><p>并称此值 <eq> S </eq> 为级数的和数。若部分和数列 <eq> \{S_n\} </eq> 发散，则称级数 <eq> \sum\limits_{n=1}^{\infty}u_n </eq> 发散。当级数收敛时，又称</p>
-<section><eqn> r_n=S-S_n=\sum_{k=n+1}^{\infty}u_k=u_{n+1}+u_{n+2}+u_{n+3}+\cdots </eqn></section><p>为级数的余和。</p>
-<p><strong>性质 4（收敛的必要条件）</strong>　若级数 <eq> \sum\limits_{n=1}^{\infty}u_n </eq> 收敛，则 <eq> u_n\to 0\ (n\to\infty) </eq>。亦即收敛级数的一般项必趋于 <eq> 0 </eq>。</p>
-<p><strong>证明</strong>　设级数 <eq> \sum\limits_{n=1}^{\infty}u_n </eq> 的部分和数列为 <eq> \{S_n\} </eq>，且 <eq> \lim\limits_{n\to\infty}S_n=S </eq>，由于</p>
-<section><eqn> u_n=S_n-S_{n-1}, </eqn></section><p>得</p>
-<section><eqn> \lim_{n\to\infty}u_n=\lim_{n\to\infty}(S_n-S_{n-1})=S-S=0. </eqn></section><p><strong>定理（柯西收敛原理）</strong>　级数 <eq> \sum\limits_{n=1}^{\infty}u_n </eq> 收敛的充要条件是：对任意给定的正数 <eq> \varepsilon </eq>，总存在 <eq> N </eq>，使得当 <eq> n&gt;N </eq> 时，对于任意的正整数 <eq> p=1,2,3,\cdots </eq>，都成立着</p>
-<section><eqn> |u_{n+1}+u_{n+2}+\cdots+u_{n+p}|&lt;\varepsilon. </eqn></section><p>这个充要条件也可以换一种方式来叙述：对任意给定的正数 <eq> \varepsilon </eq>，总存在 <eq> N </eq>，使得对于任何两个大于 <eq> N </eq> 的正整数 <eq> m </eq> 及 <eq> n </eq>（不妨假设 <eq> n&lt;m </eq>），都成立</p>
-<section><eqn> |S_m-S_n|=|u_{n+1}+u_{n+2}+\cdots+u_m|&lt;\varepsilon, </eqn></section><p>这里 <eq> S_n </eq> 为级数 <eq> \sum\limits_{n=1}^{\infty}u_n </eq> 的部分和。</p>
-<p><strong>证明</strong>　定理的证明是很明显的，因为这就是数列 <eq> \{S_n\} </eq> 收敛的充要条件（亦即数列的柯西收敛原理）。</p>
-<p>由柯西收敛原理立即知道，在一个无穷级数内，去掉或者添上有限多个项，不会影响此级数的敛散性。</p>
-<h3 id="例题-2">例题</h3>
-<p><strong>例 1</strong>　级数 <eq> \sum\limits_{n=1}^{\infty}\left(\dfrac{1}{2}\right)^{n-1} </eq> 的部分和</p>
-<section><eqn> S_n=\sum_{k=1}^{n}\left(\frac{1}{2}\right)^{k-1}=1+\frac{1}{2}+\cdots+\left(\frac{1}{2}\right)^{n-1} </eqn></section><section><eqn> =\frac{1-\left(\dfrac{1}{2}\right)^{n}}{1-\dfrac{1}{2}}=2\left[1-\left(\frac{1}{2}\right)^{n}\right]. </eqn></section><p>由于</p>
-<section><eqn> \lim_{n\to\infty}S_n=\lim_{n\to\infty}2\left[1-\left(\frac{1}{2}\right)^{n}\right]=2, </eqn></section><p>所以级数 <eq> \sum\limits_{n=1}^{\infty}\left(\dfrac{1}{2}\right)^{n-1} </eq> 收敛，其和为 <eq> 2 </eq>，亦即</p>
-<section><eqn> \sum_{n=1}^{\infty}\left(\frac{1}{2}\right)^{n-1}=2. </eqn></section><p><strong>例 2</strong>　级数 <eq> \sum\limits_{n=1}^{\infty}(-1)^{n+1}=1-1+1-1+\cdots </eq> 的部分和数列为</p>
-<section><eqn> S_1=1,\quad S_2=0,\quad \cdots,\quad S_{2n-1}=1,\quad S_{2n}=0,\quad \cdots, </eqn></section><p>部分和数列发散，故级数 <eq> \sum\limits_{n=1}^{\infty}(-1)^{n+1} </eq> 发散。</p>
-<p><strong>例 3</strong>　利用柯西收敛原理来判断级数 <eq> \sum\limits_{n=1}^{\infty}\dfrac{1}{n^{2}} </eq> 的收敛性。</p>
-<p><strong>解</strong>　对任何正整数 <eq> p </eq>，</p>
-<section><eqn> |S_{n+p}-S_n|=\frac{1}{(n+1)^{2}}+\frac{1}{(n+2)^{2}}+\cdots+\frac{1}{(n+p)^{2}} </eqn></section><section><eqn> &lt;\frac{1}{n(n+1)}+\frac{1}{(n+1)(n+2)}+\cdots+\frac{1}{(n+p-1)(n+p)} </eqn></section><section><eqn> =\left(\frac{1}{n}-\frac{1}{n+1}\right)+\left(\frac{1}{n+1}-\frac{1}{n+2}\right)+\cdots+\left(\frac{1}{n+p-1}-\frac{1}{n+p}\right)=\frac{1}{n}-\frac{1}{n+p} </eqn></section><section><eqn> &lt;\frac{1}{n}, </eqn></section><p>于是对任意 <eq> \varepsilon&gt;0 </eq>，存在 <eq> N=\left[\dfrac{1}{\varepsilon}\right] </eq>，当 <eq> n&gt;N </eq> 时，对任何 <eq> p=1,2,3,\cdots </eq>，总成立</p>
-<section><eqn> |S_{n+p}-S_n|&lt;\frac{1}{n}&lt;\varepsilon, </eqn></section><p>按柯西收敛原理，级数 <eq> \sum\limits_{n=1}^{\infty}\dfrac{1}{n^{2}} </eq> 收敛。</p>
-<p><strong>例 4</strong>　判别级数 <eq> \sum\limits_{n=1}^{\infty}\dfrac{1}{n} </eq> 发散。</p>
-<p><strong>解</strong>　考虑</p>
-<section><eqn> |S_{n+p}-S_n|=\frac{1}{n+1}+\frac{1}{n+2}+\cdots+\frac{1}{n+p} </eqn></section><section><eqn> &gt;\frac{1}{n+p}+\frac{1}{n+p}+\cdots+\frac{1}{n+p}\qquad(\text{共 } p \text{ 项}) </eqn></section><section><eqn> =\frac{p}{n+p}. </eqn></section><p>今特别取 <eq> p=n </eq>，得</p>
-<section><eqn> |S_{2n}-S_n|&gt;\frac{1}{2}, </eqn></section><p>故级数 <eq> \sum\limits_{n=1}^{\infty}\dfrac{1}{n} </eq> 必为发散。这是因为如果取 <eq> \varepsilon=\dfrac{1}{2} </eq>，不论 <eq> n </eq> 怎样大，总不能使</p>
-<section><eqn> |S_{2n}-S_n|&lt;\frac{1}{2}. </eqn></section><p><strong>例 5</strong>　证明级数 <eq> \sum\limits_{n=1}^{\infty}\dfrac{(-1)^{n+1}}{n} </eq> 收敛。</p>
-<p><strong>证明</strong>　对任何正整数 <eq> p </eq>，有</p>
-<section><eqn> |S_{n+p}-S_n|=\frac{1}{n+1}-\frac{1}{n+2}+\frac{1}{n+3}-\cdots+(-1)^{p-1}\frac{1}{n+p}, </eqn></section><p>当 <eq> p </eq> 是奇数时，</p>
-<section><eqn> |S_{n+p}-S_n|=\frac{1}{n+1}-\left(\frac{1}{n+2}-\frac{1}{n+3}\right)-\cdots-\left(\frac{1}{n+p-1}-\frac{1}{n+p}\right) </eqn></section><section><eqn> &lt;\frac{1}{n+1}, </eqn></section><p>当 <eq> p </eq> 是偶数时，</p>
-<section><eqn> |S_{n+p}-S_n|=\frac{1}{n+1}-\left(\frac{1}{n+2}-\frac{1}{n+3}\right)-\cdots-\left(\frac{1}{n+p-2}-\frac{1}{n+p-1}\right)-\frac{1}{n+p} </eqn></section><section><eqn> &lt;\frac{1}{n+1}, </eqn></section><p>于是对任何正数 <eq> \varepsilon </eq>，取 <eq> N=\left[\dfrac{1}{\varepsilon}\right]+1 </eq>，那么当 <eq> n&gt;N </eq> 时总成立</p>
-<section><eqn> |S_{n+p}-S_n|&lt;\varepsilon. </eqn></section><p>故级数 <eq> \sum\limits_{n=1}^{\infty}\dfrac{(-1)^{n+1}}{n} </eq> 收敛。</p>
-<hr>
-<h2 id="§3-正项级数">§3 正项级数</h2>
-<h3 id="定义与定理-3">定义与定理</h3>
-<p><strong>基本定理</strong>　如果正项级数的部分和数列具有上界，则此级数收敛。如果正项级数的部分和数列无上界，则此级数发散到 <eq> +\infty </eq>。</p>
-<p><strong>正项级数的比较判别法</strong>　若两个正项级数 <eq> \sum\limits_{n=1}^{\infty}u_n </eq> 和 <eq> \sum\limits_{n=1}^{\infty}v_n </eq> 之间成立着关系：存在常数 <eq> c&gt;0 </eq>，使</p>
-<section><eqn> u_n\le c v_n\qquad(n=1,2,3,\cdots), </eqn></section><p>或者自某项以后（即存在 <eq> N </eq>，当 <eq> n&gt;N </eq> 时）成立以上关系式，那么</p>
-<p>（i）当级数 <eq> \sum\limits_{n=1}^{\infty}v_n </eq> 收敛时，级数 <eq> \sum\limits_{n=1}^{\infty}u_n </eq> 亦收敛。</p>
-<p>（ii）当级数 <eq> \sum\limits_{n=1}^{\infty}u_n </eq> 发散时，级数 <eq> \sum\limits_{n=1}^{\infty}v_n </eq> 亦发散。</p>
-<p><strong>证明</strong>　设 <eq> \sum\limits_{n=1}^{\infty}u_n </eq> 和 <eq> \sum\limits_{n=1}^{\infty}v_n </eq> 的部分和分别为 <eq> U_n </eq> 和 <eq> V_n </eq>，于是成立着 <eq> U_n\le c V_n </eq>，当 <eq> \sum\limits_{n=1}^{\infty}v_n </eq> 收敛时，<eq> V_n </eq> 为有界，故 <eq> U_n </eq> 亦必有界，得知 <eq> \sum\limits_{n=1}^{\infty}u_n </eq> 收敛。当 <eq> \sum\limits_{n=1}^{\infty}u_n </eq> 发散时，<eq> U_n </eq> 无上界，于是 <eq> V_n </eq> 亦无上界，故 <eq> \sum\limits_{n=1}^{\infty}v_n </eq> 发散。</p>
-<p><strong>比较判别法（极限形式）</strong>　给定两正项级数 <eq> \sum\limits_{n=1}^{\infty}u_n </eq> 和 <eq> \sum\limits_{n=1}^{\infty}v_n </eq>，若有</p>
-<section><eqn> \lim_{n\to\infty}\frac{u_n}{v_n}=l\qquad(0&lt;l&lt;+\infty), </eqn></section><p>那么这两个级数同时收敛或同时发散。</p>
-<p><strong>证明</strong>　利用极限存在的定义，立即可知，存在 <eq> N </eq>，当 <eq> n&gt;N </eq> 时成立着</p>
-<section><eqn> \frac{l}{2}v_n&lt;u_n&lt;\frac{3}{2}lv_n, </eqn></section><p>再利用比较判别法，便证明了结论。</p>
-<p><strong>柯西判别法</strong>　设 <eq> \sum\limits_{n=1}^{\infty}u_n </eq> 为正项级数。若从某一项起（即存在 <eq> N </eq>，当 <eq> n&gt;N </eq> 时）成立着 <eq> \sqrt[n]{u_n}\le q&lt;1 </eq>（<eq> q </eq> 为某确定的常数），则级数 <eq> \sum\limits_{n=1}^{\infty}u_n </eq> 收敛。若从某一项起成立着 <eq> \sqrt[n]{u_n}\ge 1 </eq>，则级数 <eq> \sum\limits_{n=1}^{\infty}u_n </eq> 发散。</p>
-<p><strong>证明</strong>　若当 <eq> n&gt;N </eq> 时成立 <eq> \sqrt[n]{u_n}\le q&lt;1 </eq>，那么有</p>
-<section><eqn> u_n\le q^{n}, </eqn></section><p>而级数 <eq> \sum\limits_{n=1}^{\infty}q^{n}\ (q&lt;1) </eq> 是收敛的，再根据比较判别法得知 <eq> \sum\limits_{n=1}^{\infty}u_n </eq> 收敛。</p>
-<p>若当 <eq> n&gt;N </eq> 时成立 <eq> \sqrt[n]{u_n}\ge 1 </eq>，那么有</p>
-<section><eqn> u_n\ge 1, </eqn></section><p>因此级数的一般项 <eq> u_n </eq> 不趋于零，故级数 <eq> \sum\limits_{n=1}^{\infty}u_n </eq> 发散。</p>
-<p><strong>柯西判别法（极限形式）</strong>　对于正项级数 <eq> \sum\limits_{n=1}^{\infty}u_n </eq>，设</p>
-<section><eqn> r=\varlimsup_{n\to\infty}\sqrt[n]{u_n}, </eqn></section><p>那么，当 <eq> r&lt;1 </eq> 时此级数必为收敛，当 <eq> r&gt;1 </eq> 时此级数发散，而当 <eq> r=1 </eq> 时此级数的收敛性需进一步判定。</p>
-<p><strong>证明</strong>　（i）先证明当 <eq> r&lt;1 </eq> 时的情形。</p>
-<p>由于 <eq> r&lt;1 </eq>，总可选取适当小的一个正数 <eq> \varepsilon_0 </eq> 使 <eq> r+\varepsilon_0&lt;1 </eq>。再按照本章 §1 上（下）极限的定理 1，在数列 <eq> \{\sqrt[n]{u_n}\} </eq> 中最多只有有限多个项，其 <eq> n </eq> 次根大于或等于 <eq> r+\varepsilon_0 </eq>，换句话说，存在正整数 <eq> N </eq>，当 <eq> n&gt;N </eq> 时有</p>
-<section><eqn> \sqrt[n]{u_n}&lt;r+\varepsilon_0&lt;1. </eqn></section><p>应用刚才已经证明的柯西判别法，这里 <eq> q=r+\varepsilon_0 </eq>，立即得知，级数 <eq> \sum\limits_{n=1}^{\infty}u_n </eq> 收敛。</p>
-<p>（ii）再证明 <eq> r&gt;1 </eq> 时的情形。</p>
-<p>由于 <eq> r&gt;1 </eq>，总可选取适当小的一个正数 <eq> \varepsilon_0 </eq> 使 <eq> r-\varepsilon_0&gt;1 </eq>。再按照本章 §1 上（下）极限定理 1，在数列中将有无穷多个项，它的 <eq> n </eq> 次根大于或等于 <eq> r-\varepsilon_0 </eq>，换句话说，将有无穷多个如此的 <eq> u_n </eq>，记它们为 <eq> u_{n_k}\ (k=1,2,3,\cdots) </eq>，使得</p>
-<section><eqn> u_{n_k}&gt;(r-\varepsilon_0)^{n_k}&gt;1, </eqn></section><p>于是，级数 <eq> \sum\limits_{n=1}^{\infty}u_n </eq> 的一般项 <eq> u_n </eq> 必不趋于零，因而此级数发散。</p>
-<p>（iii）最后考虑 <eq> r=1 </eq> 时的情形。</p>
-<p>为了表明级数 <eq> \sum\limits_{n=1}^{\infty}u_n </eq> 的敛散性尚需进一步判定，我们举两个例子说明之。例如级数</p>
-<section><eqn> \sum_{n=1}^{\infty}\frac{1}{n}\quad\text{和}\quad\sum_{n=1}^{\infty}\frac{1}{n^{2}}, </eqn></section><p>这两个级数的 <eq> r </eq> 都等于 <eq> 1 </eq>，但前者发散，后者收敛。</p>
-<p><strong>达朗贝尔判别法</strong>　设 <eq> \sum\limits_{n=1}^{\infty}u_n </eq> 为正项级数，若从某一项起成立着 <eq> \dfrac{u_n}{u_{n-1}}\le q&lt;1 </eq>（<eq> q </eq> 为确定的数，<eq> n&gt;N </eq>），则级数 <eq> \sum\limits_{n=1}^{\infty}u_n </eq> 收敛。若从某一项起 <eq> \dfrac{u_n}{u_{n-1}}\ge 1\ (n&gt;N) </eq>，则级数 <eq> \sum\limits_{n=1}^{\infty}u_n </eq> 发散。</p>
-<p>它的证明留给读者去完成。</p>
-<p><strong>达朗贝尔判别法（极限形式）</strong>　对于正项级数 <eq> \sum\limits_{n=1}^{\infty}u_n </eq>，当</p>
-<section><eqn> \varlimsup_{n\to\infty}\frac{u_n}{u_{n-1}}=\overline{r}&lt;1 </eqn></section><p>时，级数 <eq> \sum\limits_{n=1}^{\infty}u_n </eq> 收敛。当</p>
-<section><eqn> \varliminf_{n\to\infty}\frac{u_n}{u_{n-1}}=\underline{r}&gt;1 </eqn></section><p>时，级数 <eq> \sum\limits_{n=1}^{\infty}u_n </eq> 发散。而当 <eq> \overline{r}=1 </eq> 或者 <eq> \underline{r}=1 </eq> 时，级数 <eq> \sum\limits_{n=1}^{\infty}u_n </eq> 的敛散性需进一步判定。</p>
-<p>它的证明和柯西判别法的极限形式的证明完全相仿。这里不重复了。</p>
-<p><strong>柯西积分判别法</strong>　对于正项级数 <eq> \sum\limits_{n=1}^{\infty}u_n </eq>，设 <eq> \{u_n\} </eq> 为单调减少的数列，作一个连续的单调减少的正值函数 <eq> f(x)\ (x&gt;0) </eq>，使得当 <eq> x </eq> 等于正整数 <eq> n </eq> 时，其函数值恰为 <eq> u_n </eq>，亦即 <eq> f(n)=u_n </eq>。那么，级数 <eq> \sum\limits_{n=1}^{\infty}u_n </eq> 与数列 <eq> \{A_n\} </eq>，这里 <eq> A_n=\int_{1}^{n}f(x)\,\mathrm{d}x </eq>，同为收敛或同为发散。</p>
-<p><strong>证明</strong>　由于</p>
-<section><eqn> u_{k-1}=\int_{k-1}^{k}u_{k-1}\,\mathrm{d}x\ge\int_{k-1}^{k}f(x)\,\mathrm{d}x\ge\int_{k-1}^{k}u_k\,\mathrm{d}x=u_k, </eqn></section><p>所以</p>
-<section><eqn> \sum_{k=2}^{n}u_{k-1}\ge\sum_{k=2}^{n}\int_{k-1}^{k}f(x)\,\mathrm{d}x=\int_{1}^{n}f(x)\,\mathrm{d}x\ge\sum_{k=2}^{n}u_k, </eqn></section><p>由此即得证明。</p>
-<h3 id="例题-3">例题</h3>
-<p><strong>例 1</strong>　判定级数 <eq> \sum\limits_{n=1}^{\infty}\sin\dfrac{1}{n} </eq> 的敛散性。</p>
-<p><strong>解</strong>　因为</p>
-<section><eqn> \lim_{n\to\infty}\frac{\sin\dfrac{1}{n}}{\dfrac{1}{n}}=1, </eqn></section><p>而级数 <eq> \sum\limits_{n=1}^{\infty}\dfrac{1}{n} </eq> 是发散的。由比较判别法知道，级数 <eq> \sum\limits_{n=1}^{\infty}\sin\dfrac{1}{n} </eq> 亦发散。</p>
-<p><strong>例 2</strong>　判定级数 <eq> \sum\limits_{n=1}^{\infty}\left(\dfrac{\alpha}{n}\right)^{n}\ (\alpha&gt;0) </eq> 的敛散性。</p>
-<p><strong>解</strong>　因为</p>
-<section><eqn> \lim_{n\to\infty}\sqrt[n]{\left(\frac{\alpha}{n}\right)^{n}}=\lim_{n\to\infty}\frac{\alpha}{n}=0, </eqn></section><p>根据柯西判别法的极限形式，此时 <eq> r=0&lt;1 </eq>，故级数收敛。</p>
-<p><strong>例 3</strong>　考察级数 <eq> \sum\limits_{n=1}^{\infty}\dfrac{\alpha^{n}}{n^{s}}\ (s&gt;0,\ \alpha&gt;0) </eq> 的敛散性。</p>
-<p><strong>解</strong>　应用达朗贝尔判别法</p>
-<section><eqn> \lim_{n\to\infty}\frac{u_{n+1}}{u_n}=\lim_{n\to\infty}\frac{\alpha^{n+1}}{(n+1)^{s}}\cdot\frac{n^{s}}{\alpha^{n}}=\alpha\cdot\lim_{n\to\infty}\left(\frac{n}{n+1}\right)^{s}=\alpha, </eqn></section><p>因此，当 <eq> \alpha&lt;1 </eq> 时级数收敛。当 <eq> \alpha&gt;1 </eq> 时级数发散。而当 <eq> \alpha=1 </eq> 时，级数为 <eq> \sum\limits_{n=1}^{\infty}\dfrac{1}{n^{s}} </eq>，它的敛散性需要进一步判断（参见本节例 5）。</p>
-<p><strong>例 4</strong>　考察级数 <eq> \sum\limits_{n=1}^{\infty}x^{n}\ (x\ge 0) </eq> 的敛散性。</p>
-<p><strong>解</strong>　此级数是一个几何级数，这里利用柯西判别法来判别它的敛散性。因为</p>
-<section><eqn> \lim_{n\to\infty}\sqrt[n]{x^{n}}=x, </eqn></section><p>按照柯西判别法，当 <eq> x&lt;1 </eq> 时级数收敛，当 <eq> x&gt;1 </eq> 时级数发散。而当 <eq> x=1 </eq> 时，级数为 <eq> 1+1+1+\cdots </eq>，显然是发散的。</p>
-<p><strong>例 5</strong>　考察级数 <eq> \sum\limits_{n=1}^{\infty}\dfrac{1}{n^{p}}\ (p&gt;0) </eq> 的敛散性，这个级数通常称为 <eq> p </eq> 级数。</p>
-<p><strong>解</strong>　作 <eq> f(x)=\dfrac{1}{x^{p}} </eq>，考虑积分（<eq> p\ne 1 </eq>）。</p>
-<section><eqn> \lim_{n\to\infty}\int_{1}^{n}\frac{1}{x^{p}}\,\mathrm{d}x=\frac{1}{1-p}\lim_{n\to\infty}\left(n^{1-p}-1\right) </eqn></section><section><eqn> =\begin{cases}\dfrac{1}{p-1}, &amp; \text{当 } p&gt;1\ \text{（收敛）},\\[2mm] \infty, &amp; \text{当 } p&lt;1\ \text{（发散）},\end{cases} </eqn></section><p>而当 <eq> p=1 </eq> 时，级数 <eq> \sum\limits_{n=1}^{\infty}\dfrac{1}{n} </eq> 已知是发散的。因此对于 <eq> p </eq> 级数来说，当 <eq> 0&lt;p\le 1 </eq> 时发散，当 <eq> p&gt;1 </eq> 时收敛。</p>
-<p><strong>例 6</strong>　证明级数 <eq> \sum\limits_{n=2}^{\infty}\dfrac{1}{n\ln n} </eq> 发散，级数 <eq> \sum\limits_{n=2}^{\infty}\dfrac{1}{n(\ln n)^{2}} </eq> 收敛。</p>
-<p><strong>证明</strong>　因为</p>
-<section><eqn> \lim_{n\to\infty}\int_{2}^{n}\frac{\mathrm{d}x}{x\ln x}=\lim_{n\to\infty}\left[\ln\ln n-\ln\ln 2\right]=\infty, </eqn></section><p>所以级数 <eq> \sum\limits_{n=2}^{\infty}\dfrac{1}{n\ln n} </eq> 为发散。又因为</p>
-<section><eqn> \lim_{n\to\infty}\int_{2}^{n}\frac{\mathrm{d}x}{x(\ln x)^{2}}=\lim_{n\to\infty}\left(\frac{1}{\ln 2}-\frac{1}{\ln n}\right)=\frac{1}{\ln 2}, </eqn></section><p>所以级数 <eq> \sum\limits_{n=2}^{\infty}\dfrac{1}{n(\ln n)^{2}} </eq> 为收敛。</p>
-<hr>
-<h2 id="§4-任意项级数">§4 任意项级数</h2>
-<h3 id="定义与定理-4">定义与定理</h3>
-<p><strong>定义</strong>　对于级数 <eq> \sum\limits_{n=1}^{\infty}u_n </eq>，如果其每一项加上绝对值以后所组成的正项级数 <eq> \sum\limits_{n=1}^{\infty}|u_n| </eq> 收敛，则称级数 <eq> \sum\limits_{n=1}^{\infty}u_n </eq> 为<strong>绝对收敛</strong>。如果 <eq> \sum\limits_{n=1}^{\infty}|u_n| </eq> 发散但 <eq> \sum\limits_{n=1}^{\infty}u_n </eq> 却是收敛的，则称级数 <eq> \sum\limits_{n=1}^{\infty}u_n </eq> 为<strong>条件收敛</strong>。条件收敛的级数是存在的，例如级数 <eq> \sum\limits_{n=1}^{\infty}\dfrac{(-1)^{n+1}}{n} </eq> 就是一个条件收敛级数。</p>
-<p><strong>定义</strong>　凡正负项相间的级数，也就是形如</p>
-<section><eqn> u_1-u_2+u_3-u_4+\cdots+(-1)^{n+1}u_n+\cdots </eqn></section><p>的级数，其中 <eq> u_n&gt;0\ (n=1,2,\cdots) </eq>，称为<strong>交错级数</strong>。</p>
-<p><strong>莱布尼茨定理</strong>　如果一个交错级数 <eq> \sum\limits_{n=1}^{\infty}(-1)^{n+1}u_n </eq> 的项满足以下两个条件：</p>
-<p>（i）单调减少 <eq> u_n\ge u_{n+1}\quad(n=1,2,3,\cdots) </eq>；</p>
-<p>（ii）<eq> \lim\limits_{n\to\infty}u_n=0 </eq>，</p>
-<p>则</p>
-<p><eq> 1^{\circ} </eq> 级数 <eq> \sum\limits_{n=1}^{\infty}(-1)^{n+1}u_n </eq> 收敛；</p>
-<p><eq> 2^{\circ} </eq> 它的余和 <eq> r_n </eq> 的符号与余和第一项的符号相同，并且余和的绝对值不超过余和的第一项的绝对值：<eq> |r_n|\le u_{n+1} </eq>。</p>
-<p>注：凡满足定理条件（i）、（ii）的交错级数称为莱布尼茨型级数。于是定理又可以这样叙述：莱布尼茨型的级数必收敛，且其余和的符号相同于余和第一项的符号，余和的绝对值不超过余和第一项的绝对值。</p>
-<p><strong>证明</strong>　设级数 <eq> \sum\limits_{n=1}^{\infty}(-1)^{n+1}u_n </eq> 的部分和为 <eq> S_n </eq>，现在考察由偶数个项所组成的部分和数列 <eq> \{S_{2m}\} </eq> 及由奇数个项所组成的部分和数列 <eq> \{S_{2m+1}\} </eq>。</p>
-<p>对于偶数个项的部分和数列 <eq> \{S_{2m}\} </eq> 有</p>
-<section><eqn> S_{2m}=(u_1-u_2)+(u_3-u_4)+\cdots+(u_{2m-1}-u_{2m}), </eqn></section><section><eqn> S_{2m+2}=(u_1-u_2)+(u_3-u_4)+\cdots+(u_{2m-1}-u_{2m})+(u_{2m+1}-u_{2m+2}), </eqn></section><p>由定理的条件（i），即对一切 <eq> n </eq> 成立 <eq> u_{n-1}-u_n\ge 0 </eq>，所以数列 <eq> \{S_{2m}\} </eq> 为单调增加的数列。另一方面</p>
-<section><eqn> S_{2m}=u_1-(u_2-u_3)-\cdots-(u_{2m-2}-u_{2m-1})-u_{2m}\le u_1, </eqn></section><p>可见数列 <eq> \{S_{2m}\} </eq> 是有界的。按照单调有界数列必有极限的定理，数列 <eq> \{S_{2m}\} </eq> 极限存在</p>
-<section><eqn> \lim_{m\to\infty}S_{2m}=S. </eqn></section><p>对于奇数个项的部分和数列 <eq> \{S_{2m+1}\} </eq> 有</p>
-<section><eqn> S_{2m+1}=S_{2m}+u_{2m+1}. </eqn></section><p>再由定理的条件（ii），得到</p>
-<section><eqn> \lim_{m\to\infty}S_{2m+1}=\lim_{m\to\infty}S_{2m}+\lim_{m\to\infty}u_{2m+1}=S. </eqn></section><p>这样一来，证明了对数列 <eq> \{S_n\} </eq> 而言，它的两个子列 <eq> \{S_{2m}\} </eq> 及 <eq> \{S_{2m+1}\} </eq> 都收敛于 <eq> S </eq>，不难证明数列 <eq> \{S_n\} </eq> 本身亦应收敛于 <eq> S </eq>，到此便证明了定理的第一个论断，莱布尼茨型级数必收敛。</p>
-<p>由刚才的证明容易知道，对于莱布尼茨型级数 <eq> \sum\limits_{n=1}^{\infty}(-1)^{n+1}u_n </eq> 必有</p>
-<section><eqn> 0\le\sum_{n=1}^{\infty}(-1)^{n+1}u_n\le u_1, </eqn></section><p>同样地，对于形如 <eq> \sum\limits_{n=1}^{\infty}(-1)^{n}u_n </eq> 的莱布尼茨型级数，只要在上式乘上一个 <eq> -1 </eq> 的因子，就得到</p>
-<section><eqn> -u_1\le\sum_{n=1}^{\infty}(-1)^{n}u_n\le 0. </eqn></section><p>这样便获得了一个重要事实：莱布尼茨型级数，其和的符号与这个级数的第一项的符号相同，其和的绝对值将不超过第一项的绝对值。</p>
-<p>利用上面的这一事实，立即可以证明定理的第二个论断：因为莱布尼茨型级数 <eq> \sum\limits_{n=1}^{\infty}(-1)^{n+1}u_n </eq> 的余和 <eq> r_n=\sum\limits_{k=n+1}^{\infty}(-1)^{k+1}u_k </eq> 也是一个莱布尼茨型级数，所以余和 <eq> r_n </eq> 的符号与余和第一项的符号相同，并且 <eq> |r_n|\le u_{n+1} </eq>。到此，定理全部证明完毕。</p>
-<p><strong>阿贝尔变换</strong>　对下面的和数</p>
-<section><eqn> S=\sum_{i=1}^{m}a_i b_i=a_1b_1+a_2b_2+\cdots+a_m b_m, </eqn></section><p>阿贝尔给出了一个初等的变换。设：</p>
-<section><eqn> B_1=b_1,\quad B_2=b_1+b_2,\quad B_3=b_1+b_2+b_3,\quad \cdots,\quad B_m=b_1+b_2+\cdots+b_m, </eqn></section><p>于是 <eq> b_1=B_1,\ b_2=B_2-B_1,\ b_3=B_3-B_2,\ \cdots,\ b_m=B_m-B_{m-1} </eq>，这样，就可以把和数 <eq> S </eq> 写为</p>
-<section><eqn> S=\sum_{i=1}^{m}a_i b_i </eqn></section><section><eqn> =a_1B_1+a_2(B_2-B_1)+a_3(B_3-B_2)+\cdots+a_m(B_m-B_{m-1}) </eqn></section><section><eqn> =(a_1-a_2)B_1+(a_2-a_3)B_2+\cdots+(a_{m-1}-a_m)B_{m-1}+a_m B_m </eqn></section><section><eqn> =\sum_{i=1}^{m-1}(a_i-a_{i+1})B_i+a_m B_m, </eqn></section><p>这个变换式</p>
-<section><eqn> \sum_{i=1}^{m}a_i b_i=\sum_{i=1}^{m-1}(a_i-a_{i+1})B_i+a_m B_m, </eqn></section><p>就是所要的<strong>阿贝尔变换</strong>。</p>
-<p><strong>阿贝尔引理</strong>　如果</p>
-<p>（i）<eq> \{a_i\}\ (i=1,2,\cdots,m) </eq> 为单调（增加或减少）的；</p>
-<p>（ii）<eq> B_i=b_1+b_2+\cdots+b_i </eq>，<eq> |B_i|\ (i=1,2,\cdots,m) </eq> 有界，<eq> |B_i|\le M </eq>，</p>
-<p>则</p>
-<section><eqn> |S|=\left|\sum_{i=1}^{m}a_i b_i\right|\le M\left(|a_1|+2|a_m|\right). </eqn></section><p><strong>证明</strong>　利用阿贝尔变换</p>
-<section><eqn> |S|=\left|\sum_{i=1}^{m}a_i b_i\right|\le\sum_{i=1}^{m-1}|a_i-a_{i+1}|\cdot|B_i|+|a_m B_m|, </eqn></section><p>由于每一个 <eq> a_i-a_{i+1}\ (i=1,2,\cdots,m-1) </eq> 都是同号的，<eq> |B_i|\le M\ (i=1,2,\cdots,m) </eq>，于是有</p>
-<section><eqn> |S|\le M\cdot\left|\sum_{i=1}^{m-1}(a_i-a_{i+1})\right|+M\cdot|a_m|\le M\left(|a_1|+2|a_m|\right). </eqn></section><p><strong>阿贝尔判别法</strong>　如果</p>
-<p>（i）级数 <eq> \sum\limits_{n=1}^{\infty}b_n </eq> 收敛；</p>
-<p>（ii）数列 <eq> \{a_n\} </eq> 单调有界，<eq> |a_n|\le K\quad(n=1,2,3,\cdots) </eq>，</p>
-<p>则级数 <eq> \sum\limits_{n=1}^{\infty}a_n b_n </eq> 收敛。</p>
-<p><strong>证明</strong>　利用阿贝尔引理来估计和数</p>
-<section><eqn> \sum_{k=n+1}^{n+m}a_k b_k=\sum_{i=1}^{m}a_{n+i}b_{n+i}. </eqn></section><p>由条件（i），级数 <eq> \sum\limits_{n=1}^{\infty}b_n </eq> 是收敛的，按照柯西收敛原理，对任何 <eq> \varepsilon&gt;0 </eq>，存在 <eq> N </eq>，使当 <eq> n&gt;N </eq> 时，对不论怎样的正整数 <eq> p </eq>，成立</p>
-<section><eqn> |b_{n+1}+b_{n+2}+\cdots+b_{n+p}|&lt;\varepsilon, </eqn></section><p>因而，可以取这个 <eq> \varepsilon </eq> 为引理中提到的数 <eq> M </eq>，于是当 <eq> n&gt;N </eq> 时，对任何正整数 <eq> m </eq>，应用引理，有</p>
-<section><eqn> \left|\sum_{k=n+1}^{n+m}a_k b_k\right|\le\varepsilon\left(|a_{n+1}|+2|a_{n+m}|\right)\le 3K\varepsilon, </eqn></section><p>这样便证明了级数 <eq> \sum\limits_{n=1}^{\infty}a_n b_n </eq> 收敛。</p>
-<p><strong>狄利克雷判别法</strong>　如果</p>
-<p>（i）级数 <eq> \sum\limits_{n=1}^{\infty}b_n </eq> 的部分和 <eq> B_n </eq> 有界，<eq> |B_n|\le M\quad(n=1,2,\cdots) </eq>；</p>
-<p>（ii）数列 <eq> \{a_n\} </eq> 单调趋于零，</p>
-<p>则级数 <eq> \sum\limits_{n=1}^{\infty}a_n b_n </eq> 收敛。</p>
-<p><strong>证明</strong>　仍旧应用阿贝尔引理来估计和数 <eq> \sum\limits_{k=n+1}^{n+m}a_k b_k </eq>。由条件（ii）<eq> a_n\to 0\ (n\to\infty) </eq>，则对任意给定正数 <eq> \varepsilon </eq>，存在 <eq> N </eq>，当 <eq> n&gt;N </eq> 时，有</p>
-<section><eqn> |a_n|&lt;\varepsilon. </eqn></section><p>此外，由于条件（i），显然有</p>
-<section><eqn> |b_{n+1}+b_{n+2}+\cdots+b_{n+p}|=|B_{n+p}-B_n|\le 2M, </eqn></section><p>于是引理中的数 <eq> M </eq> 就是这里的 <eq> 2M </eq>，所以当 <eq> n&gt;N </eq> 时，对任何正整数 <eq> m </eq> 成立</p>
-<section><eqn> \left|\sum_{k=n+1}^{n+m}a_k b_k\right|\le 2M\left(|a_{n+1}|+2|a_{n+m}|\right)&lt;6M\cdot\varepsilon, </eqn></section><p>这就证明了级数 <eq> \sum\limits_{n=1}^{\infty}a_n b_n </eq> 的收敛性。</p>
-<p>这两个判别法还有着下面的关系：从狄利克雷判别法可以推导出阿贝尔判别法，事实上，由阿贝尔判别法的假设可以知道数列 <eq> \{a_n\} </eq> 极限存在，设此极限为 <eq> a </eq>。如令考虑两个级数的和</p>
-<section><eqn> \sum_{n=1}^{\infty}(a_n-a)b_n+a\sum_{n=1}^{\infty}b_n. </eqn></section><p>由所给条件和狄利克雷判别法，这两个级数都是收敛的。而它们的和正是级数 <eq> \sum\limits_{n=1}^{\infty}a_n b_n </eq>，因此它是收敛的。</p>
-<p>另外，交错级数的莱布尼茨定理也可以作为狄利克雷判别法的一个特别情况。这是因为，对于莱布尼茨型的级数 <eq> \sum\limits_{n=1}^{\infty}(-1)^{n+1}u_n </eq>，也可以看成为 <eq> \sum\limits_{n=1}^{\infty}a_n b_n </eq> 的级数，其中 <eq> a_n=u_n </eq>，<eq> b_n=(-1)^{n+1}\ (n=1,2,\cdots) </eq>，再利用狄利克雷判别法，即得莱布尼茨定理。</p>
-<p>上面的事实说明，狄利克雷判别法包含了阿贝尔判别法，狄利克雷判别法还包含了交错级数的莱布尼茨定理，因而从理论上说，只要有狄利克雷判别法，就用不着阿贝尔判别法和交错级数的莱布尼茨定理。然而在许多具体的级数的判别中，运用后两个判别法会更直截了当，会更方便。</p>
-<h3 id="例题-4">例题</h3>
-<p><strong>例 1</strong>　判别级数 <eq> \sum\limits_{n=1}^{\infty}(-1)^{n}\dfrac{x^{n}}{n}\ (x&gt;0) </eq> 的敛散性。</p>
-<p><strong>解</strong>　考察级数</p>
-<section><eqn> \sum_{n=1}^{\infty}\left|(-1)^{n}\frac{x^{n}}{n}\right|=\sum_{n=1}^{\infty}\frac{x^{n}}{n}. </eqn></section><p>由达朗贝尔判别法判出：当 <eq> x&lt;1 </eq> 时级数 <eq> \sum\limits_{n=1}^{\infty}\dfrac{x^{n}}{n} </eq> 收敛，而当 <eq> x&gt;1 </eq> 时级数为发散。因此可以断言：</p>
-<p>当 <eq> x&lt;1 </eq> 时，级数 <eq> \sum\limits_{n=1}^{\infty}(-1)^{n}\dfrac{x^{n}}{n} </eq> 绝对收敛；</p>
-<p>当 <eq> x&gt;1 </eq> 时，级数 <eq> \sum\limits_{n=1}^{\infty}(-1)^{n}\dfrac{x^{n}}{n} </eq> 发散；</p>
-<p>当 <eq> x=1 </eq> 时，级数 <eq> \sum\limits_{n=1}^{\infty}\left|\dfrac{(-1)^{n}}{n}\right| </eq> 发散而 <eq> \sum\limits_{n=1}^{\infty}\dfrac{(-1)^{n}}{n} </eq> 收敛，故为条件收敛。</p>
-<p><strong>例 2</strong>　级数 <eq> \sum\limits_{n=1}^{\infty}\dfrac{(-1)^{n+1}}{n^{s}}\ (s&gt;0) </eq> 是一个莱布尼茨型级数，因此它是收敛的。再利用柯西积分判别法知道，当 <eq> s&gt;1 </eq> 时，级数绝对收敛，而当 <eq> 0&lt;s\le 1 </eq> 时级数条件收敛。</p>
-<p><strong>例 3</strong>　考虑级数 <eq> \sum\limits_{n=1}^{\infty}\dfrac{(-\alpha)^{n}}{n^{s}}\ (s&gt;0,\ \alpha&gt;0) </eq>。</p>
-<p>应用达朗贝尔判别法，当 <eq> \alpha&lt;1 </eq> 时级数绝对收敛，当 <eq> \alpha&gt;1 </eq> 时级数发散。而当 <eq> \alpha=1 </eq> 时级数是一个莱布尼茨型级数，和例 2 的级数仅差一符号，此时当 <eq> s&gt;1 </eq> 时为绝对收敛，当 <eq> s\le 1 </eq> 时为条件收敛。总结得</p>
-<p>当 <eq> \alpha&lt;1 </eq> 时，级数 <eq> \sum\limits_{n=1}^{\infty}\dfrac{(-\alpha)^{n}}{n^{s}}\ (s&gt;0,\ \alpha&gt;0) </eq> 绝对收敛；</p>
-<p>当 <eq> \alpha&gt;1 </eq> 时，级数发散；</p>
-<p>当 <eq> \alpha=1 </eq>，而 <eq> s&gt;1 </eq> 时，级数绝对收敛；</p>
-<p>当 <eq> \alpha=1 </eq>，而 <eq> s\le 1 </eq> 时，级数条件收敛。</p>
-<p><strong>例 4</strong>　若级数 <eq> \sum\limits_{n=1}^{\infty}u_n </eq> 收敛，则级数 <eq> \sum\limits_{n=1}^{\infty}\dfrac{u_n}{n} </eq>，<eq> \sum\limits_{n=1}^{\infty}\dfrac{u_n}{\sqrt{n}} </eq>，<eq> \sum\limits_{n=1}^{\infty}\dfrac{nu_n}{n+1} </eq> 都收敛。这只要应用一下阿贝尔判别法即得。</p>
-<p><strong>例 5</strong>　若数列 <eq> \{a_n\} </eq> 单调趋于零，那么级数</p>
-<section><eqn> \sum_{n=1}^{\infty}a_n\sin nx\quad\text{和}\quad\sum_{n=1}^{\infty}a_n\cos nx, </eqn></section><p>前者对任何 <eq> x </eq> 都收敛，后者对任何 <eq> x\ne 2k\pi </eq> 都收敛。而当 <eq> x=2k\pi </eq> 时，需根据 <eq> a_n </eq> 的性质作进一步判别。</p>
-<p>先考虑当 <eq> x\ne 2k\pi </eq> 时，级数 <eq> \sum\limits_{k=1}^{\infty}\sin kx </eq> 的部分和 <eq> \sum\limits_{k=1}^{n}\sin kx </eq>，利用和差化积的公式</p>
-<section><eqn> \sin A\cdot\sin B=\frac{1}{2}\left[\cos(A-B)-\cos(A+B)\right] </eqn></section><p>立即得到当 <eq> x\ne 2k\pi </eq> 时</p>
-<section><eqn> 2\sin\frac{x}{2}\left(\sin x+\sin 2x+\cdots+\sin nx\right)=\cos\frac{x}{2}-\cos\frac{2n+1}{2}x, </eqn></section><p>于是部分和</p>
-<section><eqn> \left|\sum_{k=1}^{n}\sin kx\right|\le\frac{2}{2\left|\sin\dfrac{x}{2}\right|}=\frac{1}{\left|\sin\dfrac{x}{2}\right|}. </eqn></section><p>用同样方法，也可以得到级数 <eq> \sum\limits_{n=1}^{\infty}\cos nx </eq> 的部分和满足</p>
-<section><eqn> \left|\sum_{k=1}^{n}\cos kx\right|\le\frac{1}{\left|\sin\dfrac{x}{2}\right|}\qquad(x\ne 2k\pi), </eqn></section><p>这样，再根据狄利克雷判别法，当 <eq> x\ne 2k\pi </eq> 时，级数 <eq> \sum\limits_{n=1}^{\infty}a_n\sin nx </eq> 和 <eq> \sum\limits_{n=1}^{\infty}a_n\cos nx </eq> 都收敛。而当 <eq> x=2k\pi </eq> 时，第一个级数显然是收敛的，而第二个级数则变为 <eq> \sum\limits_{n=1}^{\infty}a_n </eq>，需视 <eq> a_n </eq> 的性质进一步判别它是否收敛。</p>
-<hr>
-<h2 id="§5-绝对收敛级数和条件收敛级数的性质">§5 绝对收敛级数和条件收敛级数的性质</h2>
-<h3 id="定义与定理-5">定义与定理</h3>
-<p><strong>定义</strong>　对于一个级数 <eq> \sum\limits_{n=1}^{\infty}u_n </eq>，它的<strong>更序级数</strong>就是把它项重新排列后所得到的级数。例如 <eq> u_5+u_6+u_1+u_2+u_{10}+u_3+u_7+\cdots </eq> 就是原来级数 <eq> \sum u_n </eq> 的一个更序级数。</p>
-<p><strong>黎曼定理</strong>　若级数 <eq> \sum\limits_{n=1}^{\infty}u_n </eq> 条件收敛，那么，总可以适当地更换原来级数的次序而组成一个级数，使它收敛于任何预先给定的数 <eq> S </eq>（包括 <eq> \infty </eq> 的情形）。</p>
-<p><strong>证明</strong>　我们只给出证明的大意，设 <eq> S </eq> 是有限数。要证明这一定理需要利用条件收敛级数的两个性质：（1）由所有正项所组成的级数 <eq> \sum v_n </eq> 发散到 <eq> +\infty </eq>，由所有负项所组成的级数 <eq> \sum(-w_n)\ (w_n&gt;0) </eq> 发散到 <eq> -\infty </eq>；（2）一般项 <eq> u_n\to 0\ (n\to\infty) </eq>。</p>
-<p>不妨设 <eq> S&gt;0 </eq>，先在 <eq> \sum v_n </eq> 中自前往后一项一项地相加起来，加到某一项刚好超过 <eq> S </eq>，例如 <eq> v_1+\cdots+v_{n_1}&gt;S </eq>，而 <eq> v_1+\cdots+v_{n_1-1}\le S </eq>。这时，记下 <eq> v_1+\cdots+v_{n_1} </eq>，再从 <eq> \sum(-w_n) </eq> 中自前往后取出一项又一项地加到 <eq> v_1+\cdots+v_{n_1} </eq> 中去成为 <eq> v_1+\cdots+v_{n_1}-w_1-w_2-\cdots </eq>，一直加到某一项使它刚小于 <eq> S </eq>，例如 <eq> v_1+\cdots+v_{n_1}-w_1-\cdots-w_{m_1}&lt;S </eq>，而 <eq> v_1+\cdots+v_{n_1}-w_1-\cdots-w_{m_1-1}\ge S </eq>，记下 <eq> v_1+\cdots+v_{n_1}-w_1-\cdots-w_{m_1} </eq>。再从 <eq> \sum\limits_{n_1+1}^{\infty}v_n </eq> 中自前往后取出一项又一项地加到 <eq> v_1+\cdots-w_{m_1} </eq> 中去，使得 <eq> v_1+\cdots+v_{n_1}-w_1-\cdots-w_{m_1}+v_{n_1+1}+\cdots+v_{n_2} </eq> 刚超过 <eq> S </eq>。又从 <eq> \sum\limits_{m_1+1}^{\infty}(-w_n) </eq> 中自前往后取出一项又一项地加到 <eq> v_1+\cdots+v_{n_2} </eq> 中去，使得 <eq> v_1+\cdots+v_{n_1}-\cdots-w_{m_1}+\cdots+v_{n_2}-\cdots-w_{m_2} </eq> 刚小于 <eq> S </eq>。如此一直下去，可以证明所得级数即为所求。</p>
-<p>定理中的其他情形的证明与此相仿。</p>
-<p><strong>柯西乘积</strong>　按对角线法所组成的级数 <eq> \sum\limits_{n=1}^{\infty}c_n </eq>，这里，一般项</p>
-<section><eqn> c_n=u_1v_n+u_2v_{n-1}+u_3v_{n-2}+\cdots+u_{n-1}v_2+u_n v_1, </eqn></section><p>我们称级数 <eq> \sum\limits_{n=1}^{\infty}c_n </eq> 为两级数 <eq> \sum\limits_{n=1}^{\infty}u_n </eq> 和 <eq> \sum\limits_{n=1}^{\infty}v_n </eq> 的<strong>柯西乘积</strong>。</p>
-<p><strong>定理 3（柯西定理）</strong>　若级数 <eq> \sum\limits_{n=1}^{\infty}u_n </eq> 和 <eq> \sum\limits_{n=1}^{\infty}v_n </eq> 都绝对收敛，其和分别为 <eq> U </eq> 和 <eq> V </eq>，则它们各项之积 <eq> u_i v_k\ (i,k=1,2,3,\cdots) </eq> 按照任何方法排列所构成的级数也绝对收敛，且其和为 <eq> UV </eq>。</p>
-<p><strong>证明</strong>　用 <eq> w_1,w_2,w_3,\cdots,w_n,\cdots </eq> 来表示按某一种次序排列 <eq> u_i v_k\ (i,k=1,2,3,\cdots) </eq> 所成的一个数列。考虑级数</p>
-<section><eqn> |w_1|+|w_2|+|w_3|+\cdots+|w_n|+\cdots, </eqn></section><p>设 <eq> S_n^{*} </eq> 是它的部分和</p>
-<section><eqn> S_n^{*}=\sum_{k=1}^{n}|w_k|=\sum_{k=1}^{n}|u_{n_k}v_{m_k}|. </eqn></section><p>记</p>
-<section><eqn> \nu=\max\left(n_1,m_1,n_2,m_2,\cdots,n_n,m_n\right), </eqn></section><p>又记</p>
-<section><eqn> U_\nu^{*}=|u_1|+|u_2|+\cdots+|u_\nu|,\quad\text{亦即}\ \sum_{n=1}^{\infty}|u_n|\ \text{的部分和}, </eqn></section><section><eqn> V_\nu^{*}=|v_1|+|v_2|+\cdots+|v_\nu|,\quad\text{亦即}\ \sum_{n=1}^{\infty}|v_n|\ \text{的部分和}. </eqn></section><p>由于级数 <eq> \sum\limits_{n=1}^{\infty}u_n </eq> 和 <eq> \sum\limits_{n=1}^{\infty}v_n </eq> 都绝对收敛，所以 <eq> U_\nu^{*} </eq> 及 <eq> V_\nu^{*} </eq> 都有界。</p>
-<p>此外</p>
-<section><eqn> S_n^{*}=|u_{n_1}v_{m_1}|+|u_{n_2}v_{m_2}|+\cdots+|u_{n_n}v_{m_n}| </eqn></section><section><eqn> \le\left(|u_1|+|u_2|+\cdots+|u_\nu|\right)\left(|v_1|+|v_2|+\cdots+|v_\nu|\right) </eqn></section><section><eqn> =U_\nu^{*}\cdot V_\nu^{*}, </eqn></section><p>于是知道 <eq> S_n^{*} </eq> 亦有界，这样便证明了级数 <eq> \sum\limits_{n=1}^{\infty}w_n </eq> 绝对收敛。再应用定理 2，级数 <eq> \sum\limits_{n=1}^{\infty}w_n </eq> 的更序级数 <eq> \sum\limits_{n=1}^{\infty}w_n&#x27; </eq> 亦绝对收敛，并且它们的和数相同，亦即 <eq> \sum\limits_{n=1}^{\infty}w_n=\sum\limits_{n=1}^{\infty}w_n&#x27; </eq>，也就是说，由 <eq> u_i v_k\ (i,k=1,2,3,\cdots) </eq> 按照任何方式排列所构成的级数皆绝对收敛，并且都收敛于同一和数。</p>
-<p>下面再证明这个和数恰为 <eq> UV </eq>。</p>
-<p>考虑由正方形法排列所构成的级数，并加括号如下</p>
-<section><eqn> \sum_{n=1}^{\infty}a_n=u_1v_1+\left(u_1v_2+u_2v_2+u_2v_1\right)+\left(u_1v_3+u_2v_3+u_3v_3+u_3v_2+u_3v_1\right)+\cdots, </eqn></section><p>由收敛级数的基本性质知道，加括号后并不影响和的数值。</p>
-<p>记级数 <eq> \sum\limits_{n=1}^{\infty}u_n </eq> 和 <eq> \sum\limits_{n=1}^{\infty}v_n </eq> 的部分和分别为 <eq> U_n </eq> 和 <eq> V_n </eq>，级数 <eq> \sum\limits_{n=1}^{\infty}a_n </eq> 的部分和为 <eq> A_n </eq>，那么有</p>
-<section><eqn> A_n=U_n V_n, </eqn></section><p>于是</p>
-<section><eqn> \lim_{n\to\infty}A_n=\lim_{n\to\infty}(U_n V_n)=UV, </eqn></section><p>这就证明了 <eq> \sum\limits_{n=1}^{\infty}a_n=UV </eq>。定理全部证毕。</p>
-<p><strong>梅尔滕斯（Mertens）定理</strong>　若级数 <eq> \sum\limits_{n=1}^{\infty}u_n </eq> 和 <eq> \sum\limits_{n=1}^{\infty}v_n </eq> 中仅有一个是绝对收敛，其和为 <eq> A </eq>，另一个是条件收敛，其和为 <eq> B </eq>，将这两个级数相乘又有何结果呢？这里不加证明地引入梅尔滕斯（Mertens）定理，定理指出它们的柯西乘积组成的级数仍收敛，其和为 <eq> AB </eq>。</p>
-<h3 id="例题-5">例题</h3>
-<p><strong>例</strong>　级数 <eq> (|q|&lt;1) </eq></p>
-<section><eqn> 1+q+q^{2}+\cdots+q^{n}+\cdots=\frac{1}{1-q} </eqn></section><p>绝对收敛。将这个级数自乘，可得</p>
-<section><eqn> 1+2q+3q^{2}+\cdots=\sum_{n=1}^{\infty}nq^{n-1}=\frac{1}{(1-q)^{2}}. </eqn></section><hr>
-]]></content>
-      <categories>
-        <category>Mathematics</category>
-        <category>数学分析</category>
-      </categories>
-  </entry>
-  <entry>
-    <title>数分笔记 · 阿贝尔判别法与狄利克雷判别法总览</title>
-    <url>/2026/11/04/analysis-abel-dirichlet-overview/</url>
-    <content><![CDATA[<h2 id="一、结论">一、结论</h2>
-<p>数项级数、无穷限反常积分、无界函数反常积分、函数项级数、含参变量的反常积分五类对象上，阿贝尔判别法与狄利克雷判别法做的是同一件事：判断</p>
-<section><eqn> \sum a_n b_n \quad\text{或}\quad \int f g\,\mathrm{d}x </eqn></section><p>是否收敛。两个因子中，一个要求「本身收敛」或「部分和（部分积分）有界」，另一个要求「单调」。</p>
-<p>两条判别法的条件区别只有一处：</p>
-<ul>
-<li><strong>阿贝尔判别法</strong>：要求 <eq> b </eq> 的级数（或积分）<strong>本身收敛</strong>，要求 <eq> a </eq>（或 <eq> g </eq>）<strong>单调有界</strong>。</li>
-<li><strong>狄利克雷判别法</strong>：要求 <eq> b </eq> 的部分和（部分积分）<strong>有界</strong>，但要求 <eq> a </eq>（或 <eq> g </eq>）<strong>单调且趋于零</strong>。</li>
-</ul>
-<p>所以先看 <eq> b </eq>：<eq> b </eq> 的级数（积分）本身收敛就用阿贝尔判别法，只是部分和有界而本身不收敛（如 <eq> \sin x </eq>、<eq> (-1)^{n+1} </eq>）就用狄利克雷判别法。</p>
-<h2 id="二、五种情形的对照">二、五种情形的对照</h2>
-<table>
-<thead>
-<tr>
-<th>对象</th>
-<th>阿贝尔判别法</th>
-<th>狄利克雷判别法</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>数项级数</strong><br><eq> \sum\limits_{n=1}^{\infty}a_n b_n </eq></td>
-<td>① <eq> \sum\limits_{n=1}^{\infty}b_n </eq> 收敛<br>② <eq> \{a_n\} </eq> 单调有界，<eq> \lvert a_n\rvert\le K </eq></td>
-<td>① <eq> \sum\limits_{n=1}^{\infty}b_n </eq> 的部分和 <eq> B_n </eq> 有界，<eq> \lvert B_n\rvert\le M </eq><br>② <eq> \{a_n\} </eq> 单调，且 <eq> a_n\to 0 </eq></td>
-</tr>
-<tr>
-<td><strong>无穷限反常积分</strong><br><eq> \int_a^{+\infty}f g\,\mathrm{d}x </eq></td>
-<td>① <eq> \int_a^{+\infty}f\,\mathrm{d}x </eq> 收敛<br>② <eq> g </eq> 单调有界</td>
-<td>① <eq> \left\lvert\int_a^A f\,\mathrm{d}x\right\rvert\le K </eq> 对一切 <eq> A&gt;a </eq> 成立<br>② <eq> g </eq> 单调，且 <eq> g\to 0\ (x\to+\infty) </eq></td>
-</tr>
-<tr>
-<td><strong>无界函数反常积分</strong><br><eq> \int_a^b f g\,\mathrm{d}x </eq>（<eq> a </eq> 为奇点）</td>
-<td>① <eq> \int_a^b f\,\mathrm{d}x </eq> 收敛<br>② <eq> g </eq> 单调有界</td>
-<td>① <eq> \int_{a+\eta}^b f\,\mathrm{d}x </eq> 是 <eq> \eta </eq> 的有界函数<br>② <eq> g </eq> 单调，且 <eq> g\to 0\ (x\to a) </eq></td>
-</tr>
-<tr>
-<td><strong>函数项级数</strong><br><eq> \sum\limits_{n=1}^{\infty}a_n(x)b_n(x) </eq> 在 <eq> X </eq> 上一致收敛</td>
-<td>① <eq> \sum\limits_{n=1}^{\infty}b_n(x) </eq> 在 <eq> X </eq> 上<strong>一致</strong>收敛<br>② 每个 <eq> x </eq> 上 <eq> \{a_n(x)\} </eq> 单调，且<strong>一致有界</strong> <eq> \lvert a_n(x)\rvert\le L </eq></td>
-<td>① <eq> \sum\limits_{n=1}^{\infty}b_n(x) </eq> 的部分和 <eq> B_n(x) </eq> 在 <eq> X </eq> 上<strong>一致</strong>有界<br>② 每个 <eq> x </eq> 上 <eq> \{a_n(x)\} </eq> 单调，且 <eq> \{a_n(x)\} </eq> <strong>一致</strong>收敛于零</td>
-</tr>
-<tr>
-<td><strong>含参变量的反常积分</strong><br><eq> \int_a^{+\infty}f(x,y)g(x,y)\,\mathrm{d}x </eq> 关于 <eq> y </eq> 在 <eq> [c,d] </eq> 上一致收敛</td>
-<td>① <eq> \int_a^{+\infty}f(x,y)\,\mathrm{d}x </eq> 关于 <eq> y\in[c,d] </eq> <strong>一致</strong>收敛<br>② <eq> g(x,y) </eq> 对 <eq> x </eq> 单调，且关于 <eq> y </eq> 为<strong>一致有界</strong>：<eq> \lvert g(x,y)\rvert&lt;L </eq></td>
-<td>① <eq> \left\lvert\int_a^A f(x,y)\,\mathrm{d}x\right\rvert\le K </eq> 对 <eq> A\ge a </eq>、<eq> y\in[c,d] </eq> <strong>一致</strong>有界<br>② <eq> g(x,y) </eq> 对 <eq> x </eq> 单调，且当 <eq> x\to+\infty </eq> 时关于 <eq> y\in[c,d] </eq> <strong>一致</strong>趋于零</td>
-</tr>
-</tbody>
-</table>
-<p>从数项级数推广到函数项级数、或推广到含参变量的反常积分，唯一需要改动的地方是把所有「有界」「收敛」加强为「一致有界」「一致收敛」。</p>
-<h2 id="三、证明所依据的工具">三、证明所依据的工具</h2>
-<p>五种情形用的是同一个方法，只是分部求和的对象不同：</p>
-<table>
-<thead>
-<tr>
-<th>对象</th>
-<th>依据</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>数项级数、函数项级数</td>
-<td><strong>阿贝尔变换</strong>，进而用<strong>阿贝尔引理</strong></td>
-</tr>
-<tr>
-<td>反常积分、含参变量的反常积分</td>
-<td><strong>第二中值定理</strong>（分部积分形式）</td>
-</tr>
-</tbody>
-</table>
-<p><strong>阿贝尔变换</strong>　记 <eq> B_i=b_1+b_2+\cdots+b_i </eq>，则</p>
-<section><eqn> \sum_{i=1}^{m}a_i b_i=\sum_{i=1}^{m-1}(a_i-a_{i+1})B_i+a_m B_m. </eqn></section><p>它把逐项乘积改写为「相邻差乘以部分和」。因为 <eq> \{a_i\} </eq> 单调，所有 <eq> a_i-a_{i+1} </eq> 同号，于是差分的绝对值可以直接相加，得到</p>
-<p><strong>阿贝尔引理</strong>　若 <eq> \{a_i\} </eq> 单调，且 <eq> \lvert B_i\rvert\le M </eq>，则</p>
-<section><eqn> \left|\sum_{i=1}^{m}a_i b_i\right|\le M\left(\lvert a_1\rvert+2\lvert a_m\rvert\right). </eqn></section><p><strong>积分形式（第二中值定理）</strong>　<eq> g </eq> 单调时，在 <eq> [A,A&#x27;] </eq> 上存在 <eq> \xi </eq> 使</p>
-<section><eqn> \int_A^{A&#x27;}f(x)g(x)\,\mathrm{d}x=g(A)\int_A^{\xi}f(x)\,\mathrm{d}x+g(A&#x27;)\int_{\xi}^{A&#x27;}f(x)\,\mathrm{d}x. </eqn></section><p>两者得到的形式相同：右端都是「<eq> f </eq> 的局部积分或部分和」乘以「<eq> g </eq> 或 <eq> a </eq> 的值」。由于 <eq> f </eq> 的局部积分（部分和）被 <eq> \varepsilon </eq> 控制、<eq> g </eq> 有界或趋于零，整体被 <eq> \varepsilon </eq> 的常数倍控制，再用柯西收敛原理即得收敛。</p>
-<h2 id="四、逻辑关系">四、逻辑关系</h2>
-<section><eqn> \text{狄利克雷判别法}\ \Longrightarrow\ \text{阿贝尔判别法}\ \Longrightarrow\ \text{莱布尼茨定理} </eqn></section><p><strong>狄利克雷判别法推出阿贝尔判别法</strong>　由阿贝尔判别法的条件知 <eq> \{a_n\} </eq> 单调有界，故极限存在，记 <eq> a=\lim\limits_{n\to\infty}a_n </eq>。于是</p>
-<section><eqn> \sum_{n=1}^{\infty}a_n b_n=\sum_{n=1}^{\infty}(a_n-a)b_n+a\sum_{n=1}^{\infty}b_n . </eqn></section><p>右端第一项：<eq> \{a_n-a\} </eq> 单调趋于零，而 <eq> \sum b_n </eq> 的部分和有界，符合狄利克雷判别法的条件；第二项是常数乘收敛级数。故和收敛。</p>
-<p><strong>狄利克雷判别法推出莱布尼茨定理</strong>　取 <eq> a_n=u_n </eq>（单调趋于零）、<eq> b_n=(-1)^{n+1} </eq>，其部分和只在 <eq> 1 </eq> 与 <eq> 0 </eq> 之间取值，有界。狄利克雷判别法的条件成立，即得莱布尼茨定理。</p>
-<p>所以理论上只需记住狄利克雷判别法一条。但实际做题时，阿贝尔判别法与莱布尼茨定理的条件更好验证，用起来更直接。</p>
-<h2 id="五、选用对照">五、选用对照</h2>
-<table>
-<thead>
-<tr>
-<th>遇到</th>
-<th>选</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><eq> \sum a_n\sin nx </eq>、<eq> \sum a_n\cos nx </eq>，其中 <eq> a_n </eq> 单调趋于零</td>
-<td><strong>狄利克雷判别法</strong>（<eq> \sum\sin nx </eq> 的部分和有界）</td>
-</tr>
-<tr>
-<td>已知 <eq> \sum u_n </eq> 收敛，问 <eq> \sum\dfrac{u_n}{n} </eq>、<eq> \sum\dfrac{u_n}{\sqrt{n}} </eq>、<eq> \sum\dfrac{nu_n}{n+1} </eq> 是否收敛</td>
-<td><strong>阿贝尔判别法</strong>（<eq> \sum u_n </eq> 收敛，<eq> \left\{\frac1n\right\} </eq> 单调有界）</td>
-</tr>
-<tr>
-<td><eq> \sum(-1)^{n+1}u_n </eq>，<eq> u_n </eq> 单调趋于零</td>
-<td><strong>莱布尼茨定理</strong>（狄利克雷判别法的特例）</td>
-</tr>
-<tr>
-<td><eq> \int_1^{+\infty}\dfrac{\sin x}{x}\,\mathrm{d}x </eq></td>
-<td><strong>狄利克雷判别法</strong>（<eq> \int\sin x\,\mathrm{d}x </eq> 有界，<eq> \frac1x\searrow 0 </eq>）</td>
-</tr>
-<tr>
-<td><eq> \int_1^{+\infty}\dfrac{\sin x}{x^{\lambda}}\arctan x\,\mathrm{d}x </eq></td>
-<td><strong>阿贝尔判别法</strong>（<eq> \int\frac{\sin x}{x^\lambda}\,\mathrm{d}x </eq> 收敛，<eq> \arctan x </eq> 单调有界）</td>
-</tr>
-<tr>
-<td>幂级数在端点 <eq> x=\pm R </eq> 处的一致收敛</td>
-<td><strong>阿贝尔判别法</strong>（用于证明阿贝尔第二定理）</td>
-</tr>
-<tr>
-<td><eq> \int_0^{+\infty}e^{-\alpha x}\dfrac{\sin x}{x}\,\mathrm{d}x </eq> 关于 <eq> \alpha </eq> 在 <eq> [0,+\infty) </eq> 上一致收敛</td>
-<td><strong>阿贝尔判别法</strong>（<eq> \int_0^{+\infty}\frac{\sin x}{x}\,\mathrm{d}x </eq> 收敛，与 <eq> \alpha </eq> 无关；<eq> e^{-\alpha x} </eq> 对 <eq> x </eq> 单调且 <eq> 0\le e^{-\alpha x}\le 1 </eq> 关于 <eq> \alpha </eq> 一致有界）</td>
-</tr>
-</tbody>
-</table>
-<h2 id="六、另外两条以阿贝尔命名、但不是判别法的定理">六、另外两条以阿贝尔命名、但不是判别法的定理</h2>
-<p>第十一章幂级数部分还有两条定理，很容易与阿贝尔判别法混淆，一并列出：</p>
-<p><strong>阿贝尔第一定理</strong>　若 <eq> \sum\limits_{n=0}^{\infty}a_n(x-x_0)^n </eq> 在点 <eq> x=\xi </eq> 收敛，那么它必在 <eq> \lvert x-x_0\rvert&lt;\lvert\xi-x_0\rvert </eq> 内绝对收敛；又若在 <eq> x=\xi </eq> 发散，则它必在 <eq> \lvert x-x_0\rvert&gt;\lvert\xi-x_0\rvert </eq> 也发散。</p>
-<p>这一条的作用是由一个点的收敛性决定整个区间的收敛性，从而定义收敛半径 <eq> R </eq>。</p>
-<p><strong>阿贝尔第二定理</strong>　若 <eq> \sum\limits_{n=0}^{\infty}a_n(x-x_0)^n </eq> 的收敛半径为 <eq> R </eq>，则此级数在 <eq> (x_0-R,x_0+R) </eq> 内的任一个闭区间 <eq> [a,b] </eq> 上一致收敛（即内闭一致收敛）；又若级数在 <eq> x_0+R </eq> 点收敛，则它必在 <eq> [a,x_0+R] </eq> 上一致收敛。同理，当级数在 <eq> x_0-R </eq> 收敛时可得类似结论。</p>
-<p>这一条的作用是把一致收敛延拓到端点，用来证明和函数在端点连续，例如不必实际求和即可断定 <eq> \arctan x </eq> 在 <eq> x=\pm1 </eq> 处仍等于对应的幂级数。</p>
-<h2 id="七、其余几章的情况">七、其余几章的情况</h2>
-<ul>
-<li><strong>第十二章（傅里叶级数）</strong>：没有再出现以阿贝尔、狄利克雷命名的判别法。本章的「傅里叶级数的收敛判别法」判定的是傅里叶级数在一点的收敛性（条件为左右极限与两个广义单侧导数都存在），证明中用到狄利克雷积分、黎曼引理、局部性定理、迪尼定理、利普希茨判别法。</li>
-<li><strong>第十七章（含参变量的积分）</strong>：只讨论含参变量积分的连续性、可微性、可积性（积分号下求导、积分号下积分），没有这两条判别法。</li>
-<li><strong>第十八章（含参变量的反常积分）</strong>：第 4 节给出阿贝尔判别法与狄利克雷判别法，用于判断含参变量反常积分的一致收敛，已并入第二节表格的最后一行。</li>
-</ul>
-]]></content>
+<p><strong>例 1</strong>　设 <eq> F(y)=\int_y^{y^2}\dfrac{\sin yx}{x}\,\mathrm{d}x </eq>，求 <eq> F&#x27;(y) </eq>。</p>
+<p><strong>解</strong>　容易知道定理 4 的条件是满足的，应用定理 4，有</p>
+<section><eqn> F&#x27;(y)=\int_y^{y^2}\cos yx\,\mathrm{d}x+2y\cdot\frac{\sin y^3}{y^2}-1\cdot\frac{\sin y^2}{y} </eqn></section><section><eqn> =\left.\frac{\sin yx}{y}\right|_y^{y^2}+\frac{2\sin y^3}{y}-\frac{\sin y^2}{y}=\frac{3\sin y^3-2\sin y^2}{y}. </eqn></section><p><strong>例 2</strong>　求 <eq> I(\theta)=\int_0^\pi\ln(1+\theta\cos x)\,\mathrm{d}x </eq>，其中 <eq> |\theta|&lt;1 </eq>。</p>
+<p><strong>解</strong>　利用积分号下求导数来求这个积分。对 <eq> |\theta|&lt;1 </eq> 中任一定值 <eq> \theta </eq>，一定存在 <eq> b </eq>，使 <eq> |\theta|\le b&lt;1 </eq>。这时 <eq> f(x,\theta) </eq> 和 <eq> f_\theta(x,\theta) </eq> 是 <eq> 0\le x\le\pi </eq>，<eq> -b\le\theta\le b </eq> 上的连续函数，利用定理 2，有</p>
+<section><eqn> I&#x27;(\theta)=\int_0^\pi\frac{\cos x}{1+\theta\cos x}\,\mathrm{d}x=\frac{1}{\theta}\int_0^\pi\left(1-\frac{1}{1+\theta\cos x}\right)\mathrm{d}x </eqn></section><section><eqn> =\frac{\pi}{\theta}-\frac{1}{\theta}\int_0^\pi\frac{\mathrm{d}x}{1+\theta\cos x}, </eqn></section><p>对最后一个积分，作代换 <eq> t=\tan\dfrac{x}{2} </eq>，求得一个原函数</p>
+<section><eqn> \int\frac{\mathrm{d}x}{1+\theta\cos x}=\int\frac{\dfrac{2}{1+t^2}\,\mathrm{d}t}{1+\theta\dfrac{1-t^2}{1+t^2}}=\int\frac{2\,\mathrm{d}t}{(1+\theta)+(1-\theta)t^2} </eqn></section><section><eqn> =\frac{2}{\sqrt{1-\theta^2}}\arctan\left(\sqrt{\frac{1-\theta}{1+\theta}}\tan\frac{x}{2}\right), </eqn></section><p>所以</p>
+<section><eqn> I&#x27;(\theta)=\frac{\pi}{\theta}-\frac{2}{\theta\sqrt{1-\theta^2}}\cdot\frac{\pi}{2}=\pi\left(\frac{1}{\theta}-\frac{1}{\theta\sqrt{1-\theta^2}}\right), </eqn></section><p>这个结论对于 <eq> -1&lt;\theta&lt;1 </eq> 中一切 <eq> \theta </eq> 是成立的。</p>
+<p>再对 <eq> \theta </eq> 积分，得</p>
+<section><eqn> I(\theta)=\pi\left(\ln\theta+\ln\frac{1+\sqrt{1-\theta^2}}{\theta}\right)+C=\pi\ln(1+\sqrt{1-\theta^2})+C, </eqn></section><p>现在再来确定常数 <eq> C </eq>。由原来的定义知 <eq> I(0)=0 </eq>，于是由上面的式子得</p>
+<section><eqn> C=-\pi\ln 2=\pi\ln\frac{1}{2}, </eqn></section><p>最后得</p>
+<section><eqn> I(\theta)=\pi\ln\frac{1+\sqrt{1-\theta^2}}{2}. </eqn></section><p><strong>例 3</strong>　求 <eq> I=\int_0^1\dfrac{x^b-x^a}{\ln x}\,\mathrm{d}x </eq>（<eq> a&gt;0,b&gt;0 </eq>）。</p>
+<p><strong>解</strong>　已经知道</p>
+<section><eqn> \int_a^b x^y\,\mathrm{d}y=\frac{x^b-x^a}{\ln x}, </eqn></section><p>所以</p>
+<section><eqn> I=\int_0^1\mathrm{d}x\int_a^b x^y\,\mathrm{d}y, </eqn></section><p>变换积分顺序得（定理 5 的条件是满足的）</p>
+<section><eqn> I=\int_a^b\mathrm{d}y\int_0^1 x^y\,\mathrm{d}x=\int_a^b\frac{1}{1+y}\,\mathrm{d}y=\ln\frac{1+b}{1+a}. </eqn></section>]]></content>
       <categories>
         <category>Mathematics</category>
         <category>数学分析</category>
@@ -1160,19 +444,343 @@ h, &amp; |x|&lt;\dfrac{\tau}{2},\\[2mm]
       </categories>
   </entry>
   <entry>
-    <title>大一租房（图片太大传不上来）</title>
-    <url>/2026/10/13/freshman-year-renting/</url>
-    <content><![CDATA[<p>上面这几张图是第一套，洗衣机，床，各种架子和沙发套，桌布都是自己买的，但是洗澡水压太小，找了自来水公司的人和买增压喷头都没用，刚好又在网上看到第二套这个有人出租，所以违约了没要回来押金也搬走了（当时一次性付了一年房租，没住满只退了一部分）</p>
-<p>这是第二套，房间特别大，月租只要900，但是商用水电没有暖气。之前是办公室，没有床。搬过来的时候把洗衣机和床一起搬过来叫货拉拉还花了好几百。但是因为没有暖气，只有开电暖，房间又大，导致晚上睡觉特别冷，洗澡的卫生间也极冷。电暖还花的电费还特别贵，算下来每月水电会花200块（电暖只晚上开的情况下）。租了几个月后在今年4月搬回宿舍住了，洗衣机和床也没办法带走，只有200块卖了，最开始床是700买的洗衣机是800。</p>
-<p>这是上学期开学3月在附近租的，老板把这几个房间都租出去了，相当于合租，都是东大的学生，每个月800，但是房间靠马路晚上很吵，加上不太喜欢合租就走了，只住了2天（只是过来看看合不合适，合适就打算从第二套那里搬出来了，最后不喜欢所以还是接着租了第二套到四月）</p>
-<p>租房的时候什么都要自己干，加上总是碰到大大小小的问题，刚开始还觉得新鲜，一直改造房间，后来就只感觉累。加上我在学校本来也没什么朋友，住的地方还没人说话，太难受感觉要玉玉了，所以就搬回宿舍了，到现在感觉还行</p>
+    <title>数分笔记 · 阿贝尔判别法与狄利克雷判别法总览</title>
+    <url>/2026/11/04/analysis-abel-dirichlet-overview/</url>
+    <content><![CDATA[<h2 id="一、结论">一、结论</h2>
+<p>数项级数、无穷限反常积分、无界函数反常积分、函数项级数、含参变量的反常积分五类对象上，阿贝尔判别法与狄利克雷判别法做的是同一件事：判断</p>
+<section><eqn> \sum a_n b_n \quad\text{或}\quad \int f g\,\mathrm{d}x </eqn></section><p>是否收敛。两个因子中，一个要求「本身收敛」或「部分和（部分积分）有界」，另一个要求「单调」。</p>
+<p>两条判别法的条件区别只有一处：</p>
+<ul>
+<li><strong>阿贝尔判别法</strong>：要求 <eq> b </eq> 的级数（或积分）<strong>本身收敛</strong>，要求 <eq> a </eq>（或 <eq> g </eq>）<strong>单调有界</strong>。</li>
+<li><strong>狄利克雷判别法</strong>：要求 <eq> b </eq> 的部分和（部分积分）<strong>有界</strong>，但要求 <eq> a </eq>（或 <eq> g </eq>）<strong>单调且趋于零</strong>。</li>
+</ul>
+<p>所以先看 <eq> b </eq>：<eq> b </eq> 的级数（积分）本身收敛就用阿贝尔判别法，只是部分和有界而本身不收敛（如 <eq> \sin x </eq>、<eq> (-1)^{n+1} </eq>）就用狄利克雷判别法。</p>
+<h2 id="二、五种情形的对照">二、五种情形的对照</h2>
+<table>
+<thead>
+<tr>
+<th>对象</th>
+<th>阿贝尔判别法</th>
+<th>狄利克雷判别法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>数项级数</strong><br><eq> \sum\limits_{n=1}^{\infty}a_n b_n </eq></td>
+<td>① <eq> \sum\limits_{n=1}^{\infty}b_n </eq> 收敛<br>② <eq> \{a_n\} </eq> 单调有界，<eq> \lvert a_n\rvert\le K </eq></td>
+<td>① <eq> \sum\limits_{n=1}^{\infty}b_n </eq> 的部分和 <eq> B_n </eq> 有界，<eq> \lvert B_n\rvert\le M </eq><br>② <eq> \{a_n\} </eq> 单调，且 <eq> a_n\to 0 </eq></td>
+</tr>
+<tr>
+<td><strong>无穷限反常积分</strong><br><eq> \int_a^{+\infty}f g\,\mathrm{d}x </eq></td>
+<td>① <eq> \int_a^{+\infty}f\,\mathrm{d}x </eq> 收敛<br>② <eq> g </eq> 单调有界</td>
+<td>① <eq> \left\lvert\int_a^A f\,\mathrm{d}x\right\rvert\le K </eq> 对一切 <eq> A&gt;a </eq> 成立<br>② <eq> g </eq> 单调，且 <eq> g\to 0\ (x\to+\infty) </eq></td>
+</tr>
+<tr>
+<td><strong>无界函数反常积分</strong><br><eq> \int_a^b f g\,\mathrm{d}x </eq>（<eq> a </eq> 为奇点）</td>
+<td>① <eq> \int_a^b f\,\mathrm{d}x </eq> 收敛<br>② <eq> g </eq> 单调有界</td>
+<td>① <eq> \int_{a+\eta}^b f\,\mathrm{d}x </eq> 是 <eq> \eta </eq> 的有界函数<br>② <eq> g </eq> 单调，且 <eq> g\to 0\ (x\to a) </eq></td>
+</tr>
+<tr>
+<td><strong>函数项级数</strong><br><eq> \sum\limits_{n=1}^{\infty}a_n(x)b_n(x) </eq> 在 <eq> X </eq> 上一致收敛</td>
+<td>① <eq> \sum\limits_{n=1}^{\infty}b_n(x) </eq> 在 <eq> X </eq> 上<strong>一致</strong>收敛<br>② 每个 <eq> x </eq> 上 <eq> \{a_n(x)\} </eq> 单调，且<strong>一致有界</strong> <eq> \lvert a_n(x)\rvert\le L </eq></td>
+<td>① <eq> \sum\limits_{n=1}^{\infty}b_n(x) </eq> 的部分和 <eq> B_n(x) </eq> 在 <eq> X </eq> 上<strong>一致</strong>有界<br>② 每个 <eq> x </eq> 上 <eq> \{a_n(x)\} </eq> 单调，且 <eq> \{a_n(x)\} </eq> <strong>一致</strong>收敛于零</td>
+</tr>
+<tr>
+<td><strong>含参变量的反常积分</strong><br><eq> \int_a^{+\infty}f(x,y)g(x,y)\,\mathrm{d}x </eq> 关于 <eq> y </eq> 在 <eq> [c,d] </eq> 上一致收敛</td>
+<td>① <eq> \int_a^{+\infty}f(x,y)\,\mathrm{d}x </eq> 关于 <eq> y\in[c,d] </eq> <strong>一致</strong>收敛<br>② <eq> g(x,y) </eq> 对 <eq> x </eq> 单调，且关于 <eq> y </eq> 为<strong>一致有界</strong>：<eq> \lvert g(x,y)\rvert&lt;L </eq></td>
+<td>① <eq> \left\lvert\int_a^A f(x,y)\,\mathrm{d}x\right\rvert\le K </eq> 对 <eq> A\ge a </eq>、<eq> y\in[c,d] </eq> <strong>一致</strong>有界<br>② <eq> g(x,y) </eq> 对 <eq> x </eq> 单调，且当 <eq> x\to+\infty </eq> 时关于 <eq> y\in[c,d] </eq> <strong>一致</strong>趋于零</td>
+</tr>
+</tbody>
+</table>
+<p>从数项级数推广到函数项级数、或推广到含参变量的反常积分，唯一需要改动的地方是把所有「有界」「收敛」加强为「一致有界」「一致收敛」。</p>
+<h2 id="三、证明所依据的工具">三、证明所依据的工具</h2>
+<p>五种情形用的是同一个方法，只是分部求和的对象不同：</p>
+<table>
+<thead>
+<tr>
+<th>对象</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>数项级数、函数项级数</td>
+<td><strong>阿贝尔变换</strong>，进而用<strong>阿贝尔引理</strong></td>
+</tr>
+<tr>
+<td>反常积分、含参变量的反常积分</td>
+<td><strong>第二中值定理</strong>（分部积分形式）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>阿贝尔变换</strong>　记 <eq> B_i=b_1+b_2+\cdots+b_i </eq>，则</p>
+<section><eqn> \sum_{i=1}^{m}a_i b_i=\sum_{i=1}^{m-1}(a_i-a_{i+1})B_i+a_m B_m. </eqn></section><p>它把逐项乘积改写为「相邻差乘以部分和」。因为 <eq> \{a_i\} </eq> 单调，所有 <eq> a_i-a_{i+1} </eq> 同号，于是差分的绝对值可以直接相加，得到</p>
+<p><strong>阿贝尔引理</strong>　若 <eq> \{a_i\} </eq> 单调，且 <eq> \lvert B_i\rvert\le M </eq>，则</p>
+<section><eqn> \left|\sum_{i=1}^{m}a_i b_i\right|\le M\left(\lvert a_1\rvert+2\lvert a_m\rvert\right). </eqn></section><p><strong>积分形式（第二中值定理）</strong>　<eq> g </eq> 单调时，在 <eq> [A,A&#x27;] </eq> 上存在 <eq> \xi </eq> 使</p>
+<section><eqn> \int_A^{A&#x27;}f(x)g(x)\,\mathrm{d}x=g(A)\int_A^{\xi}f(x)\,\mathrm{d}x+g(A&#x27;)\int_{\xi}^{A&#x27;}f(x)\,\mathrm{d}x. </eqn></section><p>两者得到的形式相同：右端都是「<eq> f </eq> 的局部积分或部分和」乘以「<eq> g </eq> 或 <eq> a </eq> 的值」。由于 <eq> f </eq> 的局部积分（部分和）被 <eq> \varepsilon </eq> 控制、<eq> g </eq> 有界或趋于零，整体被 <eq> \varepsilon </eq> 的常数倍控制，再用柯西收敛原理即得收敛。</p>
+<h2 id="四、逻辑关系">四、逻辑关系</h2>
+<section><eqn> \text{狄利克雷判别法}\ \Longrightarrow\ \text{阿贝尔判别法}\ \Longrightarrow\ \text{莱布尼茨定理} </eqn></section><p><strong>狄利克雷判别法推出阿贝尔判别法</strong>　由阿贝尔判别法的条件知 <eq> \{a_n\} </eq> 单调有界，故极限存在，记 <eq> a=\lim\limits_{n\to\infty}a_n </eq>。于是</p>
+<section><eqn> \sum_{n=1}^{\infty}a_n b_n=\sum_{n=1}^{\infty}(a_n-a)b_n+a\sum_{n=1}^{\infty}b_n . </eqn></section><p>右端第一项：<eq> \{a_n-a\} </eq> 单调趋于零，而 <eq> \sum b_n </eq> 的部分和有界，符合狄利克雷判别法的条件；第二项是常数乘收敛级数。故和收敛。</p>
+<p><strong>狄利克雷判别法推出莱布尼茨定理</strong>　取 <eq> a_n=u_n </eq>（单调趋于零）、<eq> b_n=(-1)^{n+1} </eq>，其部分和只在 <eq> 1 </eq> 与 <eq> 0 </eq> 之间取值，有界。狄利克雷判别法的条件成立，即得莱布尼茨定理。</p>
+<p>所以理论上只需记住狄利克雷判别法一条。但实际做题时，阿贝尔判别法与莱布尼茨定理的条件更好验证，用起来更直接。</p>
+<h2 id="五、选用对照">五、选用对照</h2>
+<table>
+<thead>
+<tr>
+<th>遇到</th>
+<th>选</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><eq> \sum a_n\sin nx </eq>、<eq> \sum a_n\cos nx </eq>，其中 <eq> a_n </eq> 单调趋于零</td>
+<td><strong>狄利克雷判别法</strong>（<eq> \sum\sin nx </eq> 的部分和有界）</td>
+</tr>
+<tr>
+<td>已知 <eq> \sum u_n </eq> 收敛，问 <eq> \sum\dfrac{u_n}{n} </eq>、<eq> \sum\dfrac{u_n}{\sqrt{n}} </eq>、<eq> \sum\dfrac{nu_n}{n+1} </eq> 是否收敛</td>
+<td><strong>阿贝尔判别法</strong>（<eq> \sum u_n </eq> 收敛，<eq> \left\{\frac1n\right\} </eq> 单调有界）</td>
+</tr>
+<tr>
+<td><eq> \sum(-1)^{n+1}u_n </eq>，<eq> u_n </eq> 单调趋于零</td>
+<td><strong>莱布尼茨定理</strong>（狄利克雷判别法的特例）</td>
+</tr>
+<tr>
+<td><eq> \int_1^{+\infty}\dfrac{\sin x}{x}\,\mathrm{d}x </eq></td>
+<td><strong>狄利克雷判别法</strong>（<eq> \int\sin x\,\mathrm{d}x </eq> 有界，<eq> \frac1x\searrow 0 </eq>）</td>
+</tr>
+<tr>
+<td><eq> \int_1^{+\infty}\dfrac{\sin x}{x^{\lambda}}\arctan x\,\mathrm{d}x </eq></td>
+<td><strong>阿贝尔判别法</strong>（<eq> \int\frac{\sin x}{x^\lambda}\,\mathrm{d}x </eq> 收敛，<eq> \arctan x </eq> 单调有界）</td>
+</tr>
+<tr>
+<td>幂级数在端点 <eq> x=\pm R </eq> 处的一致收敛</td>
+<td><strong>阿贝尔判别法</strong>（用于证明阿贝尔第二定理）</td>
+</tr>
+<tr>
+<td><eq> \int_0^{+\infty}e^{-\alpha x}\dfrac{\sin x}{x}\,\mathrm{d}x </eq> 关于 <eq> \alpha </eq> 在 <eq> [0,+\infty) </eq> 上一致收敛</td>
+<td><strong>阿贝尔判别法</strong>（<eq> \int_0^{+\infty}\frac{\sin x}{x}\,\mathrm{d}x </eq> 收敛，与 <eq> \alpha </eq> 无关；<eq> e^{-\alpha x} </eq> 对 <eq> x </eq> 单调且 <eq> 0\le e^{-\alpha x}\le 1 </eq> 关于 <eq> \alpha </eq> 一致有界）</td>
+</tr>
+</tbody>
+</table>
+<h2 id="六、另外两条以阿贝尔命名、但不是判别法的定理">六、另外两条以阿贝尔命名、但不是判别法的定理</h2>
+<p>第十一章幂级数部分还有两条定理，很容易与阿贝尔判别法混淆，一并列出：</p>
+<p><strong>阿贝尔第一定理</strong>　若 <eq> \sum\limits_{n=0}^{\infty}a_n(x-x_0)^n </eq> 在点 <eq> x=\xi </eq> 收敛，那么它必在 <eq> \lvert x-x_0\rvert&lt;\lvert\xi-x_0\rvert </eq> 内绝对收敛；又若在 <eq> x=\xi </eq> 发散，则它必在 <eq> \lvert x-x_0\rvert&gt;\lvert\xi-x_0\rvert </eq> 也发散。</p>
+<p>这一条的作用是由一个点的收敛性决定整个区间的收敛性，从而定义收敛半径 <eq> R </eq>。</p>
+<p><strong>阿贝尔第二定理</strong>　若 <eq> \sum\limits_{n=0}^{\infty}a_n(x-x_0)^n </eq> 的收敛半径为 <eq> R </eq>，则此级数在 <eq> (x_0-R,x_0+R) </eq> 内的任一个闭区间 <eq> [a,b] </eq> 上一致收敛（即内闭一致收敛）；又若级数在 <eq> x_0+R </eq> 点收敛，则它必在 <eq> [a,x_0+R] </eq> 上一致收敛。同理，当级数在 <eq> x_0-R </eq> 收敛时可得类似结论。</p>
+<p>这一条的作用是把一致收敛延拓到端点，用来证明和函数在端点连续，例如不必实际求和即可断定 <eq> \arctan x </eq> 在 <eq> x=\pm1 </eq> 处仍等于对应的幂级数。</p>
+<h2 id="七、其余几章的情况">七、其余几章的情况</h2>
+<ul>
+<li><strong>第十二章（傅里叶级数）</strong>：没有再出现以阿贝尔、狄利克雷命名的判别法。本章的「傅里叶级数的收敛判别法」判定的是傅里叶级数在一点的收敛性（条件为左右极限与两个广义单侧导数都存在），证明中用到狄利克雷积分、黎曼引理、局部性定理、迪尼定理、利普希茨判别法。</li>
+<li><strong>第十七章（含参变量的积分）</strong>：只讨论含参变量积分的连续性、可微性、可积性（积分号下求导、积分号下积分），没有这两条判别法。</li>
+<li><strong>第十八章（含参变量的反常积分）</strong>：第 4 节给出阿贝尔判别法与狄利克雷判别法，用于判断含参变量反常积分的一致收敛，已并入第二节表格的最后一行。</li>
+</ul>
+]]></content>
+      <categories>
+        <category>Mathematics</category>
+        <category>数学分析</category>
+      </categories>
+  </entry>
+  <entry>
+    <title>龙利鱼和甲鱼粥</title>
+    <url>/2026/10/03/basa-and-turtle-congee/</url>
+    <content><![CDATA[<p>二食堂的孜然龙利鱼感觉是深圳蛇口甲鱼粥的下位替代。龙利鱼是配上小米粥，甲鱼粥是配上炸豆腐，都是一个炸的配上粥蘸着吃，且都有味道，不过一个主要在炸的东西上，一个主要在粥上。龙利鱼配小米粥刚开始几口特别好吃，吃饱了后就感觉腻了，而炸豆腐配甲鱼粥就算肚子饱了，嘴巴还是想吃，所以龙利鱼是甲鱼粥的下位替代。但这龙利鱼可能不是真的龙利鱼，毕竟半盘也就不到10块。</p>
 ]]></content>
       <categories>
         <category>Life</category>
       </categories>
       <tags>
-        <tag>Essay</tag>
+        <tag>Musings</tag>
       </tags>
+  </entry>
+  <entry>
+    <title>数分笔记 · 第十一章 函数项级数与幂级数</title>
+    <url>/2026/11/01/analysis-11-series-of-functions/</url>
+    <content><![CDATA[<h2 id="§1-函数项级数的一致收敛">§1 函数项级数的一致收敛</h2>
+<h3 id="定义与定理">定义与定理</h3>
+<p><strong>一、函数项级数的概念</strong></p>
+<p>设 <eq> u_n(x)\ (n=1,2,3,\cdots) </eq> 是定义在实数集 <eq> X </eq> 上的函数，称</p>
+<section><eqn> \sum_{n=1}^{\infty}u_n(x)=u_1(x)+u_2(x)+\cdots+u_n(x)+\cdots </eqn></section><p>是函数项级数，并称</p>
+<section><eqn> S_n(x)=\sum_{k=1}^{n}u_k(x) </eqn></section><p>是这一级数的 <eq> n </eq> 次部分和。</p>
+<p>如果对 <eq> X </eq> 中的一点 <eq> x_0 </eq>，数项级数</p>
+<section><eqn> \sum_{n=1}^{\infty}u_n(x_0)=u_1(x_0)+u_2(x_0)+\cdots+u_n(x_0)+\cdots </eqn></section><p>收敛，就说函数项级数在 <eq> x_0 </eq> 点收敛，否则就说它在 <eq> x_0 </eq> 点发散。如果对 <eq> X </eq> 中任何一点 <eq> x </eq>，级数 <eq> \sum\limits_{n=1}^{\infty}u_n(x) </eq> 收敛，就说函数项级数 <eq> \sum\limits_{n=1}^{\infty}u_n(x) </eq> 在 <eq> X </eq> 上收敛（即在每一点都收敛）。这时，对每一点 <eq> x\in X </eq>，级数 <eq> \sum\limits_{n=1}^{\infty}u_n(x) </eq> 有和，记此和为 <eq> S(x) </eq>，即</p>
+<section><eqn> \sum_{n=1}^{\infty}u_n(x)=S(x), </eqn></section><p>可见，<eq> S(x) </eq> 是 <eq> X </eq> 上的函数。例如级数</p>
+<section><eqn> \sum_{n=0}^{\infty}x^n=1+x+x^2+\cdots </eqn></section><p>在 <eq> X=(-1,1) </eq> 内收敛，其和为 <eq> \dfrac{1}{1-x} </eq>。这就表明，函数项级数在某点 <eq> x </eq> 的收敛问题实质上是数项级数的收敛问题。因此，就可以应用已经学过的数项级数的有关知识来考察函数项级数的收敛问题。</p>
+<p>与数项级数一样，给定了函数项级数 <eq> \sum\limits_{n=1}^{\infty}u_n(x)\ (x\in X) </eq>，可以得到一个部分和序列 <eq> \{S_n(x)\} </eq>，它是一个定义在 <eq> X </eq> 上的函数序列。反过来，给定一个定义在 <eq> X </eq> 上的函数序列 <eq> \{f_n(x)\} </eq>，总可以作出一个函数项级数 <eq> \sum\limits_{n=1}^{\infty}u_n(x)\ (x\in X) </eq>，使得这一级数的部分和序列正好就是 <eq> \{f_n(x)\} </eq>。这样一来，就可以把对函数项级数的研究化为对函数序列的研究，这样做有时会方便些。</p>
+<p><strong>二、一致收敛的定义</strong></p>
+<p>先说明为什么要引进一致收敛的概念。我们知道，有限个连续函数的和仍为连续函数，有限个可导函数之和仍为可导函数，并且其和的导数等于每一个函数的导数之和。对于积分也有类似的性质。然而，现在遇到的不是有限个函数之和，而是函数项级数 <eq> \sum\limits_{n=1}^{\infty}u_n(x) </eq>。如果每一项 <eq> u_n(x) </eq> 在 <eq> X </eq> 上连续，并且级数在 <eq> X </eq> 上收敛，其和为 <eq> S(x) </eq>，现在要问：<eq> S(x) </eq> 是否也在 <eq> X </eq> 上连续？再如果每一项 <eq> u_n(x) </eq> 在 <eq> X </eq> 上可导，继续要问：<eq> S(x) </eq> 是否也在 <eq> X </eq> 上可导？以及如果 <eq> S(x) </eq> 可导，等式</p>
+<section><eqn> u_1&#x27;(x)+u_2&#x27;(x)+\cdots+u_n&#x27;(x)+\cdots=S&#x27;(x) </eqn></section><p>是否成立？又如果每一项 <eq> u_n(x) </eq> 在 <eq> X </eq> 内的一个区间 <eq> [a,b] </eq> 上可积，要问 <eq> S(x) </eq> 是否也在 <eq> [a,b] </eq> 上可积？是否等式</p>
+<section><eqn> \int_a^b u_1(x)\,\mathrm{d}x+\int_a^b u_2(x)\,\mathrm{d}x+\cdots+\int_a^b u_n(x)\,\mathrm{d}x+\cdots=\int_a^b S(x)\,\mathrm{d}x </eqn></section><p>仍旧成立？</p>
+<p>答案是：都不一定。</p>
+<p>这就提出了一个问题：设级数 <eq> \sum\limits_{n=1}^{\infty}u_n(x) </eq> 在 <eq> X </eq> 上收敛于 <eq> S(x) </eq>，又设级数的每一项 <eq> u_n(x) </eq> 在 <eq> X </eq> 上连续。我们要问：在什么条件下才可以保证其和 <eq> S(x) </eq> 也在 <eq> X </eq> 上连续？对于求导和求积，也有类似的问题。要回答这些问题，必须引进一个非常重要的概念——一致收敛。</p>
+<p>函数列 <eq> \{S_n(x)\} </eq>（可以把它看作函数项级数 <eq> \sum\limits_{n=1}^{\infty}u_n(x) </eq> 的部分和序列）在 <eq> X </eq> 上收敛于 <eq> S(x) </eq>，就是在 <eq> X </eq> 上每一点 <eq> x_0 </eq> 收敛于 <eq> S(x_0) </eq>。按数列极限的定义，也就是，对任给的 <eq> \varepsilon&gt;0 </eq>，在每一点 <eq> x_0 </eq> 都能找到正整数 <eq> N </eq>，使当 <eq> n&gt;N </eq> 时，恒有</p>
+<section><eqn> \left|S_n(x_0)-S(x_0)\right|&lt;\varepsilon </eqn></section><p>（对函数项级数，此式还可写为 <eq> \left|r_n(x_0)\right|=\left|\sum\limits_{k=n+1}^{\infty}u_k(x_0)\right|&lt;\varepsilon </eq>）。</p>
+<p>一般来说，这种 <eq> N </eq> 不仅依赖于 <eq> \varepsilon </eq>，并且也依赖于 <eq> x_0 </eq>，记它为 <eq> N(\varepsilon,x_0) </eq>。一致收敛要求能找到只依赖于 <eq> \varepsilon </eq> 而不依赖于 <eq> x_0 </eq> 的 <eq> N(\varepsilon) </eq>，也就是对 <eq> X </eq> 上每点都适用的公共的 <eq> N(\varepsilon) </eq>，于是可给出下面的定义。</p>
+<p><strong>定义 1</strong>　设有函数列 <eq> \{S_n(x)\} </eq>（或函数项级数 <eq> \sum\limits_{n=1}^{\infty}u_n(x) </eq> 的部分和序列）。若对任给的 <eq> \varepsilon&gt;0 </eq>，存在只依赖于 <eq> \varepsilon </eq> 的正整数 <eq> N(\varepsilon) </eq>，使 <eq> n&gt;N(\varepsilon) </eq> 时，不等式</p>
+<section><eqn> \left|S_n(x)-S(x)\right|&lt;\varepsilon </eqn></section><p>（对函数项级数，此式也可写为 <eq> \left|r_n(x)\right|=\left|\sum\limits_{k=n+1}^{\infty}u_k(x)\right|&lt;\varepsilon </eq>）对 <eq> X </eq> 上一切 <eq> x </eq> 都成立，则称 <eq> \{S_n(x)\}\ \left(\sum\limits_{n=1}^{\infty}u_n(x)\right) </eq> 在 <eq> X </eq> 上一致收敛于 <eq> S(x) </eq>。</p>
+<p>一致收敛的定义还可以用下面的方式来表述。</p>
+<p><strong>定义 2</strong>　设 <eq> \left\|S_n-S\right\|=\sup\limits_{x\in X}\left|S_n(x)-S(x)\right| </eq>，如果</p>
+<section><eqn> \lim_{n\to\infty}\left\|S_n-S\right\|=0, </eqn></section><p>就称 <eq> S_n(x) </eq> 在 <eq> X </eq> 上一致收敛于 <eq> S(x) </eq>。</p>
+<p>这两个定义的等价性请读者证明。</p>
+<p><strong>三、一致收敛级数的性质</strong></p>
+<p>有了一致收敛的概念，就可以回答上一段中所提出的问题。</p>
+<p><strong>定理 5（和的连续性）</strong>　若在 <eq> [a,b] </eq> 上级数 <eq> \sum\limits_{n=1}^{\infty}u_n(x) </eq> 的每项 <eq> u_n(x) </eq> 都连续，并且 <eq> \sum\limits_{n=1}^{\infty}u_n(x) </eq> 一致收敛于 <eq> S(x) </eq>，则 <eq> S(x) </eq> 也在 <eq> [a,b] </eq> 上连续。</p>
+<p><strong>定理 6（逐项求积）</strong>　设 <eq> \sum\limits_{n=1}^{\infty}u_n(x) </eq> 在 <eq> [a,b] </eq> 上一致收敛于 <eq> S(x) </eq>，并且每一 <eq> u_n(x) </eq> 都在 <eq> [a,b] </eq> 上连续，则</p>
+<section><eqn> \sum_{n=1}^{\infty}\int_a^b u_n(x)\,\mathrm{d}x=\int_a^b S(x)\,\mathrm{d}x=\int_a^b \sum_{n=1}^{\infty}u_n(x)\,\mathrm{d}x, </eqn></section><p>亦即和号可以与积分号交换。又在 <eq> [a,b] </eq> 上，函数项级数 <eq> \sum\limits_{n=1}^{\infty}\int_a^x u_n(t)\,\mathrm{d}t </eq> 也一致收敛于 <eq> \int_a^x S(t)\,\mathrm{d}t </eq>。</p>
+<p><strong>定理 7（逐项求导）</strong>　若在 <eq> [a,b] </eq> 上，<eq> \sum\limits_{n=1}^{\infty}u_n(x) </eq> 的每一项都具有连续导数 <eq> u_n&#x27;(x) </eq>，并且 <eq> \sum\limits_{n=1}^{\infty}u_n&#x27;(x) </eq> 一致收敛于 <eq> \sigma(x) </eq>，又 <eq> \sum\limits_{n=1}^{\infty}u_n(x) </eq> 收敛于 <eq> S(x) </eq>，则 <eq> S&#x27;(x)=\sigma(x) </eq>，亦即</p>
+<section><eqn> \frac{\mathrm{d}}{\mathrm{d}x}\sum_{n=1}^{\infty}u_n(x)=\sum_{n=1}^{\infty}\frac{\mathrm{d}}{\mathrm{d}x}u_n(x) </eqn></section><p>且 <eq> \sum\limits_{n=1}^{\infty}u_n(x) </eq> 一致收敛于 <eq> S(x) </eq>。</p>
+<p>这定理说明了和号与求导运算可以交换，但要注意的是，仅仅在条件「<eq> \sum\limits_{n=1}^{\infty}u_n(x) </eq> 一致收敛」之下，即使 <eq> u&#x27;(x) </eq> 存在且连续，也不能保证和号与求导数号可以交换（参见本节习题 13）。</p>
+<p><strong>四、一致收敛级数的判别法</strong></p>
+<p>如何判别一个级数是不是一致收敛呢？这里引进一个最常用的重要判别法：魏尔斯特拉斯判别法。</p>
+<p><strong>定理 8（魏尔斯特拉斯判别法）</strong>　若对充分大的 <eq> n </eq>，存在实数 <eq> a_n </eq>，使得</p>
+<section><eqn> \left|u_n(x)\right|\le a_n </eqn></section><p>对 <eq> X </eq> 上任意的 <eq> x </eq> 都成立，并且数项级数 <eq> \sum\limits_{n=1}^{\infty}a_n </eq> 收敛，则 <eq> \sum\limits_{n=1}^{\infty}u_n(x) </eq> 在 <eq> X </eq> 上一致收敛。</p>
+<p><strong>证明</strong>　由 <eq> \sum\limits_{n=1}^{\infty}a_n </eq> 的收敛性，对任给的 <eq> \varepsilon&gt;0 </eq>，可得 <eq> N(\varepsilon) </eq>，使 <eq> n&gt;N(\varepsilon) </eq> 时</p>
+<section><eqn> a_{n+1}+a_{n+2}+\cdots+a_{n+p}&lt;\varepsilon\qquad(p=1,2,\cdots), </eqn></section><p>对 <eq> X </eq> 上一切的 <eq> x </eq> 有</p>
+<section><eqn> \left|u_{n+1}(x)+\cdots+u_{n+p}(x)\right|\le\left|u_{n+1}(x)\right|+\cdots+\left|u_{n+p}(x)\right| </eqn></section><section><eqn> \le a_{n+1}+\cdots+a_{n+p}&lt;\varepsilon, </eqn></section><p>由一致收敛的柯西充要条件即得定理的结论。</p>
+<p>由定理的证明还可以看到满足定理条件的级数 <eq> \sum\limits_{n=1}^{\infty}u_n(x) </eq> 在 <eq> X </eq> 上是绝对收敛的，亦即函数项级数 <eq> \sum\limits_{n=1}^{\infty}\left|u_n(x)\right| </eq> 是收敛的。</p>
+<p><strong>定理 9（阿贝尔判别法）</strong>　若在 <eq> X </eq> 上 <eq> \sum\limits_{n=1}^{\infty}b_n(x) </eq> 一致收敛，又对 <eq> X </eq> 中每一固定的 <eq> x </eq>，数列 <eq> a_n(x) </eq> 单调。而对任意的 <eq> n </eq> 和 <eq> X </eq> 中每个 <eq> x </eq>，有 <eq> \left|a_n(x)\right|\le L </eq>（<eq> L </eq> 不依赖于 <eq> x </eq> 和 <eq> n </eq> 的定数），那么 <eq> \sum\limits_{n=1}^{\infty}a_n(x)b_n(x) </eq> 在 <eq> X </eq> 上一致收敛。</p>
+<p>这个定理与数项级数的阿贝尔定理相似，其证明也大体相同，只要利用阿贝尔引理即可。事实上，由 <eq> \sum\limits_{n=1}^{\infty}b_n(x) </eq> 的一致收敛性，对任意给定的 <eq> \varepsilon&gt;0 </eq>，可得 <eq> N(\varepsilon) </eq>，使 <eq> n&gt;N(\varepsilon) </eq> 时恒有</p>
+<section><eqn> \left|b_{n+1}(x)+\cdots+b_{n+p}(x)\right|&lt;\varepsilon\qquad(p=1,2,\cdots), </eqn></section><p>固定 <eq> x </eq>，由上式及 <eq> a_n(x) </eq> 的单调性，利用阿贝尔引理得到</p>
+<section><eqn> \left|a_{n+1}(x)b_{n+1}(x)+\cdots+a_{n+p}(x)b_{n+p}(x)\right| </eqn></section><section><eqn> &lt;\varepsilon\left(\left|a_{n+1}(x)\right|+2\left|a_{n+p}(x)\right|\right) </eqn></section><section><eqn> \le 3L\varepsilon\qquad\left(n&gt;N(\varepsilon);\ p=1,2,\cdots\right). </eqn></section><p>再从一致收敛的柯西充要条件即得。</p>
+<p>在定理中，条件「对任意的 <eq> n </eq> 和 <eq> X </eq> 中的每一个 <eq> x </eq>，<eq> \left|a_n(x)\right|\le L </eq>」称为函数列 <eq> \{a_n(x)\} </eq> 在 <eq> X </eq> 上一致有界，需要注意的是：由函数列的每一项 <eq> a_n(x) </eq> 在 <eq> X </eq> 上有界不能推出 <eq> \{a_n(x)\} </eq> 在 <eq> X </eq> 上一致有界，事实上，<eq> \left|a_n(x)\right| </eq> 在 <eq> X </eq> 上的上确界 <eq> M_n </eq> 是随 <eq> n </eq> 而变的，可能 <eq> \{M_n\} </eq> 是一个无界的数列，例如</p>
+<section><eqn> a_n(x)=nx </eqn></section><p>在任意的有限区间 <eq> [a,b] </eq> 上有界，但 <eq> \{a_n(x)\} </eq> 非一致有界。</p>
+<p><strong>定理 10（狄利克雷判别法）</strong>　设 <eq> \sum\limits_{n=1}^{\infty}b_n(x) </eq> 的部分和</p>
+<section><eqn> B_n(x)=\sum_{i=1}^{n}b_i(x) </eqn></section><p>在 <eq> X </eq> 上一致有界，又对 <eq> X </eq> 内每一 <eq> x </eq>，数列 <eq> a_n(x) </eq> 单调，并且函数列 <eq> \{a_n(x)\} </eq> 在 <eq> X </eq> 上一致收敛于零，则 <eq> \sum\limits_{n=1}^{\infty}a_n(x)b_n(x) </eq> 在 <eq> X </eq> 上一致收敛。</p>
+<p><strong>证明</strong>　设 <eq> \left|\sum\limits_{i=1}^{n}b_i(x)\right|\le L </eq>（不依赖于 <eq> n </eq> 和 <eq> x </eq> 的定数），那么对 <eq> X </eq> 上任意的 <eq> x </eq> 和任意的正整数 <eq> p </eq> 恒有</p>
+<section><eqn> \left|\sum_{i=n+1}^{n+p}b_i(x)\right|\le\left|\sum_{i=1}^{n+p}b_i(x)\right|+\left|\sum_{i=1}^{n}b_i(x)\right|\le 2L. </eqn></section><p>因此，利用阿贝尔引理</p>
+<section><eqn> \left|\sum_{i=n+1}^{n+p}a_i(x)b_i(x)\right|\le 2L\left(\left|a_{n+1}(x)\right|+2\left|a_{n+p}(x)\right|\right), </eqn></section><p>再由 <eq> a_n(x) </eq> 一致收敛于零即得。</p>
+<p>在历史上曾经有一段时间，人们认为连续函数可能除个别点外都是可导的，甚至一些大数学家也这样认为。可是后来，魏尔斯特拉斯首先利用函数项级数构造出一个和函数，它在 <eq> (-\infty,+\infty) </eq> 连续，但在任何点都不可导。</p>
+<h3 id="例题">例题</h3>
+<p><strong>例 1</strong>　<eq> \sum\limits_{n=1}^{\infty}u_n(x)=x+(x^2-x)+(x^3-x^2)+\cdots </eq>，它的每一项在 <eq> 0\le x\le 1 </eq> 上都连续，其 <eq> n </eq> 次部分和为 <eq> S_n(x)=x^n </eq>。很明显有</p>
+<section><eqn> \lim_{n\to\infty}S_n(x)=S(x)=\begin{cases}0, &amp; 0\le x&lt;1,\\ 1, &amp; x=1,\end{cases} </eqn></section><p>级数的和 <eq> S(x) </eq> 在 <eq> x=1 </eq> 不连续，因此，它不是 <eq> [0,1] </eq> 上的连续函数。这个例子还进一步表明，上述级数的每一项都在 <eq> [0,1] </eq> 上可导，但它的和函数 <eq> S(x) </eq> 在 <eq> x=1 </eq> 不可导。</p>
+<p><strong>例 2</strong>　考察函数序列 <eq> \{S_n(x)\} </eq>，其中 <eq> S_n(x)=2n^2x\mathrm{e}^{-n^2x^2} </eq>。对任何 <eq> x </eq></p>
+<section><eqn> \lim_{n\to\infty}S_n(x)=S(x)=0, </eqn></section><p>故</p>
+<section><eqn> \int_0^1 S(x)\,\mathrm{d}x=0. </eqn></section><p>但</p>
+<section><eqn> \int_0^1 S_n(x)\,\mathrm{d}x=1-\mathrm{e}^{-n^2}\to 1\qquad(n\to\infty), </eqn></section><p>这表明：在本例中，虽然</p>
+<section><eqn> \lim_{n\to\infty}S_n(x)=S(x), </eqn></section><p>但</p>
+<section><eqn> \lim_{n\to\infty}\int_0^1 S_n(x)\,\mathrm{d}x\ne\int_0^1 S(x)\,\mathrm{d}x. </eqn></section><p><strong>例 3</strong>　<eq> S_n(x)=\dfrac{x}{1+n^2x^2} </eq> 在 <eq> X=(-\infty,+\infty) </eq> 一致收敛。</p>
+<p><strong>解</strong>　显然 <eq> S(x)=0 </eq>，现在来看能否找到定义 1 中的 <eq> N(\varepsilon) </eq>，由于</p>
+<section><eqn> \left|S_n(x)-S(x)\right|=\frac{|x|}{1+n^2x^2}=\frac{1}{2n}\cdot\frac{2n|x|}{1+n^2x^2}\le\frac{1}{2n}, </eqn></section><p>因此对任意 <eq> \varepsilon&gt;0 </eq>，只要取 <eq> N(\varepsilon)=\left[\dfrac{1}{2\varepsilon}\right] </eq> 便证明了结论。</p>
+<p>这个函数列的图形为图 11-1，由图可知，只要 <eq> N </eq> 相当大时，从第 <eq> N </eq> 项以后，在 <eq> (-\infty,+\infty) </eq> 内每一条曲线 <eq> y=S_n(x) </eq> 整个位于曲线 <eq> y=S(x)+\varepsilon </eq> 和 <eq> y=S(x)-\varepsilon </eq> 之间，这也是一般的一致收敛函数列或一致收敛级数的几何解释（如图 11-2）。</p>
+<p>也可以用定义 2 来考察例 3 中函数列的一致收敛性。</p>
+<section><eqn> \left\|S_n-S\right\|=\sup_{x\in(-\infty,+\infty)}\left|S_n(x)-S(x)\right|=\sup_{x\in(-\infty,+\infty)}\left|\frac{x}{1+n^2x^2}\right|, </eqn></section><p>利用求极值的方法可以求得 <eq> \left|S_n(x)\right| </eq> 的最大值是 <eq> \dfrac{1}{2n} </eq>，于是有</p>
+<section><eqn> \left\|S_n-S\right\|=\frac{1}{2n}\to 0\qquad(n\to\infty), </eqn></section><p>故</p>
+<section><eqn> S_n(x)=\frac{x}{1+n^2x^2} </eqn></section><p>在 <eq> (-\infty,+\infty) </eq> 内一致收敛于零。</p>
+<p><strong>例 4</strong>　讨论</p>
+<section><eqn> S_n(x)=\frac{nx}{1+n^2x^2} </eqn></section><p>在 <eq> X=[0,1] </eq> 的一致收敛性。</p>
+<p><strong>解</strong>　由于 <eq> S(x)=0 </eq>，故</p>
+<section><eqn> \left\|S_n-S\right\|=\max_{0\le x\le 1}\left|S_n(x)\right|=\left|S_n\left(\frac{1}{n}\right)\right|=\frac{1}{2}, </eqn></section><p>不收敛于零，故在 <eq> [0,1] </eq> 上非一致收敛（如图 11-3）。</p>
+<p><strong>例 5</strong>　以例 1 的函数列</p>
+<section><eqn> S_n(x)=x^n,\quad X=[0,1] </eqn></section><p>为例，因为</p>
+<section><eqn> \left|S_n(x)-S(x)\right|=\begin{cases}x^n, &amp; 0\le x&lt;1,\\ 0, &amp; x=1,\end{cases} </eqn></section><p>故 <eq> \sup\limits_x\left|S_n(x)-S(x)\right|=1 </eq>，亦即 <eq> \left\|S_n-S\right\|=1 </eq>，因此 <eq> \{x^n\} </eq> 在 <eq> [0,1] </eq> 上不一致收敛。</p>
+<p>还可看到 <eq> S_n(x)=x^n </eq> 在 <eq> (0,1) </eq> 也不是一致收敛的，但它在任意一个区间 <eq> [0,c] </eq>（<eq> c </eq> 是小于 <eq> 1 </eq> 的任一正数）却是一致收敛的，这是因为</p>
+<section><eqn> \sup_{0\le x\le c}\left|S_n(x)-S(x)\right|=\sup_{0\le x\le c}x^n=c^n\to 0\qquad(\text{当 } n\to\infty \text{ 时}). </eqn></section><p>同理可知 <eq> S_n(x)=\dfrac{nx}{1+n^2x^2} </eq> 在任一区间 <eq> [c,1] </eq>（<eq> c </eq> 为小于 <eq> 1 </eq> 的任一正数）一致收敛，但在 <eq> (0,1) </eq> 非一致收敛。这说明了一致收敛性与所讨论的区间有关，当 <eq> S_n(x) </eq> 在某一区间一致收敛时，它当然在含于这区间内的任一区间一致收敛。另一方面，这两个例子也说明了 <eq> \{S_n(x)\} </eq> 虽然在 <eq> (a,b) </eq> 内的任一闭区间上一致收敛，但 <eq> S_n(x) </eq> 在区间 <eq> (a,b) </eq> 却不一定一致收敛。当 <eq> S_n(x) </eq> 在 <eq> (a,b) </eq> 内任一闭区间上一致收敛时，称 <eq> S_n(x) </eq> 在区间 <eq> (a,b) </eq> 内闭一致收敛。因此在 <eq> (a,b) </eq> 一致收敛一定内闭一致收敛，但反之不然。但从 <eq> S_n(x) </eq> 在 <eq> (a,b) </eq> 内闭收敛，却可得到它在区间 <eq> (a,b) </eq> 也收敛，这是因为对 <eq> (a,b) </eq> 上每一点，总可取 <eq> (a,b) </eq> 内的一个闭区间包含这个点，于是从 <eq> S_n(x) </eq> 在这闭区间上的收敛性就得到它在这个点收敛。这正是由于一致收敛是整体性质而收敛是局部性质的缘故。</p>
+<p><strong>例 6</strong>　<eq> S_n(x)=2n^2x\mathrm{e}^{-n^2x^2} </eq> 在 <eq> (0,1) </eq> 非一致收敛。</p>
+<p><strong>解</strong>　事实上，<eq> S_n(x)\to S(x)=0 </eq>，若取 <eq> x_n=\dfrac{1}{n} </eq>，则</p>
+<section><eqn> \left\|S_n-S\right\|\ge\left|S_n(x_n)-S(x_n)\right|=2n\mathrm{e}^{-1}\to\infty, </eqn></section><p>但 <eq> S_n(x) </eq> 在 <eq> (0,1) </eq> 内闭一致收敛于零。</p>
+<p><strong>例 7</strong>　若 <eq> \sum\limits_{n=1}^{\infty}a_n </eq> 绝对收敛，则 <eq> \sum\limits_{n=1}^{\infty}a_n\sin nx </eq> 和 <eq> \sum\limits_{n=1}^{\infty}a_n\cos nx </eq> 在 <eq> (-\infty,+\infty) </eq> 内都是绝对收敛和一致收敛的级数。</p>
+<p><strong>解</strong>　事实上，</p>
+<section><eqn> \left|a_n\sin nx\right|\le\left|a_n\right|,\qquad\left|a_n\cos nx\right|\le\left|a_n\right|, </eqn></section><p>由魏尔斯特拉斯判别法即可得证。</p>
+<p><strong>例 8</strong>　若 <eq> \sum\limits_{n=1}^{\infty}a_n </eq> 收敛，则 <eq> \sum\limits_{n=1}^{\infty}a_nx^n </eq> 在 <eq> [0,1] </eq> 上一致收敛。</p>
+<p><strong>解</strong>　事实上，<eq> b_n(x)=x^n </eq> 对每一固定的 <eq> x </eq>，<eq> x^n </eq> 单调，又对任意的 <eq> x </eq> 和 <eq> n </eq>，<eq> \left|b_n(x)\right|\le 1\ (0\le x\le 1) </eq>，应用阿贝尔判别法即得。</p>
+<p><strong>例 9</strong>　若 <eq> a_n </eq> 单调地趋于零，则 <eq> \sum\limits_{n=1}^{\infty}a_n\sin nx </eq> 在 <eq> [\delta,2\pi-\delta] </eq> 上一致收敛，这里 <eq> \delta </eq> 是小于 <eq> \pi </eq> 的任一正数。</p>
+<p><strong>解</strong>　事实上，当 <eq> x\in[\delta,2\pi-\delta] </eq> 时</p>
+<section><eqn> \left|\sum_{k=1}^{n}\sin kx\right|=\left|\frac{\cos\dfrac{1}{2}x-\cos\left(n+\dfrac{1}{2}\right)x}{2\sin\dfrac{1}{2}x}\right| </eqn></section><section><eqn> \le\frac{1}{\left|\sin\dfrac{1}{2}x\right|}\le\frac{1}{\sin\dfrac{1}{2}\delta}, </eqn></section><p>故满足定理 10 的条件。</p>
+<hr>
+<h2 id="§2-幂级数">§2 幂级数</h2>
+<h3 id="定义与定理-2">定义与定理</h3>
+<p><strong>一、收敛半径</strong></p>
+<p>形如</p>
+<section><eqn> \sum_{n=0}^{\infty}a_n(x-x_0)^n=a_0+a_1(x-x_0)+a_2(x-x_0)^2+\cdots </eqn></section><p>的函数项级数称为幂级数。它的部分和是多项式，它的一般项为 <eq> a_n(x-x_0)^n\ (n=0,1,2,\cdots) </eq>。它是一种比较简单的函数项级数，因而具有一些特殊的性质。</p>
+<p>根据柯西判别法，如果级数 <eq> \sum\limits_{n=1}^{\infty}u_n(x) </eq> 在某个 <eq> x </eq> 处有</p>
+<section><eqn> \varlimsup_{n\to\infty}\sqrt[n]{\left|u_n(x)\right|}&lt;1, </eqn></section><p>那么它在 <eq> x </eq> 处绝对收敛，而当 <eq> \varlimsup\limits_{n\to\infty}\sqrt[n]{\left|u_n(x)\right|}&gt;1 </eq> 时，它发散。对一般的函数项级数来说，解这个不等式不是很容易的，但对幂级数来说，却容易多了，它取决于</p>
+<section><eqn> \varlimsup_{n\to\infty}\sqrt[n]{\left|a_n(x-x_0)^n\right|}=|x-x_0|\varlimsup_{n\to\infty}\sqrt[n]{\left|a_n\right|} </eqn></section><p>小于 <eq> 1 </eq> 或大于 <eq> 1 </eq>。也就是，当 <eq> |x-x_0|&lt;\dfrac{1}{\varlimsup\limits_{n\to\infty}\sqrt[n]{\left|a_n\right|}} </eq> 时幂级数绝对收敛，而当 <eq> |x-x_0|&gt;\dfrac{1}{\varlimsup\limits_{n\to\infty}\sqrt[n]{\left|a_n\right|}} </eq> 时发散。又当 <eq> \varlimsup\limits_{n\to\infty}\sqrt[n]{\left|a_n\right|}=0 </eq> 时，幂级数在每点都绝对收敛。当 <eq> \varlimsup\limits_{n\to\infty}\sqrt[n]{\left|a_n\right|}=\infty </eq> 时，除点 <eq> x_0 </eq> 外，它在每点都发散。假若规定</p>
+<section><eqn> R=\begin{cases}\dfrac{1}{\varlimsup\limits_{n\to\infty}\sqrt[n]{\left|a_n\right|}}, &amp; 0&lt;\varlimsup\limits_{n\to\infty}\sqrt[n]{\left|a_n\right|}&lt;+\infty,\\[2mm] \infty, &amp; \varlimsup\limits_{n\to\infty}\sqrt[n]{\left|a_n\right|}=0,\\[2mm] 0, &amp; \varlimsup\limits_{n\to\infty}\sqrt[n]{\left|a_n\right|}=\infty,\end{cases} </eqn></section><p>那么可把上述结果归结为下面的定理。</p>
+<p><strong>定理 1（柯西-阿达马(Hadamard)定理）</strong>　幂级数</p>
+<section><eqn> \sum_{n=0}^{\infty}a_n(x-x_0)^n </eqn></section><p>在 <eq> |x-x_0|&lt;R </eq> 内绝对收敛，在 <eq> |x-x_0|&gt;R </eq> 内发散。</p>
+<p>由此可见，对任何一个幂级数，都存在一个以 <eq> x_0 </eq> 为中心，以 <eq> R </eq> 为半径的区间，在这个区间内幂级数绝对收敛，而在区间外，幂级数发散。在区间的端点 <eq> x=x_0-R </eq> 和 <eq> x=x_0+R </eq> 处，幂级数的敛散性尚需作进一步的判别。称此 <eq> R </eq> 是幂级数的收敛半径。</p>
+<p>由定理 1 即可得到下面的结论。</p>
+<p><strong>定理 2（阿贝尔第一定理）</strong>　若 <eq> \sum\limits_{n=0}^{\infty}a_n(x-x_0)^n </eq> 在点 <eq> x=\xi </eq> 收敛，那么它必在 <eq> |x-x_0|&lt;|\xi-x_0| </eq> 内绝对收敛，又若 <eq> \sum\limits_{n=0}^{\infty}a_n(x-x_0)^n </eq> 在 <eq> x=\xi </eq> 发散，则它必在 <eq> |x-x_0|&gt;|\xi-x_0| </eq> 也发散。</p>
+<p>事实上，在前一情况下，<eq> |\xi-x_0|\le R </eq>，而在后一情况下，<eq> |\xi-x_0|\ge R </eq>。这里加上等号是因为在区间 <eq> (x_0-R,x_0+R) </eq> 的端点，幂级数可能收敛也可能发散。</p>
+<p><strong>定理 3（阿贝尔第二定理）</strong>　若 <eq> \sum\limits_{n=0}^{\infty}a_n(x-x_0)^n </eq> 的收敛半径为 <eq> R </eq>，则此级数在 <eq> (x_0-R,x_0+R) </eq> 内的任一个闭区间 <eq> [a,b] </eq> 上一致收敛，也就是在 <eq> (x_0-R,x_0+R) </eq> 内闭一致收敛；又若级数在 <eq> x_0+R </eq> 点收敛，则它必在 <eq> [a,x_0+R] </eq> 一致收敛。同理，当级数在 <eq> x_0-R </eq> 收敛时可得类似结论。</p>
+<p><strong>证明</strong>　不妨就 <eq> \sum\limits_{n=0}^{\infty}a_nx^n </eq> 的情形来证明，这不过是把上面的 <eq> x-x_0 </eq> 作为这里的 <eq> x </eq>。</p>
+<p>设 <eq> \xi=\max\{|a|,|b|\} </eq>，由于在 <eq> [a,b] </eq> 上任一点 <eq> x </eq>，恒有</p>
+<section><eqn> \left|a_nx^n\right|\le\left|a_n\xi^n\right|, </eqn></section><p>而 <eq> \sum\limits_{n=0}^{\infty}a_n\xi^n </eq> 绝对收敛，按魏尔斯特拉斯判别法即得定理的第一部分。</p>
+<p>现若 <eq> \sum\limits_{n=0}^{\infty}a_nR^n </eq> 收敛，先证明级数在 <eq> [0,R] </eq> 上一致收敛。由</p>
+<section><eqn> \sum_{n=0}^{\infty}a_nx^n=\sum_{n=0}^{\infty}\frac{x^n}{R^n}a_nR^n </eqn></section><p>及 <eq> \dfrac{x^n}{R^n} </eq> 在 <eq> [0,R] </eq> 上一致有界，且对每一 <eq> x </eq>，<eq> \dfrac{x^n}{R^n} </eq> 单调，按函数项级数的阿贝尔判别法，<eq> \sum\limits_{n=0}^{\infty}a_nx^n </eq> 在 <eq> [0,R] </eq> 上一致收敛，因此若 <eq> a&gt;0 </eq>，级数在 <eq> [a,R] </eq> 上也一致收敛，再考虑 <eq> -R&lt;a&lt;0 </eq> 的情形，利用上面已证得的结果：<eq> \sum\limits_{n=0}^{\infty}a_nx^n </eq> 在 <eq> [a,0] </eq> 一致收敛，故级数在 <eq> [a,R] </eq> 上一致收敛。</p>
+<p><strong>三、函数的幂级数展开</strong></p>
+<p>幂级数不仅形式简单，而且有很多特殊的性质，这就使我们想到，能否把一个函数表示为幂级数来进行研究。首先，假若函数 <eq> f(x) </eq> 在某点 <eq> x_0 </eq> 及其某一邻域 <eq> (x_0-\delta,x_0+\delta) </eq> 内能表示为幂级数，也就是在 <eq> (x_0-\delta,x_0+\delta) </eq> 内恒有</p>
+<section><eqn> f(x)=a_0+a_1(x-x_0)+a_2(x-x_0)^2+\cdots, </eqn></section><p>那么，它在这个邻域内必有任意阶的导数，并且</p>
+<section><eqn> f^{(n)}(x)=n!a_n+\frac{(n+1)!}{1!}a_{n+1}(x-x_0)+\cdots\qquad(n=0,1,2,\cdots). </eqn></section><p>在此式两端令 <eq> x=x_0 </eq>，即得</p>
+<section><eqn> f(x_0)=a_0,\quad f&#x27;(x_0)=1!a_1,\quad f&#x27;&#x27;(x_0)=2!a_2,\cdots </eqn></section><p>这说明了函数 <eq> f(x) </eq> 在 <eq> x_0 </eq> 点的幂级数展开式的系数为</p>
+<section><eqn> a_0=f(x_0),\quad a_1=\frac{f&#x27;(x_0)}{1!},\quad a_2=\frac{f&#x27;&#x27;(x_0)}{2!},\cdots </eqn></section><p>这时</p>
+<section><eqn> f(x)=f(x_0)+f&#x27;(x_0)(x-x_0)+\frac{f&#x27;&#x27;(x_0)}{2!}(x-x_0)^2+\cdots+\frac{f^{(n)}(x_0)}{n!}(x-x_0)^n+\cdots. </eqn></section><p>要注意的是：在假定 <eq> f(x) </eq> 可以表示为幂级数的前提下，才获得上述结果的。现在要问：如果 <eq> f(x) </eq> 在 <eq> x_0 </eq> 点的某个邻域 <eq> (x_0-\delta,x_0+\delta) </eq> 内有任意阶的导数，是否成立</p>
+<section><eqn> f(x)=f(x_0)+f&#x27;(x_0)(x-x_0)+\frac{f&#x27;&#x27;(x_0)}{2!}(x-x_0)^2+\cdots+\frac{f^{(n)}(x_0)}{n!}(x-x_0)^n+\cdots? </eqn></section><p>回答是否定的。例如</p>
+<section><eqn> f(x)=\begin{cases}\mathrm{e}^{-\frac{1}{x^2}}, &amp; x\ne 0,\\ 0, &amp; x=0,\end{cases} </eqn></section><p>可以验证它在原点的任何一个邻域内有任意阶导数，并且对任何 <eq> n </eq>，<eq> f^{(n)}(0)=0 </eq>。将它代入上述表示式的右端</p>
+<section><eqn> f(0)+f&#x27;(0)x+\cdots+\frac{f^{(n)}(0)}{n!}x^n+\cdots </eqn></section><p>中得到系数全为零的幂级数，因而整个右端为零，但当 <eq> x\ne 0 </eq> 时，它显然不等于 <eq> f(x) </eq>。那么，在怎样的条件下，一个任意阶可导的函数能够表示为一个幂级数呢？</p>
+<p>设</p>
+<section><eqn> R_n(x)=f(x)-\left[f(x_0)+f&#x27;(x_0)(x-x_0)+\cdots+\frac{f^{(n)}(x_0)}{n!}(x-x_0)^n\right], </eqn></section><p>由级数收敛的概念知道，如果在某个区间 <eq> (x_0-R,x_0+R) </eq> 内 <eq> R_n(x)\to 0\ (n\to\infty) </eq>，那么</p>
+<section><eqn> f(x)=f(x_0)+f&#x27;(x_0)(x-x_0)+\cdots+\frac{f^{(n)}(x_0)}{n!}(x-x_0)^n+\cdots, </eqn></section><p>这就是函数 <eq> f(x) </eq> 的幂级数展开，上式右端的幂级数称为 <eq> f(x) </eq> 的泰勒级数。因此，一个函数在某个区间内是否可以展开成幂级数，关键在于考察余项 <eq> R_n(x) </eq> 在这一区间内是否趋于零。</p>
+<p>在本书上册（第六章 §2）中曾经给出了 <eq> R_n(x) </eq> 的拉格朗日形式</p>
+<section><eqn> R_n(x)=\frac{f^{(n+1)}(\xi)}{(n+1)!}(x-x_0)^{n+1}, </eqn></section><p>其中 <eq> \xi </eq> 是介于 <eq> x_0 </eq> 和 <eq> x </eq> 之间的一个数。</p>
+<p>在实际应用中，为了简单起见，往往取 <eq> x_0=0 </eq>，这时的泰勒级数</p>
+<section><eqn> f(0)+\frac{f&#x27;(0)}{1!}x+\frac{f&#x27;&#x27;(0)}{2!}x^2+\cdots </eqn></section><p>称为麦克劳林级数。</p>
+<p>1）<eq> \mathrm{e}^x </eq> 的展开式</p>
+<p>由于 <eq> \mathrm{e}^x </eq> 在 <eq> x=0 </eq> 的任意阶导数等于 <eq> 1 </eq>，因此</p>
+<section><eqn> \mathrm{e}^x=1+x+\frac{1}{2!}x^2+\cdots+\frac{1}{n!}x^n+R_n(x), </eqn></section><section><eqn> R_n(x)=\frac{\mathrm{e}^{\theta x}}{(n+1)!}x^{n+1}. </eqn></section><p>因为对任意固定的 <eq> x </eq>，<eq> \mathrm{e}^{\theta x} </eq> 在 <eq> 1 </eq> 与 <eq> \mathrm{e}^x </eq> 之间变动，从而 <eq> n\to\infty </eq> 时，<eq> \mathrm{e}^{\theta x} </eq> 保持有界。另一方面，当 <eq> n\to\infty </eq> 时，<eq> \dfrac{x^{n+1}}{(n+1)!}\to 0 </eq>，因此</p>
+<section><eqn> \lim_{n\to\infty}R_n(x)=\lim_{n\to\infty}\frac{\mathrm{e}^{\theta x}}{(n+1)!}x^{n+1}=0, </eqn></section><p>这就证明了</p>
+<section><eqn> \mathrm{e}^x=1+x+\frac{x^2}{2!}+\frac{x^3}{3!}+\cdots\qquad(-\infty&lt;x&lt;+\infty). </eqn></section><p>2）<eq> \sin x </eq> 和 <eq> \cos x </eq> 的展开式</p>
+<p>对于 <eq> f(x)=\sin x </eq>，显然有</p>
+<section><eqn> f^{(n)}(x)=\sin\left(\frac{n\pi}{2}+x\right), </eqn></section><p>因此</p>
+<section><eqn> f(0)=0,\quad f&#x27;(0)=1,\quad f&#x27;&#x27;(0)=0,\quad f&#x27;&#x27;&#x27;(0)=-1,\cdots, </eqn></section><section><eqn> f^{(2m)}(0)=0,\quad f^{(2m+1)}(0)=(-1)^m, </eqn></section><p>取 <eq> n=2k+2 </eq>，因为</p>
+<section><eqn> f^{(2k+2)}(0)=0,\quad f^{(2k+3)}(x)=\sin\left(\frac{2k+3}{2}\pi+x\right), </eqn></section><p>故</p>
+<section><eqn> \sin x=x-\frac{x^3}{3!}+\frac{x^5}{5!}-\frac{x^7}{7!}+\cdots+(-1)^k\frac{x^{2k+1}}{(2k+1)!}+R_{2k+2}(x) </eqn></section><section><eqn> R_{2k+2}(x)=\sin\left(\frac{2k+3}{2}\pi+\theta x\right)\frac{x^{2k+3}}{(2k+3)!}, </eqn></section><p>但对任一 <eq> x </eq>，由于正弦函数的有界性，得到</p>
+<section><eqn> \lim_{k\to\infty}R_{2k+2}(x)=\lim_{n\to\infty}\sin\left(\frac{2k+3}{2}\pi+\theta x\right)\frac{x^{2k+3}}{(2k+3)!}=0, </eqn></section><p>从而</p>
+<section><eqn> \sin x=x-\frac{x^3}{3!}+\frac{x^5}{5!}-\frac{x^7}{7!}+\cdots\qquad(-\infty&lt;x&lt;+\infty), </eqn></section><p>同理</p>
+<section><eqn> \cos x=1-\frac{x^2}{2!}+\frac{x^4}{4!}-\frac{x^6}{6!}+\cdots\qquad(-\infty&lt;x&lt;+\infty), </eqn></section><p>也可以将 <eq> \sin x </eq> 的展开式逐项微分，获得 <eq> \cos x </eq> 的展开式。</p>
+<p>3）<eq> \ln(1+x)=x-\dfrac{x^2}{2}+\dfrac{x^3}{3}-\dfrac{x^4}{4}+\cdots\quad(-1&lt;x\le 1) </eq>，</p>
+<p>这在例 5 中已经给出了这一展开式。</p>
+<p>4）<eq> \arctan x </eq> 的展开式</p>
+<p>由于</p>
+<section><eqn> \frac{1}{1+x^2}=1-x^2+x^4-x^6+\cdots\qquad(-1&lt;x&lt;1), </eqn></section><p>两边求积分即得</p>
+<section><eqn> \arctan x=x-\frac{x^3}{3}+\frac{x^5}{5}-\frac{x^7}{7}+\cdots\qquad(-1\le x\le 1), </eqn></section><p>上面加上了区间的端点，是由于右边的幂级数在 <eq> x=\pm 1 </eq> 时也是收敛的，再由阿贝尔第二定理和 <eq> \arctan x </eq> 的连续性即得。</p>
+<p>下面举两个例子说明幂级数在近似计算中的应用。</p>
+<h3 id="例题-2">例题</h3>
+<p><strong>例 1</strong>　判断 <eq> \sum\limits_{n=1}^{\infty}\dfrac{x^n}{n} </eq> 的敛散性。</p>
+<p><strong>解</strong>　由于 <eq> \lim\limits_{n\to\infty}n^{\frac{1}{n}}=1 </eq>，故</p>
+<section><eqn> R=\frac{1}{\varlimsup\limits_{n\to\infty}\sqrt[n]{\dfrac{1}{n}}}=\frac{1}{\lim\limits_{n\to\infty}\dfrac{1}{n^{\frac{1}{n}}}}=1, </eqn></section><p>于是级数在 <eq> |x|&lt;1 </eq> 内绝对收敛，在 <eq> |x|&gt;1 </eq> 内发散。在端点处，级数在一个端点 <eq> x=-1 </eq> 收敛，而在另一端点 <eq> x=1 </eq> 发散。</p>
+<p><strong>例 2</strong>　<eq> \sum\limits_{n=1}^{\infty}n^nx^n </eq> 在不等于零的点都发散。</p>
+<p><strong>解</strong>　事实上，</p>
+<section><eqn> R=\frac{1}{\varlimsup\limits_{n\to\infty}\sqrt[n]{n^n}}=\frac{1}{\lim\limits_{n\to\infty}n}=0. </eqn></section><p><strong>例 3</strong>　<eq> \sum\limits_{n=0}^{\infty}\dfrac{x^n}{n!} </eq> 在任何点绝对收敛。</p>
+<p><strong>解</strong>　对这种情况，用达朗贝尔判别法较好，因为对任一 <eq> x </eq>，有</p>
+<section><eqn> \lim_{n\to\infty}\left|\frac{u_{n+1}}{u_n}\right|=\lim_{n\to\infty}\frac{|x|}{n+1}=0, </eqn></section><p>所以 <eq> \sum\limits_{n=0}^{\infty}\dfrac{x^n}{n!} </eq> 在任何点绝对收敛。</p>
+<p>例 3 告诉我们这样一个事实：对幂级数 <eq> \sum\limits_{n=0}^{\infty}a_n(x-x_0)^n </eq>，如果 <eq> \lim\limits_{n\to\infty}\left|\dfrac{a_{n+1}}{a_n}\right| </eq> 存在，则此级数的收敛半径 <eq> R </eq> 是</p>
+<section><eqn> R=\frac{1}{\lim\limits_{n\to\infty}\left|\dfrac{a_{n+1}}{a_n}\right|}=\lim_{n\to\infty}\left|\frac{a_n}{a_{n+1}}\right|. </eqn></section><p>又若 <eq> \lim\limits_{n\to\infty}\left|\dfrac{a_{n+1}}{a_n}\right|=0 </eq>，则 <eq> R=+\infty </eq>，若 <eq> \lim\limits_{n\to\infty}\left|\dfrac{a_{n+1}}{a_n}\right|=\infty </eq>，则 <eq> R=0 </eq>。其证明与利用柯西判别法导出收敛半径相仿，只不过这里是利用达朗贝尔判别法。</p>
+<p><strong>例 4</strong>　<eq> \sum\limits_{n=0}^{\infty}\left(3+(-1)^n\right)^nx^n </eq> 在 <eq> \left(-\dfrac{1}{4},\dfrac{1}{4}\right) </eq> 绝对收敛，在其他点发散。</p>
+<p><strong>解</strong>　事实上，</p>
+<section><eqn> \varlimsup_{n\to\infty}\sqrt[n]{\left|a_n\right|}=\varlimsup_{n\to\infty}\left[3+(-1)^n\right]=4, </eqn></section><p>因此 <eq> R=\dfrac{1}{4} </eq>。又当 <eq> x=\pm\dfrac{1}{4} </eq> 时，级数的一般项不趋于零，因此在收敛区间的两个端点上，级数发散。</p>
+<p><strong>例 5</strong>　由于在 <eq> (-1,1) </eq> 内</p>
+<section><eqn> 1-x+x^2-x^3+\cdots=\frac{1}{1+x}, </eqn></section><p>故在此区间内逐项积分得</p>
+<section><eqn> x-\frac{x^2}{2}+\frac{x^3}{3}-\frac{x^4}{4}+\cdots=\ln(1+x). </eqn></section><p>又由于左边的级数在 <eq> x=1 </eq> 也是收敛的，因此它的和 <eq> S(x) </eq> 在这点左连续，故</p>
+<section><eqn> S(1)=1-\frac{1}{2}+\frac{1}{3}-\frac{1}{4}+\cdots </eqn></section><section><eqn> =\lim_{x\to 1-0}S(x)=\lim_{x\to 1-0}\ln(1+x)=\ln 2. </eqn></section><p><strong>例 6</strong>　求级数 <eq> \sum\limits_{n=1}^{\infty}\dfrac{2n-1}{2^n} </eq> 的和。</p>
+<p><strong>解</strong>　由于</p>
+<section><eqn> \sum_{n=1}^{\infty}\frac{2n-1}{2^n}=2\sum_{n=1}^{\infty}(n+1)\left(\frac{1}{2}\right)^n-3\sum_{n=1}^{\infty}\left(\frac{1}{2}\right)^n, </eqn></section><p>考虑幂级数</p>
+<section><eqn> 1+\sum_{n=1}^{\infty}x^n=\frac{1}{1-x} </eqn></section><p>的收敛半径为 <eq> 1 </eq>，在 <eq> (-1,1) </eq> 内逐项求导，得</p>
+<section><eqn> 1+\sum_{n=1}^{\infty}(n+1)x^n=\frac{1}{(1-x)^2}. </eqn></section><p>将 <eq> x=\dfrac{1}{2} </eq> 代入上面两个幂级数中，得</p>
+<section><eqn> \sum_{n=1}^{\infty}\left(\frac{1}{2}\right)^n=1,\qquad\sum_{n=1}^{\infty}(n+1)\left(\frac{1}{2}\right)^n=3, </eqn></section><p>所以</p>
+<section><eqn> \sum_{n=1}^{\infty}\frac{2n-1}{2^n}=3. </eqn></section><p><strong>例 7</strong>　求 <eq> \mathrm{e} </eq> 的近似值，精确到六位小数。</p>
+<p><strong>解</strong>　首先决定究竟取多少项才能达到所要的精确度。由于</p>
+<section><eqn> \mathrm{e}=1+1+\frac{1}{2!}+\frac{1}{3!}+\cdots, </eqn></section><p>故若一直取到 <eq> \dfrac{1}{n!} </eq>，则级数的余和</p>
+<section><eqn> r_n=\frac{1}{(n+1)!}+\frac{1}{(n+2)!}+\cdots </eqn></section><section><eqn> =\frac{1}{(n+1)!}\left[1+\frac{1}{(n+2)}+\frac{1}{(n+2)(n+3)}+\cdots\right] </eqn></section><section><eqn> &lt;\frac{1}{(n+1)!}\left[1+\frac{1}{n+1}+\frac{1}{(n+1)^2}+\cdots\right]=\frac{1}{n\cdot n!}, </eqn></section><p>经过计算知道，只要取 <eq> n=9 </eq>，并取七位小数进行计算，可得</p>
+<section><eqn> \mathrm{e}\approx 2.718281. </eqn></section><p><strong>例 8</strong>　计算 <eq> I=\int_0^1\mathrm{e}^{-x^2}\,\mathrm{d}x </eq>，精确到 <eq> 0.0001 </eq>。</p>
+<p><strong>解</strong>　在 <eq> \mathrm{e}^t </eq> 的展开式</p>
+<section><eqn> \mathrm{e}^t=1+\frac{t}{1!}+\frac{t^2}{2!}+\frac{t^3}{3!}+\cdots </eqn></section><p>中，令 <eq> t=-x^2 </eq>，得 <eq> \mathrm{e}^{-x^2} </eq> 的展开式</p>
+<section><eqn> \mathrm{e}^{-x^2}=1-\frac{x^2}{1!}+\frac{x^4}{2!}-\frac{x^6}{3!}+\cdots, </eqn></section><p>从 <eq> 0 </eq> 到 <eq> 1 </eq> 积分，得到</p>
+<section><eqn> I=1-\frac{1}{3}+\frac{1}{10}-\frac{1}{42}+\frac{1}{216}-\frac{1}{1320}+\frac{1}{9360}-\frac{1}{75600}+\cdots, </eqn></section><p>这是交错级数，它的余和的绝对值小于余和第一项的绝对值，现由于 <eq> \dfrac{1}{75600}&lt;1.5\times 10^{-5} </eq>，故取前七项即可，经计算可得</p>
+<section><eqn> I\approx 0.7468. </eqn></section>]]></content>
+      <categories>
+        <category>Mathematics</category>
+        <category>数学分析</category>
+      </categories>
   </entry>
   <entry>
     <title>你好，世界</title>
@@ -1225,6 +833,33 @@ h, &amp; |x|&lt;\dfrac{\tau}{2},\\[2mm]
       </tags>
   </entry>
   <entry>
+    <title>给阿嬷的情书</title>
+    <url>/2026/10/05/letter-to-grandma/</url>
+    <content><![CDATA[<p>非常好看。南枝真有实力，如果我是南枝我肯定选择和那个少爷走了，很真实。幸运咖9.9的拿铁很好喝，很有性价比。本来今天想出去吃北京烤鸭，看中了全聚德，结果竟然美团团购没有单人套餐，评论区又说分量很足，点2人餐肯定吃不完，所以晚上去二食堂吃了肥牛，米饭+素材4块，肥牛14，有点凉了。</p>
+]]></content>
+      <categories>
+        <category>Life</category>
+      </categories>
+      <tags>
+        <tag>Musings</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>大一租房（图片太大传不上来）</title>
+    <url>/2026/10/13/freshman-year-renting/</url>
+    <content><![CDATA[<p>上面这几张图是第一套，洗衣机，床，各种架子和沙发套，桌布都是自己买的，但是洗澡水压太小，找了自来水公司的人和买增压喷头都没用，刚好又在网上看到第二套这个有人出租，所以违约了没要回来押金也搬走了（当时一次性付了一年房租，没住满只退了一部分）</p>
+<p>这是第二套，房间特别大，月租只要900，但是商用水电没有暖气。之前是办公室，没有床。搬过来的时候把洗衣机和床一起搬过来叫货拉拉还花了好几百。但是因为没有暖气，只有开电暖，房间又大，导致晚上睡觉特别冷，洗澡的卫生间也极冷。电暖还花的电费还特别贵，算下来每月水电会花200块（电暖只晚上开的情况下）。租了几个月后在今年4月搬回宿舍住了，洗衣机和床也没办法带走，只有200块卖了，最开始床是700买的洗衣机是800。</p>
+<p>这是上学期开学3月在附近租的，老板把这几个房间都租出去了，相当于合租，都是东大的学生，每个月800，但是房间靠马路晚上很吵，加上不太喜欢合租就走了，只住了2天（只是过来看看合不合适，合适就打算从第二套那里搬出来了，最后不喜欢所以还是接着租了第二套到四月）</p>
+<p>租房的时候什么都要自己干，加上总是碰到大大小小的问题，刚开始还觉得新鲜，一直改造房间，后来就只感觉累。加上我在学校本来也没什么朋友，住的地方还没人说话，太难受感觉要玉玉了，所以就搬回宿舍了，到现在感觉还行</p>
+]]></content>
+      <categories>
+        <category>Life</category>
+      </categories>
+      <tags>
+        <tag>Essay</tag>
+      </tags>
+  </entry>
+  <entry>
     <title>全聚德</title>
     <url>/2026/10/06/quanjude/</url>
     <content><![CDATA[<p>结果还是去吃了，全聚德家的双人【东北超】套餐，160多，避雷了，配的菜全是容易腻的，有个炸茄子，有个老式锅包肉，有个乾隆白菜，乾隆白菜里有芥末真的呛，吃到后面锅包肉都下不了嘴，太腻了，烤鸭也很慢，说是现烤，吃起来也配不上现烤的，端上来盘子也没有加热的，吃了一会就有点凉了，更腻了，最猎奇的是鸭皮蘸白糖，太难吃了。以前没吃过全聚德，不知道是不是其他店也是这样还是就这家这样，感觉还没成都家旁边开的烤鸭店好吃</p>
@@ -1235,6 +870,383 @@ h, &amp; |x|&lt;\dfrac{\tau}{2},\\[2mm]
       <tags>
         <tag>Musings</tag>
       </tags>
+  </entry>
+  <entry>
+    <title>数分笔记 · 第九章 数项级数</title>
+    <url>/2026/11/01/analysis-9-series-number-series/</url>
+    <content><![CDATA[<h2 id="§1-预备知识：上极限和下极限">§1 预备知识：上极限和下极限</h2>
+<h3 id="定义与定理">定义与定理</h3>
+<p><strong>定义</strong>　设 <eq> \{a_n\} </eq> 为有界数列。去掉它最初 <eq> k </eq> 项后，剩下的仍是一个有界数列，记这个数列的上确界为 <eq> \beta_k </eq>，下确界为 <eq> \alpha_k </eq>，亦即</p>
+<section><eqn> \beta_k=\sup_{n&gt;k}\{a_n\}=\sup\{a_{k+1},a_{k+2},a_{k+3},\cdots\}, </eqn></section><section><eqn> \alpha_k=\inf_{n&gt;k}\{a_n\}=\inf\{a_{k+1},a_{k+2},a_{k+3},\cdots\}. </eqn></section><p>可见 <eq> \alpha_k\le\beta_k </eq>。令 <eq> k=1,2,3,\cdots </eq>，于是得到一列 <eq> \{\beta_k\} </eq> 和一列 <eq> \{\alpha_k\} </eq>。显然数列 <eq> \{\beta_k\} </eq> 是单调减少的，<eq> \{\alpha_k\} </eq> 是单调增加的，所以这两个数列的极限都存在。我们称 <eq> \{\beta_k\} </eq> 的极限是 <eq> \{a_n\} </eq> 的上极限，记它是 <eq> H </eq>；<eq> \{\alpha_k\} </eq> 的极限是 <eq> \{a_n\} </eq> 的下极限，记它是 <eq> h </eq>，并分别将上极限和下极限记为 <eq> \varlimsup\limits_{n\to\infty}a_n </eq> 和 <eq> \varliminf\limits_{n\to\infty}a_n </eq>，也就是</p>
+<section><eqn> H=\varlimsup_{n\to\infty}a_n=\lim_{k\to\infty}\sup_{n&gt;k}\{a_n\}=\lim_{k\to\infty}\beta_k, </eqn></section><section><eqn> h=\varliminf_{n\to\infty}a_n=\lim_{k\to\infty}\inf_{n&gt;k}\{a_n\}=\lim_{k\to\infty}\alpha_k. </eqn></section><p>由于 <eq> \alpha_k\le\beta_k </eq>，得 <eq> h\le H </eq>。</p>
+<p>如果数列 <eq> \{a_n\} </eq> 无上界，我们就说 <eq> H=\varlimsup\limits_{n\to\infty}a_n=+\infty </eq>；如果数列 <eq> \{a_n\} </eq> 无下界，就说 <eq> h=\varliminf\limits_{n\to\infty}a_n=-\infty </eq>。</p>
+<h3 id="例题">例题</h3>
+<p><strong>例 1</strong>　<eq> a_n=n+(-1)^{n}\quad(n=1,2,3,\cdots) </eq>。</p>
+<p><strong>解</strong>　它只有两个具有极限的子数列（包括极限为 <eq> \infty </eq> 的情形）：<eq> a_{2k} </eq> 和 <eq> a_{2k+1}\ (k=1,2,3,\cdots) </eq>。前者极限为 <eq> +\infty </eq>，后者极限为 <eq> 0 </eq>，于是</p>
+<section><eqn> \varlimsup_{n\to\infty}a_n=+\infty,\qquad \varliminf_{n\to\infty}a_n=0. </eqn></section><p><strong>例 2</strong>　<eq> a_n=\cos\dfrac{n}{4}\pi\quad(n=0,1,2,\cdots) </eq>。</p>
+<p><strong>解</strong>　由于 <eq> -1\le\cos\dfrac{n}{4}\pi\le 1 </eq>，当 <eq> n=8k\ (k=1,2,\cdots) </eq> 时，<eq> a_{8k}\to 1\ (k\to\infty) </eq>；当 <eq> n=4(2k+1)\ (k=1,2,3,\cdots) </eq> 时，<eq> a_{4(2k+1)}\to-1\ (k\to\infty) </eq>。于是有</p>
+<section><eqn> \varlimsup_{n\to\infty}a_n=1,\qquad \varliminf_{n\to\infty}a_n=-1. </eqn></section><hr>
+<h2 id="§2-级数的收敛性和基本性质">§2 级数的收敛性和基本性质</h2>
+<h3 id="定义与定理-2">定义与定理</h3>
+<p><strong>定义</strong>　若级数 <eq> \sum\limits_{n=1}^{\infty}u_n </eq> 的部分和数列 <eq> \{S_n\} </eq> 收敛于有限值 <eq> S </eq>，即</p>
+<section><eqn> \lim_{n\to\infty}S_n=\lim_{n\to\infty}\sum_{k=1}^{n}u_k=S, </eqn></section><p>则称级数 <eq> \sum\limits_{n=1}^{\infty}u_n </eq> 收敛，记为</p>
+<section><eqn> \sum_{n=1}^{\infty}u_n=S, </eqn></section><p>并称此值 <eq> S </eq> 为级数的和数。若部分和数列 <eq> \{S_n\} </eq> 发散，则称级数 <eq> \sum\limits_{n=1}^{\infty}u_n </eq> 发散。当级数收敛时，又称</p>
+<section><eqn> r_n=S-S_n=\sum_{k=n+1}^{\infty}u_k=u_{n+1}+u_{n+2}+u_{n+3}+\cdots </eqn></section><p>为级数的余和。</p>
+<p><strong>性质 4（收敛的必要条件）</strong>　若级数 <eq> \sum\limits_{n=1}^{\infty}u_n </eq> 收敛，则 <eq> u_n\to 0\ (n\to\infty) </eq>。亦即收敛级数的一般项必趋于 <eq> 0 </eq>。</p>
+<p><strong>证明</strong>　设级数 <eq> \sum\limits_{n=1}^{\infty}u_n </eq> 的部分和数列为 <eq> \{S_n\} </eq>，且 <eq> \lim\limits_{n\to\infty}S_n=S </eq>，由于</p>
+<section><eqn> u_n=S_n-S_{n-1}, </eqn></section><p>得</p>
+<section><eqn> \lim_{n\to\infty}u_n=\lim_{n\to\infty}(S_n-S_{n-1})=S-S=0. </eqn></section><p><strong>定理（柯西收敛原理）</strong>　级数 <eq> \sum\limits_{n=1}^{\infty}u_n </eq> 收敛的充要条件是：对任意给定的正数 <eq> \varepsilon </eq>，总存在 <eq> N </eq>，使得当 <eq> n&gt;N </eq> 时，对于任意的正整数 <eq> p=1,2,3,\cdots </eq>，都成立着</p>
+<section><eqn> |u_{n+1}+u_{n+2}+\cdots+u_{n+p}|&lt;\varepsilon. </eqn></section><p>这个充要条件也可以换一种方式来叙述：对任意给定的正数 <eq> \varepsilon </eq>，总存在 <eq> N </eq>，使得对于任何两个大于 <eq> N </eq> 的正整数 <eq> m </eq> 及 <eq> n </eq>（不妨假设 <eq> n&lt;m </eq>），都成立</p>
+<section><eqn> |S_m-S_n|=|u_{n+1}+u_{n+2}+\cdots+u_m|&lt;\varepsilon, </eqn></section><p>这里 <eq> S_n </eq> 为级数 <eq> \sum\limits_{n=1}^{\infty}u_n </eq> 的部分和。</p>
+<p><strong>证明</strong>　定理的证明是很明显的，因为这就是数列 <eq> \{S_n\} </eq> 收敛的充要条件（亦即数列的柯西收敛原理）。</p>
+<p>由柯西收敛原理立即知道，在一个无穷级数内，去掉或者添上有限多个项，不会影响此级数的敛散性。</p>
+<h3 id="例题-2">例题</h3>
+<p><strong>例 1</strong>　级数 <eq> \sum\limits_{n=1}^{\infty}\left(\dfrac{1}{2}\right)^{n-1} </eq> 的部分和</p>
+<section><eqn> S_n=\sum_{k=1}^{n}\left(\frac{1}{2}\right)^{k-1}=1+\frac{1}{2}+\cdots+\left(\frac{1}{2}\right)^{n-1} </eqn></section><section><eqn> =\frac{1-\left(\dfrac{1}{2}\right)^{n}}{1-\dfrac{1}{2}}=2\left[1-\left(\frac{1}{2}\right)^{n}\right]. </eqn></section><p>由于</p>
+<section><eqn> \lim_{n\to\infty}S_n=\lim_{n\to\infty}2\left[1-\left(\frac{1}{2}\right)^{n}\right]=2, </eqn></section><p>所以级数 <eq> \sum\limits_{n=1}^{\infty}\left(\dfrac{1}{2}\right)^{n-1} </eq> 收敛，其和为 <eq> 2 </eq>，亦即</p>
+<section><eqn> \sum_{n=1}^{\infty}\left(\frac{1}{2}\right)^{n-1}=2. </eqn></section><p><strong>例 2</strong>　级数 <eq> \sum\limits_{n=1}^{\infty}(-1)^{n+1}=1-1+1-1+\cdots </eq> 的部分和数列为</p>
+<section><eqn> S_1=1,\quad S_2=0,\quad \cdots,\quad S_{2n-1}=1,\quad S_{2n}=0,\quad \cdots, </eqn></section><p>部分和数列发散，故级数 <eq> \sum\limits_{n=1}^{\infty}(-1)^{n+1} </eq> 发散。</p>
+<p><strong>例 3</strong>　利用柯西收敛原理来判断级数 <eq> \sum\limits_{n=1}^{\infty}\dfrac{1}{n^{2}} </eq> 的收敛性。</p>
+<p><strong>解</strong>　对任何正整数 <eq> p </eq>，</p>
+<section><eqn> |S_{n+p}-S_n|=\frac{1}{(n+1)^{2}}+\frac{1}{(n+2)^{2}}+\cdots+\frac{1}{(n+p)^{2}} </eqn></section><section><eqn> &lt;\frac{1}{n(n+1)}+\frac{1}{(n+1)(n+2)}+\cdots+\frac{1}{(n+p-1)(n+p)} </eqn></section><section><eqn> =\left(\frac{1}{n}-\frac{1}{n+1}\right)+\left(\frac{1}{n+1}-\frac{1}{n+2}\right)+\cdots+\left(\frac{1}{n+p-1}-\frac{1}{n+p}\right)=\frac{1}{n}-\frac{1}{n+p} </eqn></section><section><eqn> &lt;\frac{1}{n}, </eqn></section><p>于是对任意 <eq> \varepsilon&gt;0 </eq>，存在 <eq> N=\left[\dfrac{1}{\varepsilon}\right] </eq>，当 <eq> n&gt;N </eq> 时，对任何 <eq> p=1,2,3,\cdots </eq>，总成立</p>
+<section><eqn> |S_{n+p}-S_n|&lt;\frac{1}{n}&lt;\varepsilon, </eqn></section><p>按柯西收敛原理，级数 <eq> \sum\limits_{n=1}^{\infty}\dfrac{1}{n^{2}} </eq> 收敛。</p>
+<p><strong>例 4</strong>　判别级数 <eq> \sum\limits_{n=1}^{\infty}\dfrac{1}{n} </eq> 发散。</p>
+<p><strong>解</strong>　考虑</p>
+<section><eqn> |S_{n+p}-S_n|=\frac{1}{n+1}+\frac{1}{n+2}+\cdots+\frac{1}{n+p} </eqn></section><section><eqn> &gt;\frac{1}{n+p}+\frac{1}{n+p}+\cdots+\frac{1}{n+p}\qquad(\text{共 } p \text{ 项}) </eqn></section><section><eqn> =\frac{p}{n+p}. </eqn></section><p>今特别取 <eq> p=n </eq>，得</p>
+<section><eqn> |S_{2n}-S_n|&gt;\frac{1}{2}, </eqn></section><p>故级数 <eq> \sum\limits_{n=1}^{\infty}\dfrac{1}{n} </eq> 必为发散。这是因为如果取 <eq> \varepsilon=\dfrac{1}{2} </eq>，不论 <eq> n </eq> 怎样大，总不能使</p>
+<section><eqn> |S_{2n}-S_n|&lt;\frac{1}{2}. </eqn></section><p><strong>例 5</strong>　证明级数 <eq> \sum\limits_{n=1}^{\infty}\dfrac{(-1)^{n+1}}{n} </eq> 收敛。</p>
+<p><strong>证明</strong>　对任何正整数 <eq> p </eq>，有</p>
+<section><eqn> |S_{n+p}-S_n|=\frac{1}{n+1}-\frac{1}{n+2}+\frac{1}{n+3}-\cdots+(-1)^{p-1}\frac{1}{n+p}, </eqn></section><p>当 <eq> p </eq> 是奇数时，</p>
+<section><eqn> |S_{n+p}-S_n|=\frac{1}{n+1}-\left(\frac{1}{n+2}-\frac{1}{n+3}\right)-\cdots-\left(\frac{1}{n+p-1}-\frac{1}{n+p}\right) </eqn></section><section><eqn> &lt;\frac{1}{n+1}, </eqn></section><p>当 <eq> p </eq> 是偶数时，</p>
+<section><eqn> |S_{n+p}-S_n|=\frac{1}{n+1}-\left(\frac{1}{n+2}-\frac{1}{n+3}\right)-\cdots-\left(\frac{1}{n+p-2}-\frac{1}{n+p-1}\right)-\frac{1}{n+p} </eqn></section><section><eqn> &lt;\frac{1}{n+1}, </eqn></section><p>于是对任何正数 <eq> \varepsilon </eq>，取 <eq> N=\left[\dfrac{1}{\varepsilon}\right]+1 </eq>，那么当 <eq> n&gt;N </eq> 时总成立</p>
+<section><eqn> |S_{n+p}-S_n|&lt;\varepsilon. </eqn></section><p>故级数 <eq> \sum\limits_{n=1}^{\infty}\dfrac{(-1)^{n+1}}{n} </eq> 收敛。</p>
+<hr>
+<h2 id="§3-正项级数">§3 正项级数</h2>
+<h3 id="定义与定理-3">定义与定理</h3>
+<p><strong>基本定理</strong>　如果正项级数的部分和数列具有上界，则此级数收敛。如果正项级数的部分和数列无上界，则此级数发散到 <eq> +\infty </eq>。</p>
+<p><strong>正项级数的比较判别法</strong>　若两个正项级数 <eq> \sum\limits_{n=1}^{\infty}u_n </eq> 和 <eq> \sum\limits_{n=1}^{\infty}v_n </eq> 之间成立着关系：存在常数 <eq> c&gt;0 </eq>，使</p>
+<section><eqn> u_n\le c v_n\qquad(n=1,2,3,\cdots), </eqn></section><p>或者自某项以后（即存在 <eq> N </eq>，当 <eq> n&gt;N </eq> 时）成立以上关系式，那么</p>
+<p>（i）当级数 <eq> \sum\limits_{n=1}^{\infty}v_n </eq> 收敛时，级数 <eq> \sum\limits_{n=1}^{\infty}u_n </eq> 亦收敛。</p>
+<p>（ii）当级数 <eq> \sum\limits_{n=1}^{\infty}u_n </eq> 发散时，级数 <eq> \sum\limits_{n=1}^{\infty}v_n </eq> 亦发散。</p>
+<p><strong>证明</strong>　设 <eq> \sum\limits_{n=1}^{\infty}u_n </eq> 和 <eq> \sum\limits_{n=1}^{\infty}v_n </eq> 的部分和分别为 <eq> U_n </eq> 和 <eq> V_n </eq>，于是成立着 <eq> U_n\le c V_n </eq>，当 <eq> \sum\limits_{n=1}^{\infty}v_n </eq> 收敛时，<eq> V_n </eq> 为有界，故 <eq> U_n </eq> 亦必有界，得知 <eq> \sum\limits_{n=1}^{\infty}u_n </eq> 收敛。当 <eq> \sum\limits_{n=1}^{\infty}u_n </eq> 发散时，<eq> U_n </eq> 无上界，于是 <eq> V_n </eq> 亦无上界，故 <eq> \sum\limits_{n=1}^{\infty}v_n </eq> 发散。</p>
+<p><strong>比较判别法（极限形式）</strong>　给定两正项级数 <eq> \sum\limits_{n=1}^{\infty}u_n </eq> 和 <eq> \sum\limits_{n=1}^{\infty}v_n </eq>，若有</p>
+<section><eqn> \lim_{n\to\infty}\frac{u_n}{v_n}=l\qquad(0&lt;l&lt;+\infty), </eqn></section><p>那么这两个级数同时收敛或同时发散。</p>
+<p><strong>证明</strong>　利用极限存在的定义，立即可知，存在 <eq> N </eq>，当 <eq> n&gt;N </eq> 时成立着</p>
+<section><eqn> \frac{l}{2}v_n&lt;u_n&lt;\frac{3}{2}lv_n, </eqn></section><p>再利用比较判别法，便证明了结论。</p>
+<p><strong>柯西判别法</strong>　设 <eq> \sum\limits_{n=1}^{\infty}u_n </eq> 为正项级数。若从某一项起（即存在 <eq> N </eq>，当 <eq> n&gt;N </eq> 时）成立着 <eq> \sqrt[n]{u_n}\le q&lt;1 </eq>（<eq> q </eq> 为某确定的常数），则级数 <eq> \sum\limits_{n=1}^{\infty}u_n </eq> 收敛。若从某一项起成立着 <eq> \sqrt[n]{u_n}\ge 1 </eq>，则级数 <eq> \sum\limits_{n=1}^{\infty}u_n </eq> 发散。</p>
+<p><strong>证明</strong>　若当 <eq> n&gt;N </eq> 时成立 <eq> \sqrt[n]{u_n}\le q&lt;1 </eq>，那么有</p>
+<section><eqn> u_n\le q^{n}, </eqn></section><p>而级数 <eq> \sum\limits_{n=1}^{\infty}q^{n}\ (q&lt;1) </eq> 是收敛的，再根据比较判别法得知 <eq> \sum\limits_{n=1}^{\infty}u_n </eq> 收敛。</p>
+<p>若当 <eq> n&gt;N </eq> 时成立 <eq> \sqrt[n]{u_n}\ge 1 </eq>，那么有</p>
+<section><eqn> u_n\ge 1, </eqn></section><p>因此级数的一般项 <eq> u_n </eq> 不趋于零，故级数 <eq> \sum\limits_{n=1}^{\infty}u_n </eq> 发散。</p>
+<p><strong>柯西判别法（极限形式）</strong>　对于正项级数 <eq> \sum\limits_{n=1}^{\infty}u_n </eq>，设</p>
+<section><eqn> r=\varlimsup_{n\to\infty}\sqrt[n]{u_n}, </eqn></section><p>那么，当 <eq> r&lt;1 </eq> 时此级数必为收敛，当 <eq> r&gt;1 </eq> 时此级数发散，而当 <eq> r=1 </eq> 时此级数的收敛性需进一步判定。</p>
+<p><strong>证明</strong>　（i）先证明当 <eq> r&lt;1 </eq> 时的情形。</p>
+<p>由于 <eq> r&lt;1 </eq>，总可选取适当小的一个正数 <eq> \varepsilon_0 </eq> 使 <eq> r+\varepsilon_0&lt;1 </eq>。再按照本章 §1 上（下）极限的定理 1，在数列 <eq> \{\sqrt[n]{u_n}\} </eq> 中最多只有有限多个项，其 <eq> n </eq> 次根大于或等于 <eq> r+\varepsilon_0 </eq>，换句话说，存在正整数 <eq> N </eq>，当 <eq> n&gt;N </eq> 时有</p>
+<section><eqn> \sqrt[n]{u_n}&lt;r+\varepsilon_0&lt;1. </eqn></section><p>应用刚才已经证明的柯西判别法，这里 <eq> q=r+\varepsilon_0 </eq>，立即得知，级数 <eq> \sum\limits_{n=1}^{\infty}u_n </eq> 收敛。</p>
+<p>（ii）再证明 <eq> r&gt;1 </eq> 时的情形。</p>
+<p>由于 <eq> r&gt;1 </eq>，总可选取适当小的一个正数 <eq> \varepsilon_0 </eq> 使 <eq> r-\varepsilon_0&gt;1 </eq>。再按照本章 §1 上（下）极限定理 1，在数列中将有无穷多个项，它的 <eq> n </eq> 次根大于或等于 <eq> r-\varepsilon_0 </eq>，换句话说，将有无穷多个如此的 <eq> u_n </eq>，记它们为 <eq> u_{n_k}\ (k=1,2,3,\cdots) </eq>，使得</p>
+<section><eqn> u_{n_k}&gt;(r-\varepsilon_0)^{n_k}&gt;1, </eqn></section><p>于是，级数 <eq> \sum\limits_{n=1}^{\infty}u_n </eq> 的一般项 <eq> u_n </eq> 必不趋于零，因而此级数发散。</p>
+<p>（iii）最后考虑 <eq> r=1 </eq> 时的情形。</p>
+<p>为了表明级数 <eq> \sum\limits_{n=1}^{\infty}u_n </eq> 的敛散性尚需进一步判定，我们举两个例子说明之。例如级数</p>
+<section><eqn> \sum_{n=1}^{\infty}\frac{1}{n}\quad\text{和}\quad\sum_{n=1}^{\infty}\frac{1}{n^{2}}, </eqn></section><p>这两个级数的 <eq> r </eq> 都等于 <eq> 1 </eq>，但前者发散，后者收敛。</p>
+<p><strong>达朗贝尔判别法</strong>　设 <eq> \sum\limits_{n=1}^{\infty}u_n </eq> 为正项级数，若从某一项起成立着 <eq> \dfrac{u_n}{u_{n-1}}\le q&lt;1 </eq>（<eq> q </eq> 为确定的数，<eq> n&gt;N </eq>），则级数 <eq> \sum\limits_{n=1}^{\infty}u_n </eq> 收敛。若从某一项起 <eq> \dfrac{u_n}{u_{n-1}}\ge 1\ (n&gt;N) </eq>，则级数 <eq> \sum\limits_{n=1}^{\infty}u_n </eq> 发散。</p>
+<p>它的证明留给读者去完成。</p>
+<p><strong>达朗贝尔判别法（极限形式）</strong>　对于正项级数 <eq> \sum\limits_{n=1}^{\infty}u_n </eq>，当</p>
+<section><eqn> \varlimsup_{n\to\infty}\frac{u_n}{u_{n-1}}=\overline{r}&lt;1 </eqn></section><p>时，级数 <eq> \sum\limits_{n=1}^{\infty}u_n </eq> 收敛。当</p>
+<section><eqn> \varliminf_{n\to\infty}\frac{u_n}{u_{n-1}}=\underline{r}&gt;1 </eqn></section><p>时，级数 <eq> \sum\limits_{n=1}^{\infty}u_n </eq> 发散。而当 <eq> \overline{r}=1 </eq> 或者 <eq> \underline{r}=1 </eq> 时，级数 <eq> \sum\limits_{n=1}^{\infty}u_n </eq> 的敛散性需进一步判定。</p>
+<p>它的证明和柯西判别法的极限形式的证明完全相仿。这里不重复了。</p>
+<p><strong>柯西积分判别法</strong>　对于正项级数 <eq> \sum\limits_{n=1}^{\infty}u_n </eq>，设 <eq> \{u_n\} </eq> 为单调减少的数列，作一个连续的单调减少的正值函数 <eq> f(x)\ (x&gt;0) </eq>，使得当 <eq> x </eq> 等于正整数 <eq> n </eq> 时，其函数值恰为 <eq> u_n </eq>，亦即 <eq> f(n)=u_n </eq>。那么，级数 <eq> \sum\limits_{n=1}^{\infty}u_n </eq> 与数列 <eq> \{A_n\} </eq>，这里 <eq> A_n=\int_{1}^{n}f(x)\,\mathrm{d}x </eq>，同为收敛或同为发散。</p>
+<p><strong>证明</strong>　由于</p>
+<section><eqn> u_{k-1}=\int_{k-1}^{k}u_{k-1}\,\mathrm{d}x\ge\int_{k-1}^{k}f(x)\,\mathrm{d}x\ge\int_{k-1}^{k}u_k\,\mathrm{d}x=u_k, </eqn></section><p>所以</p>
+<section><eqn> \sum_{k=2}^{n}u_{k-1}\ge\sum_{k=2}^{n}\int_{k-1}^{k}f(x)\,\mathrm{d}x=\int_{1}^{n}f(x)\,\mathrm{d}x\ge\sum_{k=2}^{n}u_k, </eqn></section><p>由此即得证明。</p>
+<h3 id="例题-3">例题</h3>
+<p><strong>例 1</strong>　判定级数 <eq> \sum\limits_{n=1}^{\infty}\sin\dfrac{1}{n} </eq> 的敛散性。</p>
+<p><strong>解</strong>　因为</p>
+<section><eqn> \lim_{n\to\infty}\frac{\sin\dfrac{1}{n}}{\dfrac{1}{n}}=1, </eqn></section><p>而级数 <eq> \sum\limits_{n=1}^{\infty}\dfrac{1}{n} </eq> 是发散的。由比较判别法知道，级数 <eq> \sum\limits_{n=1}^{\infty}\sin\dfrac{1}{n} </eq> 亦发散。</p>
+<p><strong>例 2</strong>　判定级数 <eq> \sum\limits_{n=1}^{\infty}\left(\dfrac{\alpha}{n}\right)^{n}\ (\alpha&gt;0) </eq> 的敛散性。</p>
+<p><strong>解</strong>　因为</p>
+<section><eqn> \lim_{n\to\infty}\sqrt[n]{\left(\frac{\alpha}{n}\right)^{n}}=\lim_{n\to\infty}\frac{\alpha}{n}=0, </eqn></section><p>根据柯西判别法的极限形式，此时 <eq> r=0&lt;1 </eq>，故级数收敛。</p>
+<p><strong>例 3</strong>　考察级数 <eq> \sum\limits_{n=1}^{\infty}\dfrac{\alpha^{n}}{n^{s}}\ (s&gt;0,\ \alpha&gt;0) </eq> 的敛散性。</p>
+<p><strong>解</strong>　应用达朗贝尔判别法</p>
+<section><eqn> \lim_{n\to\infty}\frac{u_{n+1}}{u_n}=\lim_{n\to\infty}\frac{\alpha^{n+1}}{(n+1)^{s}}\cdot\frac{n^{s}}{\alpha^{n}}=\alpha\cdot\lim_{n\to\infty}\left(\frac{n}{n+1}\right)^{s}=\alpha, </eqn></section><p>因此，当 <eq> \alpha&lt;1 </eq> 时级数收敛。当 <eq> \alpha&gt;1 </eq> 时级数发散。而当 <eq> \alpha=1 </eq> 时，级数为 <eq> \sum\limits_{n=1}^{\infty}\dfrac{1}{n^{s}} </eq>，它的敛散性需要进一步判断（参见本节例 5）。</p>
+<p><strong>例 4</strong>　考察级数 <eq> \sum\limits_{n=1}^{\infty}x^{n}\ (x\ge 0) </eq> 的敛散性。</p>
+<p><strong>解</strong>　此级数是一个几何级数，这里利用柯西判别法来判别它的敛散性。因为</p>
+<section><eqn> \lim_{n\to\infty}\sqrt[n]{x^{n}}=x, </eqn></section><p>按照柯西判别法，当 <eq> x&lt;1 </eq> 时级数收敛，当 <eq> x&gt;1 </eq> 时级数发散。而当 <eq> x=1 </eq> 时，级数为 <eq> 1+1+1+\cdots </eq>，显然是发散的。</p>
+<p><strong>例 5</strong>　考察级数 <eq> \sum\limits_{n=1}^{\infty}\dfrac{1}{n^{p}}\ (p&gt;0) </eq> 的敛散性，这个级数通常称为 <eq> p </eq> 级数。</p>
+<p><strong>解</strong>　作 <eq> f(x)=\dfrac{1}{x^{p}} </eq>，考虑积分（<eq> p\ne 1 </eq>）。</p>
+<section><eqn> \lim_{n\to\infty}\int_{1}^{n}\frac{1}{x^{p}}\,\mathrm{d}x=\frac{1}{1-p}\lim_{n\to\infty}\left(n^{1-p}-1\right) </eqn></section><section><eqn> =\begin{cases}\dfrac{1}{p-1}, &amp; \text{当 } p&gt;1\ \text{（收敛）},\\[2mm] \infty, &amp; \text{当 } p&lt;1\ \text{（发散）},\end{cases} </eqn></section><p>而当 <eq> p=1 </eq> 时，级数 <eq> \sum\limits_{n=1}^{\infty}\dfrac{1}{n} </eq> 已知是发散的。因此对于 <eq> p </eq> 级数来说，当 <eq> 0&lt;p\le 1 </eq> 时发散，当 <eq> p&gt;1 </eq> 时收敛。</p>
+<p><strong>例 6</strong>　证明级数 <eq> \sum\limits_{n=2}^{\infty}\dfrac{1}{n\ln n} </eq> 发散，级数 <eq> \sum\limits_{n=2}^{\infty}\dfrac{1}{n(\ln n)^{2}} </eq> 收敛。</p>
+<p><strong>证明</strong>　因为</p>
+<section><eqn> \lim_{n\to\infty}\int_{2}^{n}\frac{\mathrm{d}x}{x\ln x}=\lim_{n\to\infty}\left[\ln\ln n-\ln\ln 2\right]=\infty, </eqn></section><p>所以级数 <eq> \sum\limits_{n=2}^{\infty}\dfrac{1}{n\ln n} </eq> 为发散。又因为</p>
+<section><eqn> \lim_{n\to\infty}\int_{2}^{n}\frac{\mathrm{d}x}{x(\ln x)^{2}}=\lim_{n\to\infty}\left(\frac{1}{\ln 2}-\frac{1}{\ln n}\right)=\frac{1}{\ln 2}, </eqn></section><p>所以级数 <eq> \sum\limits_{n=2}^{\infty}\dfrac{1}{n(\ln n)^{2}} </eq> 为收敛。</p>
+<hr>
+<h2 id="§4-任意项级数">§4 任意项级数</h2>
+<h3 id="定义与定理-4">定义与定理</h3>
+<p><strong>定义</strong>　对于级数 <eq> \sum\limits_{n=1}^{\infty}u_n </eq>，如果其每一项加上绝对值以后所组成的正项级数 <eq> \sum\limits_{n=1}^{\infty}|u_n| </eq> 收敛，则称级数 <eq> \sum\limits_{n=1}^{\infty}u_n </eq> 为<strong>绝对收敛</strong>。如果 <eq> \sum\limits_{n=1}^{\infty}|u_n| </eq> 发散但 <eq> \sum\limits_{n=1}^{\infty}u_n </eq> 却是收敛的，则称级数 <eq> \sum\limits_{n=1}^{\infty}u_n </eq> 为<strong>条件收敛</strong>。条件收敛的级数是存在的，例如级数 <eq> \sum\limits_{n=1}^{\infty}\dfrac{(-1)^{n+1}}{n} </eq> 就是一个条件收敛级数。</p>
+<p><strong>定义</strong>　凡正负项相间的级数，也就是形如</p>
+<section><eqn> u_1-u_2+u_3-u_4+\cdots+(-1)^{n+1}u_n+\cdots </eqn></section><p>的级数，其中 <eq> u_n&gt;0\ (n=1,2,\cdots) </eq>，称为<strong>交错级数</strong>。</p>
+<p><strong>莱布尼茨定理</strong>　如果一个交错级数 <eq> \sum\limits_{n=1}^{\infty}(-1)^{n+1}u_n </eq> 的项满足以下两个条件：</p>
+<p>（i）单调减少 <eq> u_n\ge u_{n+1}\quad(n=1,2,3,\cdots) </eq>；</p>
+<p>（ii）<eq> \lim\limits_{n\to\infty}u_n=0 </eq>，</p>
+<p>则</p>
+<p><eq> 1^{\circ} </eq> 级数 <eq> \sum\limits_{n=1}^{\infty}(-1)^{n+1}u_n </eq> 收敛；</p>
+<p><eq> 2^{\circ} </eq> 它的余和 <eq> r_n </eq> 的符号与余和第一项的符号相同，并且余和的绝对值不超过余和的第一项的绝对值：<eq> |r_n|\le u_{n+1} </eq>。</p>
+<p>注：凡满足定理条件（i）、（ii）的交错级数称为莱布尼茨型级数。于是定理又可以这样叙述：莱布尼茨型的级数必收敛，且其余和的符号相同于余和第一项的符号，余和的绝对值不超过余和第一项的绝对值。</p>
+<p><strong>证明</strong>　设级数 <eq> \sum\limits_{n=1}^{\infty}(-1)^{n+1}u_n </eq> 的部分和为 <eq> S_n </eq>，现在考察由偶数个项所组成的部分和数列 <eq> \{S_{2m}\} </eq> 及由奇数个项所组成的部分和数列 <eq> \{S_{2m+1}\} </eq>。</p>
+<p>对于偶数个项的部分和数列 <eq> \{S_{2m}\} </eq> 有</p>
+<section><eqn> S_{2m}=(u_1-u_2)+(u_3-u_4)+\cdots+(u_{2m-1}-u_{2m}), </eqn></section><section><eqn> S_{2m+2}=(u_1-u_2)+(u_3-u_4)+\cdots+(u_{2m-1}-u_{2m})+(u_{2m+1}-u_{2m+2}), </eqn></section><p>由定理的条件（i），即对一切 <eq> n </eq> 成立 <eq> u_{n-1}-u_n\ge 0 </eq>，所以数列 <eq> \{S_{2m}\} </eq> 为单调增加的数列。另一方面</p>
+<section><eqn> S_{2m}=u_1-(u_2-u_3)-\cdots-(u_{2m-2}-u_{2m-1})-u_{2m}\le u_1, </eqn></section><p>可见数列 <eq> \{S_{2m}\} </eq> 是有界的。按照单调有界数列必有极限的定理，数列 <eq> \{S_{2m}\} </eq> 极限存在</p>
+<section><eqn> \lim_{m\to\infty}S_{2m}=S. </eqn></section><p>对于奇数个项的部分和数列 <eq> \{S_{2m+1}\} </eq> 有</p>
+<section><eqn> S_{2m+1}=S_{2m}+u_{2m+1}. </eqn></section><p>再由定理的条件（ii），得到</p>
+<section><eqn> \lim_{m\to\infty}S_{2m+1}=\lim_{m\to\infty}S_{2m}+\lim_{m\to\infty}u_{2m+1}=S. </eqn></section><p>这样一来，证明了对数列 <eq> \{S_n\} </eq> 而言，它的两个子列 <eq> \{S_{2m}\} </eq> 及 <eq> \{S_{2m+1}\} </eq> 都收敛于 <eq> S </eq>，不难证明数列 <eq> \{S_n\} </eq> 本身亦应收敛于 <eq> S </eq>，到此便证明了定理的第一个论断，莱布尼茨型级数必收敛。</p>
+<p>由刚才的证明容易知道，对于莱布尼茨型级数 <eq> \sum\limits_{n=1}^{\infty}(-1)^{n+1}u_n </eq> 必有</p>
+<section><eqn> 0\le\sum_{n=1}^{\infty}(-1)^{n+1}u_n\le u_1, </eqn></section><p>同样地，对于形如 <eq> \sum\limits_{n=1}^{\infty}(-1)^{n}u_n </eq> 的莱布尼茨型级数，只要在上式乘上一个 <eq> -1 </eq> 的因子，就得到</p>
+<section><eqn> -u_1\le\sum_{n=1}^{\infty}(-1)^{n}u_n\le 0. </eqn></section><p>这样便获得了一个重要事实：莱布尼茨型级数，其和的符号与这个级数的第一项的符号相同，其和的绝对值将不超过第一项的绝对值。</p>
+<p>利用上面的这一事实，立即可以证明定理的第二个论断：因为莱布尼茨型级数 <eq> \sum\limits_{n=1}^{\infty}(-1)^{n+1}u_n </eq> 的余和 <eq> r_n=\sum\limits_{k=n+1}^{\infty}(-1)^{k+1}u_k </eq> 也是一个莱布尼茨型级数，所以余和 <eq> r_n </eq> 的符号与余和第一项的符号相同，并且 <eq> |r_n|\le u_{n+1} </eq>。到此，定理全部证明完毕。</p>
+<p><strong>阿贝尔变换</strong>　对下面的和数</p>
+<section><eqn> S=\sum_{i=1}^{m}a_i b_i=a_1b_1+a_2b_2+\cdots+a_m b_m, </eqn></section><p>阿贝尔给出了一个初等的变换。设：</p>
+<section><eqn> B_1=b_1,\quad B_2=b_1+b_2,\quad B_3=b_1+b_2+b_3,\quad \cdots,\quad B_m=b_1+b_2+\cdots+b_m, </eqn></section><p>于是 <eq> b_1=B_1,\ b_2=B_2-B_1,\ b_3=B_3-B_2,\ \cdots,\ b_m=B_m-B_{m-1} </eq>，这样，就可以把和数 <eq> S </eq> 写为</p>
+<section><eqn> S=\sum_{i=1}^{m}a_i b_i </eqn></section><section><eqn> =a_1B_1+a_2(B_2-B_1)+a_3(B_3-B_2)+\cdots+a_m(B_m-B_{m-1}) </eqn></section><section><eqn> =(a_1-a_2)B_1+(a_2-a_3)B_2+\cdots+(a_{m-1}-a_m)B_{m-1}+a_m B_m </eqn></section><section><eqn> =\sum_{i=1}^{m-1}(a_i-a_{i+1})B_i+a_m B_m, </eqn></section><p>这个变换式</p>
+<section><eqn> \sum_{i=1}^{m}a_i b_i=\sum_{i=1}^{m-1}(a_i-a_{i+1})B_i+a_m B_m, </eqn></section><p>就是所要的<strong>阿贝尔变换</strong>。</p>
+<p><strong>阿贝尔引理</strong>　如果</p>
+<p>（i）<eq> \{a_i\}\ (i=1,2,\cdots,m) </eq> 为单调（增加或减少）的；</p>
+<p>（ii）<eq> B_i=b_1+b_2+\cdots+b_i </eq>，<eq> |B_i|\ (i=1,2,\cdots,m) </eq> 有界，<eq> |B_i|\le M </eq>，</p>
+<p>则</p>
+<section><eqn> |S|=\left|\sum_{i=1}^{m}a_i b_i\right|\le M\left(|a_1|+2|a_m|\right). </eqn></section><p><strong>证明</strong>　利用阿贝尔变换</p>
+<section><eqn> |S|=\left|\sum_{i=1}^{m}a_i b_i\right|\le\sum_{i=1}^{m-1}|a_i-a_{i+1}|\cdot|B_i|+|a_m B_m|, </eqn></section><p>由于每一个 <eq> a_i-a_{i+1}\ (i=1,2,\cdots,m-1) </eq> 都是同号的，<eq> |B_i|\le M\ (i=1,2,\cdots,m) </eq>，于是有</p>
+<section><eqn> |S|\le M\cdot\left|\sum_{i=1}^{m-1}(a_i-a_{i+1})\right|+M\cdot|a_m|\le M\left(|a_1|+2|a_m|\right). </eqn></section><p><strong>阿贝尔判别法</strong>　如果</p>
+<p>（i）级数 <eq> \sum\limits_{n=1}^{\infty}b_n </eq> 收敛；</p>
+<p>（ii）数列 <eq> \{a_n\} </eq> 单调有界，<eq> |a_n|\le K\quad(n=1,2,3,\cdots) </eq>，</p>
+<p>则级数 <eq> \sum\limits_{n=1}^{\infty}a_n b_n </eq> 收敛。</p>
+<p><strong>证明</strong>　利用阿贝尔引理来估计和数</p>
+<section><eqn> \sum_{k=n+1}^{n+m}a_k b_k=\sum_{i=1}^{m}a_{n+i}b_{n+i}. </eqn></section><p>由条件（i），级数 <eq> \sum\limits_{n=1}^{\infty}b_n </eq> 是收敛的，按照柯西收敛原理，对任何 <eq> \varepsilon&gt;0 </eq>，存在 <eq> N </eq>，使当 <eq> n&gt;N </eq> 时，对不论怎样的正整数 <eq> p </eq>，成立</p>
+<section><eqn> |b_{n+1}+b_{n+2}+\cdots+b_{n+p}|&lt;\varepsilon, </eqn></section><p>因而，可以取这个 <eq> \varepsilon </eq> 为引理中提到的数 <eq> M </eq>，于是当 <eq> n&gt;N </eq> 时，对任何正整数 <eq> m </eq>，应用引理，有</p>
+<section><eqn> \left|\sum_{k=n+1}^{n+m}a_k b_k\right|\le\varepsilon\left(|a_{n+1}|+2|a_{n+m}|\right)\le 3K\varepsilon, </eqn></section><p>这样便证明了级数 <eq> \sum\limits_{n=1}^{\infty}a_n b_n </eq> 收敛。</p>
+<p><strong>狄利克雷判别法</strong>　如果</p>
+<p>（i）级数 <eq> \sum\limits_{n=1}^{\infty}b_n </eq> 的部分和 <eq> B_n </eq> 有界，<eq> |B_n|\le M\quad(n=1,2,\cdots) </eq>；</p>
+<p>（ii）数列 <eq> \{a_n\} </eq> 单调趋于零，</p>
+<p>则级数 <eq> \sum\limits_{n=1}^{\infty}a_n b_n </eq> 收敛。</p>
+<p><strong>证明</strong>　仍旧应用阿贝尔引理来估计和数 <eq> \sum\limits_{k=n+1}^{n+m}a_k b_k </eq>。由条件（ii）<eq> a_n\to 0\ (n\to\infty) </eq>，则对任意给定正数 <eq> \varepsilon </eq>，存在 <eq> N </eq>，当 <eq> n&gt;N </eq> 时，有</p>
+<section><eqn> |a_n|&lt;\varepsilon. </eqn></section><p>此外，由于条件（i），显然有</p>
+<section><eqn> |b_{n+1}+b_{n+2}+\cdots+b_{n+p}|=|B_{n+p}-B_n|\le 2M, </eqn></section><p>于是引理中的数 <eq> M </eq> 就是这里的 <eq> 2M </eq>，所以当 <eq> n&gt;N </eq> 时，对任何正整数 <eq> m </eq> 成立</p>
+<section><eqn> \left|\sum_{k=n+1}^{n+m}a_k b_k\right|\le 2M\left(|a_{n+1}|+2|a_{n+m}|\right)&lt;6M\cdot\varepsilon, </eqn></section><p>这就证明了级数 <eq> \sum\limits_{n=1}^{\infty}a_n b_n </eq> 的收敛性。</p>
+<p>这两个判别法还有着下面的关系：从狄利克雷判别法可以推导出阿贝尔判别法，事实上，由阿贝尔判别法的假设可以知道数列 <eq> \{a_n\} </eq> 极限存在，设此极限为 <eq> a </eq>。如令考虑两个级数的和</p>
+<section><eqn> \sum_{n=1}^{\infty}(a_n-a)b_n+a\sum_{n=1}^{\infty}b_n. </eqn></section><p>由所给条件和狄利克雷判别法，这两个级数都是收敛的。而它们的和正是级数 <eq> \sum\limits_{n=1}^{\infty}a_n b_n </eq>，因此它是收敛的。</p>
+<p>另外，交错级数的莱布尼茨定理也可以作为狄利克雷判别法的一个特别情况。这是因为，对于莱布尼茨型的级数 <eq> \sum\limits_{n=1}^{\infty}(-1)^{n+1}u_n </eq>，也可以看成为 <eq> \sum\limits_{n=1}^{\infty}a_n b_n </eq> 的级数，其中 <eq> a_n=u_n </eq>，<eq> b_n=(-1)^{n+1}\ (n=1,2,\cdots) </eq>，再利用狄利克雷判别法，即得莱布尼茨定理。</p>
+<p>上面的事实说明，狄利克雷判别法包含了阿贝尔判别法，狄利克雷判别法还包含了交错级数的莱布尼茨定理，因而从理论上说，只要有狄利克雷判别法，就用不着阿贝尔判别法和交错级数的莱布尼茨定理。然而在许多具体的级数的判别中，运用后两个判别法会更直截了当，会更方便。</p>
+<h3 id="例题-4">例题</h3>
+<p><strong>例 1</strong>　判别级数 <eq> \sum\limits_{n=1}^{\infty}(-1)^{n}\dfrac{x^{n}}{n}\ (x&gt;0) </eq> 的敛散性。</p>
+<p><strong>解</strong>　考察级数</p>
+<section><eqn> \sum_{n=1}^{\infty}\left|(-1)^{n}\frac{x^{n}}{n}\right|=\sum_{n=1}^{\infty}\frac{x^{n}}{n}. </eqn></section><p>由达朗贝尔判别法判出：当 <eq> x&lt;1 </eq> 时级数 <eq> \sum\limits_{n=1}^{\infty}\dfrac{x^{n}}{n} </eq> 收敛，而当 <eq> x&gt;1 </eq> 时级数为发散。因此可以断言：</p>
+<p>当 <eq> x&lt;1 </eq> 时，级数 <eq> \sum\limits_{n=1}^{\infty}(-1)^{n}\dfrac{x^{n}}{n} </eq> 绝对收敛；</p>
+<p>当 <eq> x&gt;1 </eq> 时，级数 <eq> \sum\limits_{n=1}^{\infty}(-1)^{n}\dfrac{x^{n}}{n} </eq> 发散；</p>
+<p>当 <eq> x=1 </eq> 时，级数 <eq> \sum\limits_{n=1}^{\infty}\left|\dfrac{(-1)^{n}}{n}\right| </eq> 发散而 <eq> \sum\limits_{n=1}^{\infty}\dfrac{(-1)^{n}}{n} </eq> 收敛，故为条件收敛。</p>
+<p><strong>例 2</strong>　级数 <eq> \sum\limits_{n=1}^{\infty}\dfrac{(-1)^{n+1}}{n^{s}}\ (s&gt;0) </eq> 是一个莱布尼茨型级数，因此它是收敛的。再利用柯西积分判别法知道，当 <eq> s&gt;1 </eq> 时，级数绝对收敛，而当 <eq> 0&lt;s\le 1 </eq> 时级数条件收敛。</p>
+<p><strong>例 3</strong>　考虑级数 <eq> \sum\limits_{n=1}^{\infty}\dfrac{(-\alpha)^{n}}{n^{s}}\ (s&gt;0,\ \alpha&gt;0) </eq>。</p>
+<p>应用达朗贝尔判别法，当 <eq> \alpha&lt;1 </eq> 时级数绝对收敛，当 <eq> \alpha&gt;1 </eq> 时级数发散。而当 <eq> \alpha=1 </eq> 时级数是一个莱布尼茨型级数，和例 2 的级数仅差一符号，此时当 <eq> s&gt;1 </eq> 时为绝对收敛，当 <eq> s\le 1 </eq> 时为条件收敛。总结得</p>
+<p>当 <eq> \alpha&lt;1 </eq> 时，级数 <eq> \sum\limits_{n=1}^{\infty}\dfrac{(-\alpha)^{n}}{n^{s}}\ (s&gt;0,\ \alpha&gt;0) </eq> 绝对收敛；</p>
+<p>当 <eq> \alpha&gt;1 </eq> 时，级数发散；</p>
+<p>当 <eq> \alpha=1 </eq>，而 <eq> s&gt;1 </eq> 时，级数绝对收敛；</p>
+<p>当 <eq> \alpha=1 </eq>，而 <eq> s\le 1 </eq> 时，级数条件收敛。</p>
+<p><strong>例 4</strong>　若级数 <eq> \sum\limits_{n=1}^{\infty}u_n </eq> 收敛，则级数 <eq> \sum\limits_{n=1}^{\infty}\dfrac{u_n}{n} </eq>，<eq> \sum\limits_{n=1}^{\infty}\dfrac{u_n}{\sqrt{n}} </eq>，<eq> \sum\limits_{n=1}^{\infty}\dfrac{nu_n}{n+1} </eq> 都收敛。这只要应用一下阿贝尔判别法即得。</p>
+<p><strong>例 5</strong>　若数列 <eq> \{a_n\} </eq> 单调趋于零，那么级数</p>
+<section><eqn> \sum_{n=1}^{\infty}a_n\sin nx\quad\text{和}\quad\sum_{n=1}^{\infty}a_n\cos nx, </eqn></section><p>前者对任何 <eq> x </eq> 都收敛，后者对任何 <eq> x\ne 2k\pi </eq> 都收敛。而当 <eq> x=2k\pi </eq> 时，需根据 <eq> a_n </eq> 的性质作进一步判别。</p>
+<p>先考虑当 <eq> x\ne 2k\pi </eq> 时，级数 <eq> \sum\limits_{k=1}^{\infty}\sin kx </eq> 的部分和 <eq> \sum\limits_{k=1}^{n}\sin kx </eq>，利用和差化积的公式</p>
+<section><eqn> \sin A\cdot\sin B=\frac{1}{2}\left[\cos(A-B)-\cos(A+B)\right] </eqn></section><p>立即得到当 <eq> x\ne 2k\pi </eq> 时</p>
+<section><eqn> 2\sin\frac{x}{2}\left(\sin x+\sin 2x+\cdots+\sin nx\right)=\cos\frac{x}{2}-\cos\frac{2n+1}{2}x, </eqn></section><p>于是部分和</p>
+<section><eqn> \left|\sum_{k=1}^{n}\sin kx\right|\le\frac{2}{2\left|\sin\dfrac{x}{2}\right|}=\frac{1}{\left|\sin\dfrac{x}{2}\right|}. </eqn></section><p>用同样方法，也可以得到级数 <eq> \sum\limits_{n=1}^{\infty}\cos nx </eq> 的部分和满足</p>
+<section><eqn> \left|\sum_{k=1}^{n}\cos kx\right|\le\frac{1}{\left|\sin\dfrac{x}{2}\right|}\qquad(x\ne 2k\pi), </eqn></section><p>这样，再根据狄利克雷判别法，当 <eq> x\ne 2k\pi </eq> 时，级数 <eq> \sum\limits_{n=1}^{\infty}a_n\sin nx </eq> 和 <eq> \sum\limits_{n=1}^{\infty}a_n\cos nx </eq> 都收敛。而当 <eq> x=2k\pi </eq> 时，第一个级数显然是收敛的，而第二个级数则变为 <eq> \sum\limits_{n=1}^{\infty}a_n </eq>，需视 <eq> a_n </eq> 的性质进一步判别它是否收敛。</p>
+<hr>
+<h2 id="§5-绝对收敛级数和条件收敛级数的性质">§5 绝对收敛级数和条件收敛级数的性质</h2>
+<h3 id="定义与定理-5">定义与定理</h3>
+<p><strong>定义</strong>　对于一个级数 <eq> \sum\limits_{n=1}^{\infty}u_n </eq>，它的<strong>更序级数</strong>就是把它项重新排列后所得到的级数。例如 <eq> u_5+u_6+u_1+u_2+u_{10}+u_3+u_7+\cdots </eq> 就是原来级数 <eq> \sum u_n </eq> 的一个更序级数。</p>
+<p><strong>黎曼定理</strong>　若级数 <eq> \sum\limits_{n=1}^{\infty}u_n </eq> 条件收敛，那么，总可以适当地更换原来级数的次序而组成一个级数，使它收敛于任何预先给定的数 <eq> S </eq>（包括 <eq> \infty </eq> 的情形）。</p>
+<p><strong>证明</strong>　我们只给出证明的大意，设 <eq> S </eq> 是有限数。要证明这一定理需要利用条件收敛级数的两个性质：（1）由所有正项所组成的级数 <eq> \sum v_n </eq> 发散到 <eq> +\infty </eq>，由所有负项所组成的级数 <eq> \sum(-w_n)\ (w_n&gt;0) </eq> 发散到 <eq> -\infty </eq>；（2）一般项 <eq> u_n\to 0\ (n\to\infty) </eq>。</p>
+<p>不妨设 <eq> S&gt;0 </eq>，先在 <eq> \sum v_n </eq> 中自前往后一项一项地相加起来，加到某一项刚好超过 <eq> S </eq>，例如 <eq> v_1+\cdots+v_{n_1}&gt;S </eq>，而 <eq> v_1+\cdots+v_{n_1-1}\le S </eq>。这时，记下 <eq> v_1+\cdots+v_{n_1} </eq>，再从 <eq> \sum(-w_n) </eq> 中自前往后取出一项又一项地加到 <eq> v_1+\cdots+v_{n_1} </eq> 中去成为 <eq> v_1+\cdots+v_{n_1}-w_1-w_2-\cdots </eq>，一直加到某一项使它刚小于 <eq> S </eq>，例如 <eq> v_1+\cdots+v_{n_1}-w_1-\cdots-w_{m_1}&lt;S </eq>，而 <eq> v_1+\cdots+v_{n_1}-w_1-\cdots-w_{m_1-1}\ge S </eq>，记下 <eq> v_1+\cdots+v_{n_1}-w_1-\cdots-w_{m_1} </eq>。再从 <eq> \sum\limits_{n_1+1}^{\infty}v_n </eq> 中自前往后取出一项又一项地加到 <eq> v_1+\cdots-w_{m_1} </eq> 中去，使得 <eq> v_1+\cdots+v_{n_1}-w_1-\cdots-w_{m_1}+v_{n_1+1}+\cdots+v_{n_2} </eq> 刚超过 <eq> S </eq>。又从 <eq> \sum\limits_{m_1+1}^{\infty}(-w_n) </eq> 中自前往后取出一项又一项地加到 <eq> v_1+\cdots+v_{n_2} </eq> 中去，使得 <eq> v_1+\cdots+v_{n_1}-\cdots-w_{m_1}+\cdots+v_{n_2}-\cdots-w_{m_2} </eq> 刚小于 <eq> S </eq>。如此一直下去，可以证明所得级数即为所求。</p>
+<p>定理中的其他情形的证明与此相仿。</p>
+<p><strong>柯西乘积</strong>　按对角线法所组成的级数 <eq> \sum\limits_{n=1}^{\infty}c_n </eq>，这里，一般项</p>
+<section><eqn> c_n=u_1v_n+u_2v_{n-1}+u_3v_{n-2}+\cdots+u_{n-1}v_2+u_n v_1, </eqn></section><p>我们称级数 <eq> \sum\limits_{n=1}^{\infty}c_n </eq> 为两级数 <eq> \sum\limits_{n=1}^{\infty}u_n </eq> 和 <eq> \sum\limits_{n=1}^{\infty}v_n </eq> 的<strong>柯西乘积</strong>。</p>
+<p><strong>定理 3（柯西定理）</strong>　若级数 <eq> \sum\limits_{n=1}^{\infty}u_n </eq> 和 <eq> \sum\limits_{n=1}^{\infty}v_n </eq> 都绝对收敛，其和分别为 <eq> U </eq> 和 <eq> V </eq>，则它们各项之积 <eq> u_i v_k\ (i,k=1,2,3,\cdots) </eq> 按照任何方法排列所构成的级数也绝对收敛，且其和为 <eq> UV </eq>。</p>
+<p><strong>证明</strong>　用 <eq> w_1,w_2,w_3,\cdots,w_n,\cdots </eq> 来表示按某一种次序排列 <eq> u_i v_k\ (i,k=1,2,3,\cdots) </eq> 所成的一个数列。考虑级数</p>
+<section><eqn> |w_1|+|w_2|+|w_3|+\cdots+|w_n|+\cdots, </eqn></section><p>设 <eq> S_n^{*} </eq> 是它的部分和</p>
+<section><eqn> S_n^{*}=\sum_{k=1}^{n}|w_k|=\sum_{k=1}^{n}|u_{n_k}v_{m_k}|. </eqn></section><p>记</p>
+<section><eqn> \nu=\max\left(n_1,m_1,n_2,m_2,\cdots,n_n,m_n\right), </eqn></section><p>又记</p>
+<section><eqn> U_\nu^{*}=|u_1|+|u_2|+\cdots+|u_\nu|,\quad\text{亦即}\ \sum_{n=1}^{\infty}|u_n|\ \text{的部分和}, </eqn></section><section><eqn> V_\nu^{*}=|v_1|+|v_2|+\cdots+|v_\nu|,\quad\text{亦即}\ \sum_{n=1}^{\infty}|v_n|\ \text{的部分和}. </eqn></section><p>由于级数 <eq> \sum\limits_{n=1}^{\infty}u_n </eq> 和 <eq> \sum\limits_{n=1}^{\infty}v_n </eq> 都绝对收敛，所以 <eq> U_\nu^{*} </eq> 及 <eq> V_\nu^{*} </eq> 都有界。</p>
+<p>此外</p>
+<section><eqn> S_n^{*}=|u_{n_1}v_{m_1}|+|u_{n_2}v_{m_2}|+\cdots+|u_{n_n}v_{m_n}| </eqn></section><section><eqn> \le\left(|u_1|+|u_2|+\cdots+|u_\nu|\right)\left(|v_1|+|v_2|+\cdots+|v_\nu|\right) </eqn></section><section><eqn> =U_\nu^{*}\cdot V_\nu^{*}, </eqn></section><p>于是知道 <eq> S_n^{*} </eq> 亦有界，这样便证明了级数 <eq> \sum\limits_{n=1}^{\infty}w_n </eq> 绝对收敛。再应用定理 2，级数 <eq> \sum\limits_{n=1}^{\infty}w_n </eq> 的更序级数 <eq> \sum\limits_{n=1}^{\infty}w_n&#x27; </eq> 亦绝对收敛，并且它们的和数相同，亦即 <eq> \sum\limits_{n=1}^{\infty}w_n=\sum\limits_{n=1}^{\infty}w_n&#x27; </eq>，也就是说，由 <eq> u_i v_k\ (i,k=1,2,3,\cdots) </eq> 按照任何方式排列所构成的级数皆绝对收敛，并且都收敛于同一和数。</p>
+<p>下面再证明这个和数恰为 <eq> UV </eq>。</p>
+<p>考虑由正方形法排列所构成的级数，并加括号如下</p>
+<section><eqn> \sum_{n=1}^{\infty}a_n=u_1v_1+\left(u_1v_2+u_2v_2+u_2v_1\right)+\left(u_1v_3+u_2v_3+u_3v_3+u_3v_2+u_3v_1\right)+\cdots, </eqn></section><p>由收敛级数的基本性质知道，加括号后并不影响和的数值。</p>
+<p>记级数 <eq> \sum\limits_{n=1}^{\infty}u_n </eq> 和 <eq> \sum\limits_{n=1}^{\infty}v_n </eq> 的部分和分别为 <eq> U_n </eq> 和 <eq> V_n </eq>，级数 <eq> \sum\limits_{n=1}^{\infty}a_n </eq> 的部分和为 <eq> A_n </eq>，那么有</p>
+<section><eqn> A_n=U_n V_n, </eqn></section><p>于是</p>
+<section><eqn> \lim_{n\to\infty}A_n=\lim_{n\to\infty}(U_n V_n)=UV, </eqn></section><p>这就证明了 <eq> \sum\limits_{n=1}^{\infty}a_n=UV </eq>。定理全部证毕。</p>
+<p><strong>梅尔滕斯（Mertens）定理</strong>　若级数 <eq> \sum\limits_{n=1}^{\infty}u_n </eq> 和 <eq> \sum\limits_{n=1}^{\infty}v_n </eq> 中仅有一个是绝对收敛，其和为 <eq> A </eq>，另一个是条件收敛，其和为 <eq> B </eq>，将这两个级数相乘又有何结果呢？这里不加证明地引入梅尔滕斯（Mertens）定理，定理指出它们的柯西乘积组成的级数仍收敛，其和为 <eq> AB </eq>。</p>
+<h3 id="例题-5">例题</h3>
+<p><strong>例</strong>　级数 <eq> (|q|&lt;1) </eq></p>
+<section><eqn> 1+q+q^{2}+\cdots+q^{n}+\cdots=\frac{1}{1-q} </eqn></section><p>绝对收敛。将这个级数自乘，可得</p>
+<section><eqn> 1+2q+3q^{2}+\cdots=\sum_{n=1}^{\infty}nq^{n-1}=\frac{1}{(1-q)^{2}}. </eqn></section><hr>
+]]></content>
+      <categories>
+        <category>Mathematics</category>
+        <category>数学分析</category>
+      </categories>
+  </entry>
+  <entry>
+    <title>数分笔记 · 第十八章 含参变量的反常积分</title>
+    <url>/2026/12/21/analysis-18-improper-integrals-with-parameters/</url>
+    <content><![CDATA[<h2 id="一、一致收敛的定义">一、一致收敛的定义</h2>
+<h3 id="定义与定理">定义与定理</h3>
+<p>形如 <eq> \int_a^{+\infty} f(x,y)\,\mathrm{d}x </eq> 的积分，称为含参变量 <eq> y </eq> 的反常积分，在数理方程和概率论中经常出现这种形式的积分。</p>
+<p>和含参变量常义积分的情形一样，往往需要讨论这类积分的性质，如连续性、可微性等。但是这些性质的建立比含参变量的常义积分情形要复杂些。我们首先来定义积分的一致收敛性，它和函数项级数的一致收敛性的意义是相当的。设 <eq> f(x,y) </eq> 在 <eq> a\le x&lt;+\infty </eq>，<eq> c\le y\le d </eq> 上有定义，并且对每一个 <eq> y\in[c,d] </eq>，无穷限积分 <eq> \int_a^{+\infty} f(x,y)\,\mathrm{d}x </eq> 存在，也就是对任意给定的 <eq> \varepsilon&gt;0 </eq>，总存在 <eq> A_0(\varepsilon,y)&gt;a </eq>，使得当 <eq> A&#x27;,A\ge A_0 </eq> 时，成立</p>
+<section><eqn> \left|\int_A^{A&#x27;} f(x,y)\,\mathrm{d}x\right|&lt;\varepsilon \quad \text{或}\quad \left|\int_A^{+\infty} f(x,y)\,\mathrm{d}x\right|&lt;\varepsilon, </eqn></section><p>注意，这里的 <eq> A_0(\varepsilon,y) </eq> 不仅与 <eq> \varepsilon </eq> 有关而且与 <eq> y </eq> 有关。如果存在与 <eq> y\in[c,d] </eq> 无关的 <eq> A </eq>，就获得一致收敛的定义如下：</p>
+<p><strong>定义 1</strong>　若对任意给定的 <eq> \varepsilon&gt;0 </eq>，存在 <eq> A_0(\varepsilon)&gt;a </eq>（此 <eq> A(\varepsilon) </eq> 仅与 <eq> \varepsilon </eq> 有关），当 <eq> A&#x27; </eq>，<eq> A\ge A_0 </eq> 时，对一切 <eq> y\in[c,d] </eq>，成立</p>
+<section><eqn> \left|\int_A^{A&#x27;} f(x,y)\,\mathrm{d}x\right|&lt;\varepsilon \quad \text{或}\quad \left|\int_A^{+\infty} f(x,y)\,\mathrm{d}x\right|&lt;\varepsilon, </eqn></section><p>就称 <eq> \int_a^{+\infty} f(x,y)\,\mathrm{d}x </eq> 关于 <eq> y\in[c,d] </eq> 为一致收敛。</p>
+<p>这里的区间 <eq> [c,d] </eq> 可以换为其他区间，如 <eq> [c,d) </eq>，<eq> (c,d) </eq>，<eq> [c,+\infty) </eq> 等。对于无界函数的积分，也有类似的定义。</p>
+<p><strong>定义 2</strong>　设 <eq> \int_a^b f(x,y)\,\mathrm{d}x </eq> 对于 <eq> [c,d] </eq> 上的每一个 <eq> y </eq> 值，有一个奇点 <eq> x=b </eq>，又设对每一个 <eq> y </eq>，这个有奇点的反常积分存在，如果对于任何 <eq> \varepsilon&gt;0 </eq>，存在与 <eq> [c,d] </eq> 上的 <eq> y </eq> 无关的 <eq> \delta_0(\varepsilon) </eq>，使当 <eq> 0&lt;\eta,\eta&#x27;&lt;\delta_0(\varepsilon) </eq> 时</p>
+<section><eqn> \left|\int_{b-\eta}^{b-\eta&#x27;} f(x,y)\,\mathrm{d}x\right|&lt;\varepsilon \quad \text{或}\quad \left|\int_{b-\eta}^{b} f(x,y)\,\mathrm{d}x\right|&lt;\varepsilon </eqn></section><p>成立，就称 <eq> \int_a^b f(x,y)\,\mathrm{d}x </eq> 关于 <eq> y </eq> 在 <eq> [c,d] </eq> 上一致收敛。</p>
+<h2 id="二、一致收敛积分的判别法">二、一致收敛积分的判别法</h2>
+<h3 id="定义与定理-2">定义与定理</h3>
+<p>现在只对无穷限的积分 <eq> \int_a^{+\infty} f(x,y)\,\mathrm{d}x </eq> 来讲述一个最常用的判别法，对于其他类型的含参变量反常积分 <eq> \int_{-\infty}^b f(x,y)\,\mathrm{d}x </eq> 和无界函数的积分可以类似地叙述，这里就不一一说明。</p>
+<p>以下常假定积分 <eq> \int_a^{+\infty} f(x,y)\,\mathrm{d}x </eq> 已经收敛。</p>
+<p><strong>魏尔斯特拉斯判别法</strong>　设有函数 <eq> F(x) </eq>，使</p>
+<section><eqn> |f(x,y)|\le F(x),\quad a\le x&lt;+\infty,\quad c\le y\le d, </eqn></section><p>如果积分</p>
+<section><eqn> \int_a^{+\infty} F(x)\,\mathrm{d}x </eqn></section><p>收敛，那么 <eq> \int_a^{+\infty} f(x,y)\,\mathrm{d}x </eq> 关于 <eq> y </eq> 在 <eq> [c,d] </eq> 上一致收敛。</p>
+<p><strong>证明</strong>　由一致收敛性定义和不等式</p>
+<section><eqn> \left|\int_A^{A&#x27;} f(x,y)\,\mathrm{d}x\right|\le\int_A^{A&#x27;}|f(x,y)|\,\mathrm{d}x\le\left|\int_A^{A&#x27;} F(x)\,\mathrm{d}x\right| </eqn></section><p>就可推出结论。因为这时对 <eq> \varepsilon&gt;0 </eq>，有 <eq> A_0 </eq>，使当 <eq> A&#x27;,A\ge A_0 </eq> 时</p>
+<section><eqn> \left|\int_A^{A&#x27;} F(x)\,\mathrm{d}x\right|&lt;\varepsilon </eqn></section><p>成立。</p>
+<h3 id="例题">例题</h3>
+<p><strong>例 1</strong>　<eq> \int_0^{+\infty} e^{-\alpha x}\sin x\,\mathrm{d}x </eq> 在 <eq> \alpha\in[\alpha_0,+\infty) </eq>（<eq> \alpha_0&gt;0 </eq>）内是一致收敛的。</p>
+<p><strong>解</strong>　这是因为当 <eq> \alpha\in[\alpha_0,+\infty) </eq> 时</p>
+<section><eqn> \left|e^{-\alpha x}\sin x\right|\le e^{-\alpha_0 x}, </eqn></section><p>而 <eq> \int_0^{+\infty} e^{-\alpha_0 x}\,\mathrm{d}x </eq> 是收敛的，由魏尔斯特拉斯判别法得 <eq> \int_0^{+\infty} e^{-\alpha x}\sin x\,\mathrm{d}x </eq> 在 <eq> \alpha\in[\alpha_0,+\infty) </eq> 内一致收敛。</p>
+<h2 id="三、一致收敛积分的性质">三、一致收敛积分的性质</h2>
+<h3 id="定义与定理-3">定义与定理</h3>
+<p>这一节只对无穷限积分来讨论，对于无界函数的积分有类似的结论，就不一一叙述。还应该注意到，这些定理的条件和结论是和函数项级数中所讨论的完全一样。</p>
+<p><strong>1. 连续性定理</strong></p>
+<p>设 <eq> f(x,y) </eq> 在 <eq> [a,+\infty;c,d] </eq> 上连续，<eq> \int_a^{+\infty} f(x,y)\,\mathrm{d}x </eq> 关于 <eq> y </eq> 在 <eq> [c,d] </eq> 上一致收敛，那么 <eq> I(y)=\int_a^{+\infty} f(x,y)\,\mathrm{d}x </eq> 是 <eq> y </eq> 在 <eq> [c,d] </eq> 上的连续函数。</p>
+<p><strong>证明</strong>　因为 <eq> \int_a^{+\infty} f(x,y)\,\mathrm{d}x </eq> 在 <eq> [c,d] </eq> 上一致收敛，所以对于任意给定的 <eq> \varepsilon&gt;0 </eq>，常存在 <eq> A_0(\varepsilon) </eq>，使当 <eq> A\ge A_0 </eq> 时</p>
+<section><eqn> \left|\int_A^{+\infty} f(x,y)\,\mathrm{d}x\right|&lt;\varepsilon </eqn></section><p>对 <eq> [c,d] </eq> 上一切 <eq> y </eq> 成立，因此当 <eq> y+\Delta y </eq> 在 <eq> [c,d] </eq> 上时，也对一切 <eq> \Delta y </eq> 成立</p>
+<section><eqn> \left|\int_A^{+\infty} f(x,y+\Delta y)\,\mathrm{d}x\right|&lt;\varepsilon, </eqn></section><p>又 <eq> f(x,y) </eq> 在 <eq> [a,A;c,d] </eq> 上连续，所以 <eq> \int_a^A f(x,y)\,\mathrm{d}x </eq> 是 <eq> y </eq> 在 <eq> [c,d] </eq> 上的连续函数，对 <eq> \varepsilon&gt;0 </eq>，存在 <eq> \delta&gt;0 </eq>，使当 <eq> |\Delta y|&lt;\delta </eq> 时</p>
+<section><eqn> \left|\int_a^A f(x,y+\Delta y)\,\mathrm{d}x-\int_a^A f(x,y)\,\mathrm{d}x\right|&lt;\varepsilon, </eqn></section><p>因此，当 <eq> |\Delta y|&lt;\delta </eq> 时，有</p>
+<section><eqn> \begin{aligned}
+|I(y+\Delta y)-I(y)|
+&amp;\le\left|\int_a^A f(x,y+\Delta y)\,\mathrm{d}x-\int_a^A f(x,y)\,\mathrm{d}x\right|\\
+&amp;\quad+\left|\int_A^{+\infty} f(x,y+\Delta y)\,\mathrm{d}x\right|+\left|\int_A^{+\infty} f(x,y)\,\mathrm{d}x\right|\\
+&amp;&lt;3\varepsilon,
+\end{aligned} </eqn></section><p>即 <eq> I(y) </eq> 是 <eq> [c,d] </eq> 上的连续函数。</p>
+<p><strong>2. 积分顺序交换定理</strong></p>
+<p>设函数 <eq> f(x,y) </eq> 在 <eq> [a,+\infty;c,d] </eq> 上连续，<eq> \int_a^{+\infty} f(x,y)\,\mathrm{d}x </eq> 关于 <eq> y\in[c,d] </eq> 一致收敛，那么 <eq> I(y)=\int_a^{+\infty} f(x,y)\,\mathrm{d}x </eq> 在 <eq> [c,d] </eq> 上的积分可以在积分号下进行</p>
+<section><eqn> \int_c^d \mathrm{d}y\int_a^{+\infty} f(x,y)\,\mathrm{d}x=\int_a^{+\infty}\mathrm{d}x\int_c^d f(x,y)\,\mathrm{d}y, </eqn></section><p>或者说，积分顺序可交换。</p>
+<p><strong>证明</strong>　利用含参变量积分与函数项级数的联系来证明定理。为此先说明一下它们之间的联系。</p>
+<p>设积分 <eq> \int_a^{+\infty} f(x,y)\,\mathrm{d}x </eq> 在 <eq> [c,d] </eq> 上一致收敛，并设 <eq> \{A_n\} </eq> 为一单调增加数列，<eq> A_0=a </eq>，<eq> A_n\to+\infty\ (n\to+\infty) </eq>。记</p>
+<section><eqn> u_n(y)=\int_{A_{n-1}}^{A_n} f(x,y)\,\mathrm{d}x, </eqn></section><p>那么级数 <eq> \sum\limits_{n=1}^{\infty} u_n(y) </eq> 在 <eq> [c,d] </eq> 上是否也一致收敛？对于任意给定的 <eq> \varepsilon&gt;0 </eq>，由反常积分的一致收敛，总存在 <eq> \overline{A} </eq>，当 <eq> A&#x27;,A\ge\overline{A} </eq> 时，对一切 <eq> y\in[c,d] </eq> 成立</p>
+<section><eqn> \left|\int_A^{A&#x27;} f(x,y)\,\mathrm{d}x\right|&lt;\varepsilon, </eqn></section><p>现在 <eq> A_n\to+\infty </eq>，故存在 <eq> N </eq>，当 <eq> k&gt;N </eq> 时成立</p>
+<section><eqn> A_k&gt;\overline{A}, </eqn></section><p>因此，当 <eq> m&gt;n-1&gt;N </eq> 时，对一切 <eq> y\in[c,d] </eq> 有</p>
+<section><eqn> \left|u_n(y)+u_{n+1}(y)+\cdots+u_m(y)\right|&lt;\left|\int_{A_{n-1}}^{A_m} f(x,y)\,\mathrm{d}x\right|&lt;\varepsilon, </eqn></section><p>这说明 <eq> \sum\limits_{n=1}^{\infty} u_n(y) </eq> 在 <eq> [c,d] </eq> 上一致收敛。</p>
+<p>反过来，设对任何一列单调增加的数列 <eq> A_n </eq>，<eq> A_0=a </eq>，<eq> A_n\to+\infty\ (n\to+\infty) </eq>，记 <eq> u_n(y)=\int_{A_{n-1}}^{A_n} f(x,y)\,\mathrm{d}y </eq>，如果级数 <eq> \sum\limits_{n=1}^{\infty} u_n(y) </eq> 在 <eq> [c,d] </eq> 上一致收敛，则积分 <eq> \int_a^{+\infty} f(x,y)\,\mathrm{d}x </eq> 关于 <eq> y </eq> 在 <eq> [c,d] </eq> 上也一致收敛。这是不难证明的，请读者考虑。</p>
+<p>利用以上事实来证明积分顺序交换定理。</p>
+<p>由假定，按以上所述可推知级数 <eq> \sum\limits_{n=1}^{\infty} u_n(y) </eq> 在 <eq> [c,d] </eq> 上一致收敛，并且 <eq> \int_{A_{n-1}}^{A_n} f(x,y)\,\mathrm{d}x=u_n(y) </eq> 在 <eq> [c,d] </eq> 上都连续。所以</p>
+<section><eqn> \int_c^d I(y)\,\mathrm{d}y=\int_c^d \sum_{n=1}^{\infty} u_n(y)\,\mathrm{d}y=\sum_{n=1}^{\infty}\int_c^d u_n(y)\,\mathrm{d}y </eqn></section><section><eqn> =\sum_{n=1}^{\infty}\int_c^d \mathrm{d}y\int_{A_{n-1}}^{A_n} f(x,y)\,\mathrm{d}x=\sum_{n=1}^{\infty}\int_{A_{n-1}}^{A_n}\mathrm{d}x\int_c^d f(x,y)\,\mathrm{d}y </eqn></section><section><eqn> =\int_a^{+\infty}\mathrm{d}x\int_c^d f(x,y)\,\mathrm{d}y. </eqn></section><p>如果 <eq> y </eq> 的变化范围也是无限区间 <eq> [c,+\infty) </eq>，就有下面的积分顺序交换定理：设 <eq> f(x,y) </eq> 在 <eq> [a,+\infty;c,+\infty) </eq> 连续，并且两个积分 <eq> \int_a^{+\infty} f(x,y)\,\mathrm{d}x </eq> 和 <eq> \int_c^{+\infty} f(x,y)\,\mathrm{d}y </eq> 分别关于 <eq> y </eq> 在任何 <eq> [c,C] </eq> 上和关于 <eq> x </eq> 在任何 <eq> [a,A] </eq> 上一致收敛，并且</p>
+<section><eqn> \int_a^{+\infty}\mathrm{d}x\int_c^{+\infty}|f(x,y)|\,\mathrm{d}y,\quad \int_c^{+\infty}\mathrm{d}y\int_a^{+\infty}|f(x,y)|\,\mathrm{d}x </eqn></section><p>中有一个存在，那么</p>
+<section><eqn> \int_a^{+\infty}\mathrm{d}x\int_c^{+\infty} f(x,y)\,\mathrm{d}y=\int_c^{+\infty}\mathrm{d}y\int_a^{+\infty} f(x,y)\,\mathrm{d}x. </eqn></section><p>这一定理的证明比较复杂。但在数学系的后继课程实函数论中，一旦把积分的概念加以必要的拓广以后，积分次序的交换问题将变得很容易解决。因此，这里不证明这个定理了。</p>
+<p><strong>3. 积分号下求导的定理</strong></p>
+<p>设 <eq> f(x,y) </eq>，<eq> f_y(x,y) </eq> 在 <eq> [a,+\infty;c,d] </eq> 上连续，<eq> \int_a^{+\infty} f(x,y)\,\mathrm{d}x </eq> 存在，<eq> \int_a^{+\infty} f_y(x,y)\,\mathrm{d}x </eq> 关于 <eq> y </eq> 在 <eq> [c,d] </eq> 上一致收敛，那么</p>
+<section><eqn> I(y)=\int_a^{+\infty} f(x,y)\,\mathrm{d}x </eqn></section><p>的导数存在，且</p>
+<section><eqn> \frac{\mathrm{d}}{\mathrm{d}y}\int_a^{+\infty} f(x,y)\,\mathrm{d}x=\int_a^{+\infty}\frac{\partial f(x,y)}{\partial y}\,\mathrm{d}x. </eqn></section><p>或者说，求导和积分可交换。</p>
+<p><strong>证明</strong>　记 <eq> \varphi(y)=\int_a^{+\infty} f_y(x,y)\,\mathrm{d}x </eq>，由连续性定理知 <eq> \varphi(y) </eq> 是 <eq> [c,d] </eq> 上的连续函数，沿区间 <eq> [c,y] </eq>（<eq> c&lt;y\le d </eq>）积分 <eq> \varphi(y) </eq>，得到</p>
+<section><eqn> \int_c^y \varphi(y)\,\mathrm{d}y=\int_c^y \mathrm{d}y\int_a^{+\infty} f_y(x,y)\,\mathrm{d}x=\int_a^{+\infty}\mathrm{d}x\int_c^y f_y(x,y)\,\mathrm{d}y </eqn></section><section><eqn> =\int_a^{+\infty} f(x,y)\,\mathrm{d}x-\int_a^{+\infty} f(x,c)\,\mathrm{d}x=I(y)-I(c), </eqn></section><p>对上式两边求导，由于 <eq> \varphi(y) </eq> 连续，得到</p>
+<section><eqn> I&#x27;(y)=\varphi(y), </eqn></section><p>这就是所要证明的。</p>
+<h3 id="例题-2">例题</h3>
+<p><strong>例 2</strong>　计算 <eq> I(y)=\int_0^{+\infty} e^{-a^2x^2}\cos 2yx\,\mathrm{d}x\ (a&gt;0) </eq> 之值。</p>
+<p><strong>解</strong>　记 <eq> f(x,y)=e^{-a^2x^2}\cos 2yx </eq>，考虑积分</p>
+<section><eqn> \int_0^{+\infty} f_y(x,y)\,\mathrm{d}x=-2\int_0^{+\infty} x e^{-a^2x^2}\sin 2yx\,\mathrm{d}x, </eqn></section><p>由于 <eq> |x e^{-a^2x^2}\sin 2yx|\le x e^{-a^2x^2} </eq>，又 <eq> \int_0^{+\infty} x e^{-a^2x^2}\,\mathrm{d}x </eq> 收敛，所以</p>
+<section><eqn> \int_0^{+\infty} f_y(x,y)\,\mathrm{d}x </eqn></section><p>一致收敛。从而</p>
+<section><eqn> I&#x27;(y)=-2\int_0^{+\infty} x e^{-a^2x^2}\sin 2yx\,\mathrm{d}x, </eqn></section><p>对右边分部积分，得到</p>
+<section><eqn> I&#x27;(y)=\left.\frac{1}{a^2}e^{-a^2x^2}\sin 2yx\right|_{x=0}^{x=+\infty}-\frac{2y}{a^2}\int_0^{+\infty} e^{-a^2x^2}\cos 2yx\,\mathrm{d}x </eqn></section><section><eqn> =-\frac{2y}{a^2}I(y), </eqn></section><p>积分这个方程，得到 <eq> I(y)=C e^{-\frac{y^2}{a^2}} </eq>。常数 <eq> C </eq> 的确定如下：令 <eq> y=0 </eq> 得</p>
+<section><eqn> C=I(0)=\int_0^{+\infty} e^{-a^2x^2}\,\mathrm{d}x=\frac{1}{a}\int_0^{+\infty} e^{-u^2}\,\mathrm{d}u, </eqn></section><p>右端的 <eq> \int_0^{+\infty} e^{-u^2}\,\mathrm{d}u </eq> 是一个著名的积分，它在概率论中有重要应用，其值 <eq> \int_0^{+\infty} e^{-u^2}\,\mathrm{d}u=\frac{\sqrt{\pi}}{2} </eq>，参见下面的例 6 或第二十章 §4 的例 2。</p>
+<p>所以</p>
+<section><eqn> \int_0^{+\infty} e^{-a^2x^2}\cos 2yx\,\mathrm{d}x=\frac{\sqrt{\pi}}{2a}e^{-\frac{y^2}{a^2}}. </eqn></section><h2 id="四、阿贝尔判别法、狄利克雷判别法">*四、阿贝尔判别法、狄利克雷判别法</h2>
+<h3 id="定义与定理-4">定义与定理</h3>
+<p>和级数相仿，含参变量反常积分也有阿贝尔判别法和狄利克雷判别法。</p>
+<p><strong>1. 阿贝尔判别法</strong></p>
+<p>设 <eq> \int_a^{+\infty} f(x,y)\,\mathrm{d}x </eq> 关于 <eq> y\in[c,d] </eq> 为一致收敛，<eq> g(x,y) </eq> 对 <eq> x </eq> 单调（即对每个固定的 <eq> y\in[c,d] </eq>，<eq> g(x,y) </eq> 作为 <eq> x </eq> 的函数是单调的），并且关于 <eq> y </eq> 为一致有界，即存在正数 <eq> L </eq>，对所讨论范围内的一切 <eq> x,y </eq> 成立 <eq> |g(x,y)|&lt;L </eq>，那么积分</p>
+<section><eqn> \int_a^{+\infty} f(x,y)g(x,y)\,\mathrm{d}x </eqn></section><p>关于 <eq> y </eq> 在 <eq> [c,d] </eq> 上一致收敛。</p>
+<p><strong>证明</strong>　根据 <eq> \int_a^{+\infty} f(x,y)\,\mathrm{d}x </eq> 的一致收敛性，对任意正数 <eq> \varepsilon&gt;0 </eq>，都存在 <eq> A_0\ge a </eq>，使当 <eq> A&#x27;,A\ge A_0 </eq> 时，成立</p>
+<section><eqn> \left|\int_A^{A&#x27;} f(x,y)\,\mathrm{d}x\right|&lt;\varepsilon, </eqn></section><p>因此，当 <eq> A&#x27;,A\ge A_0 </eq> 时，按积分第二中值定理中的公式</p>
+<section><eqn> \begin{aligned}
+\int_A^{A&#x27;} f(x,y)g(x,y)\,\mathrm{d}x
+&amp;=g(A,y)\int_A^{\xi(y)} f(x,y)\,\mathrm{d}x\\
+&amp;\quad+g(A&#x27;,y)\int_{\xi(y)}^{A&#x27;} f(x,y)\,\mathrm{d}x,
+\end{aligned} </eqn></section><p>有</p>
+<section><eqn> \left|\int_A^{A&#x27;} f(x,y)g(x,y)\,\mathrm{d}x\right|\le 2L\varepsilon, </eqn></section><p>所以 <eq> \int_a^{+\infty} f(x,y)g(x,y)\,\mathrm{d}x </eq> 关于 <eq> y </eq> 在 <eq> [c,d] </eq> 上一致收敛。</p>
+<p><strong>2. 狄利克雷判别法</strong></p>
+<p>设积分 <eq> \int_a^A f(x,y)\,\mathrm{d}x </eq> 对于 <eq> A\ge a </eq> 和 <eq> y\in[c,d] </eq> 一致有界，即存在正数 <eq> K </eq>，使对上述的 <eq> A,y </eq> 成立</p>
+<section><eqn> \left|\int_a^A f(x,y)\,\mathrm{d}x\right|\le K. </eqn></section><p>又 <eq> g(x,y) </eq> 关于 <eq> x </eq> 为单调，并且当 <eq> x\to+\infty </eq> 时，<eq> g(x,y) </eq> 关于 <eq> [c,d] </eq> 上的 <eq> y </eq> 一致趋于零，即对任意给定的正数 <eq> \varepsilon </eq>，有 <eq> A_0 </eq>，当 <eq> x\ge A_0 </eq> 时，对一切 <eq> y\in[c,d] </eq> 成立</p>
+<section><eqn> |g(x,y)|&lt;\varepsilon, </eqn></section><p>那么积分 <eq> \int_a^{+\infty} f(x,y)g(x,y)\,\mathrm{d}x </eq> 关于 <eq> y </eq> 在 <eq> [c,d] </eq> 上一致收敛。</p>
+<p><strong>证明</strong>　由所设的条件可推出对任何 <eq> A&#x27;,A\ge a </eq>，有</p>
+<section><eqn> \left|\int_A^{A&#x27;} f(x,y)\,\mathrm{d}x\right|\le\left|\int_a^A f(x,y)\,\mathrm{d}x\right|+\left|\int_a^{A&#x27;} f(x,y)\,\mathrm{d}x\right|\le 2K, </eqn></section><p>由此及 <eq> |g(x,y)|&lt;\varepsilon </eq> 推知当 <eq> A,A&#x27;\ge A_0 </eq> 时</p>
+<section><eqn> \begin{aligned}
+\left|\int_A^{A&#x27;} f(x,y)g(x,y)\,\mathrm{d}x\right|
+&amp;\le |g(A,y)|\left|\int_A^{\xi(y)} f(x,y)\,\mathrm{d}x\right|\\
+&amp;\quad+|g(A&#x27;,y)|\left|\int_{\xi(y)}^{A&#x27;} f(x,y)\,\mathrm{d}x\right|\\
+&amp;&lt;\varepsilon\cdot 2K+\varepsilon\cdot 2K=4K\varepsilon,
+\end{aligned} </eqn></section><p>所以 <eq> \int_a^{+\infty} f(x,y)g(x,y)\,\mathrm{d}x </eq> 关于 <eq> y </eq> 在 <eq> [c,d] </eq> 上一致收敛。</p>
+<p>注意：在以上两个判别法中，如果 <eq> f(x,y) </eq> 或 <eq> g(x,y) </eq> 中不含 <eq> y </eq>，有关的条件中的一致性自然就满足了。</p>
+<h3 id="例题-3">例题</h3>
+<p><strong>例 3</strong>　<eq> \int_0^{+\infty} e^{-\alpha x}\dfrac{\sin x}{x}\,\mathrm{d}x </eq> 关于 <eq> \alpha </eq> 在 <eq> [0,+\infty) </eq> 内一致收敛。</p>
+<p><strong>解</strong>　因为 <eq> \int_0^{+\infty}\dfrac{\sin x}{x}\,\mathrm{d}x </eq> 收敛，不含参数 <eq> \alpha </eq>，所以关于 <eq> \alpha </eq> 一致收敛。<eq> e^{-\alpha x} </eq> 关于 <eq> x </eq> 是单调函数，关于 <eq> \alpha </eq> 是 <eq> x </eq> 的一致有界函数</p>
+<section><eqn> 0\le e^{-\alpha x}\le 1\quad(\alpha\ge 0,\ x\ge 0). </eqn></section><p>由阿贝尔判别法知道 <eq> \int_0^{+\infty} e^{-\alpha x}\dfrac{\sin x}{x}\,\mathrm{d}x </eq> 关于 <eq> \alpha </eq> 在 <eq> [0,+\infty) </eq> 内一致收敛。</p>
+<p><strong>例 4</strong>　求狄利克雷积分</p>
+<section><eqn> I=\int_0^{+\infty}\frac{\sin x}{x}\,\mathrm{d}x. </eqn></section><p><strong>解</strong>　引入一个因子 <eq> e^{-\alpha x} </eq> 到被积函数，而考虑积分</p>
+<section><eqn> I(\alpha)=\int_0^{+\infty} e^{-\alpha x}\frac{\sin x}{x}\,\mathrm{d}x\quad(\alpha\ge 0), </eqn></section><p>这是含参变量 <eq> \alpha </eq> 的积分。有了因子 <eq> e^{-\alpha x} </eq>，能保持积分有一致收敛性，这时 <eq> I=I(0) </eq>。</p>
+<p>记</p>
+<section><eqn> f(x,\alpha)=
+\begin{cases}
+1, &amp; x=0,\\
+e^{-\alpha x}\dfrac{\sin x}{x}, &amp; x\ne 0,
+\end{cases} </eqn></section><p>那么 <eq> f_\alpha(x,\alpha)=-e^{-\alpha x}\sin x </eq>，并且 <eq> f(x,\alpha) </eq>，<eq> f_\alpha(x,\alpha) </eq> 是 <eq> 0\le x&lt;+\infty </eq>，<eq> 0\le\alpha&lt;+\infty </eq> 上的连续函数，又</p>
+<section><eqn> \int_0^{+\infty} e^{-\alpha x}\frac{\sin x}{x}\,\mathrm{d}x </eqn></section><p>由例 3 知道关于 <eq> \alpha\ge 0 </eq> 为一致收敛。所以 <eq> I(\alpha) </eq> 是 <eq> [0,+\infty) </eq> 上的连续函数，从而</p>
+<section><eqn> I=I(0)=\lim_{\alpha\to 0}I(\alpha). </eqn></section><p>下面来求 <eq> I(\alpha) </eq>。为此考虑 <eq> I&#x27;(\alpha) </eq>（<eq> \alpha&gt;0 </eq>）。因为</p>
+<section><eqn> \int_0^{+\infty} f_\alpha(x,\alpha)\,\mathrm{d}x=-\int_0^{+\infty} e^{-\alpha x}\sin x\,\mathrm{d}x, </eqn></section><p>这个积分关于 <eq> \alpha </eq> 在任何区间 <eq> [\varepsilon,+\infty) </eq>（<eq> \varepsilon&gt;0 </eq>）上一致收敛，这是因为 <eq> |e^{-\alpha x}\sin x|\le e^{-\varepsilon x} </eq>，而 <eq> \int_0^{+\infty} e^{-\varepsilon x}\,\mathrm{d}x </eq> 收敛。由积分号下求导的定理，得到在 <eq> (\varepsilon,+\infty) </eq> 内成立</p>
+<section><eqn> I&#x27;(\alpha)=\int_0^{+\infty}-e^{-\alpha x}\sin x\,\mathrm{d}x=\left.\frac{e^{-\alpha x}(\alpha\sin x+\cos x)}{1+\alpha^2}\right|_{x=0}^{x=+\infty} </eqn></section><section><eqn> =-\frac{1}{1+\alpha^2}. </eqn></section><p>但对任何 <eq> \alpha&gt;0 </eq>，可取 <eq> \varepsilon&gt;0 </eq>，使 <eq> \varepsilon&lt;\alpha </eq> 即 <eq> [\varepsilon,+\infty) </eq> 中含有 <eq> \alpha </eq>。因此 <eq> I&#x27;(\alpha) </eq> 存在，也就是</p>
+<section><eqn> I&#x27;(\alpha)=-\frac{1}{1+\alpha^2} </eqn></section><p>对 <eq> \alpha&gt;0 </eq> 成立。所以当 <eq> \alpha&gt;0 </eq> 时</p>
+<section><eqn> I(\alpha)=-\arctan\alpha+C. </eqn></section><p>另一方面</p>
+<section><eqn> |I(\alpha)|=\left|\int_0^{+\infty} e^{-\alpha x}\frac{\sin x}{x}\,\mathrm{d}x\right|\le\int_0^{+\infty} e^{-\alpha x}\,\mathrm{d}x=\frac{1}{\alpha}, </eqn></section><p>当 <eq> \alpha\to+\infty </eq> 时，<eq> I(\alpha)\to 0 </eq>。因此得到</p>
+<section><eqn> 0=-\frac{\pi}{2}+C, </eqn></section><p>即</p>
+<section><eqn> C=\frac{\pi}{2}, </eqn></section><p>所以</p>
+<section><eqn> I=I(0)=\lim_{\alpha\to 0}I(\alpha)=\lim_{\alpha\to 0}\left(-\arctan\alpha+\frac{\pi}{2}\right)=\frac{\pi}{2}. </eqn></section><h2 id="五、欧拉积分，B函数和Γ函数">五、欧拉积分，B函数和Γ函数</h2>
+<h3 id="定义与定理-5">定义与定理</h3>
+<p>在数理方程、概率论中会经常遇到以下的含参变量的积分</p>
+<section><eqn> \mathrm{B}(p,q)=\int_0^1 x^{p-1}(1-x)^{q-1}\,\mathrm{d}x,\quad \Gamma(s)=\int_0^{+\infty} x^{s-1}e^{-x}\,\mathrm{d}x, </eqn></section><p>它们依次称为第一类和第二类欧拉积分，或依次称为 Beta 函数和 Gamma 函数，简记为 B 函数和 Γ 函数。不难知道，当 <eq> p&gt;0,q&gt;0 </eq> 时 <eq> \mathrm{B}(p,q) </eq> 收敛；当 <eq> s&gt;0 </eq> 时 <eq> \Gamma(s) </eq> 收敛，其他情形发散。这表明 <eq> \mathrm{B}(p,q) </eq> 的定义域是 <eq> p&gt;0,q&gt;0 </eq>。<eq> \Gamma(s) </eq> 的定义域是 <eq> s&gt;0 </eq>。下面讨论 B 函数和 Γ 函数的一些重要性质。</p>
+<p><strong>1. B函数和Γ函数的连续性</strong></p>
+<p><eq> 1^\circ </eq> B函数的连续性。对任何 <eq> p&gt;0 </eq>，<eq> q&gt;0 </eq>，存在 <eq> p_0,q_0 </eq>，使 <eq> p\ge p_0&gt;0 </eq>，<eq> q\ge q_0&gt;0 </eq>，因为 <eq> x^{p-1}(1-x)^{q-1}\le x^{p_0-1}(1-x)^{q_0-1} </eq>，而 <eq> \int_0^1 x^{p_0-1}(1-x)^{q_0-1}\,\mathrm{d}x </eq> 收敛，所以 <eq> \mathrm{B}(p,q) </eq> 在 <eq> [p_0,+\infty;q_0,+\infty) </eq> 上一致收敛，从而 <eq> \mathrm{B}(p,q) </eq> 在 <eq> p&gt;0,q&gt;0 </eq> 时连续。</p>
+<p><eq> 2^\circ </eq> Γ函数的连续性。<eq> \Gamma(s)=\int_0^{+\infty} x^{s-1}e^{-x}\,\mathrm{d}x </eq> 在任何 <eq> [s_0,S_0] </eq>（<eq> 0&lt;s_0&lt;S_0 </eq>）上一致收敛。事实上，</p>
+<section><eqn> \Gamma(s)=\int_0^1 x^{s-1}e^{-x}\,\mathrm{d}x+\int_1^{+\infty} x^{s-1}e^{-x}\,\mathrm{d}x=I_1(s)+I_2(s). </eqn></section><p>对 <eq> I_1 </eq>，<eq> x^{s-1}e^{-x}\le x^{s_0-1}e^{-x} </eq>，而 <eq> \int_0^1 x^{s_0-1}e^{-x}\,\mathrm{d}x </eq> 收敛，所以 <eq> I_1 </eq> 关于 <eq> s </eq> 在 <eq> [s_0,S_0] </eq> 上一致收敛。</p>
+<p>对 <eq> I_2 </eq>，<eq> x^{s-1}e^{-x}\le x^{S_0-1}e^{-x} </eq>，而 <eq> \int_1^{+\infty} x^{S_0-1}e^{-x}\,\mathrm{d}x </eq> 收敛，所以 <eq> I_2 </eq> 关于 <eq> s </eq> 在 <eq> [s_0,S_0] </eq> 上一致收敛。因此 <eq> \Gamma(s) </eq> 在 <eq> s&gt;0 </eq> 的范围内连续。</p>
+<p>可见 <eq> \mathrm{B}(p,q) </eq>，<eq> \Gamma(s) </eq> 在它们的定义域内是连续函数。</p>
+<p><strong>2. Γ函数的递推公式</strong></p>
+<section><eqn> \Gamma(s+1)=s\Gamma(s)\quad(s&gt;0). </eqn></section><p>这个公式由</p>
+<section><eqn> \Gamma(s+1)=\int_0^{+\infty} x^s e^{-x}\,\mathrm{d}x </eqn></section><section><eqn> =\left.-x^s e^{-x}\right|_0^{+\infty}+s\int_0^{+\infty} x^{s-1}e^{-x}\,\mathrm{d}x=s\Gamma(s) </eqn></section><p>立即得到。</p>
+<p>设 <eq> n&lt;s\le n+1 </eq>，即 <eq> 0&lt;s-n\le 1 </eq>，应用这个公式 <eq> n </eq> 次，得到</p>
+<section><eqn> \Gamma(s+1)=s\Gamma(s)=s(s-1)\Gamma(s-1) </eqn></section><section><eqn> =\cdots=s(s-1)\cdots(s-n)\Gamma(s-n), </eqn></section><p>从这个公式知道，如果 <eq> \Gamma(s) </eq> 在 <eq> 0&lt;s\le 1 </eq> 中之值已知，那么在其他范围的数值由乘法可以计算。</p>
+<p>设 <eq> s=n+1 </eq> 为正整数，那么</p>
+<section><eqn> \Gamma(n+1)=n(n-1)\cdots 2\cdot 1\cdot\Gamma(1) </eqn></section><section><eqn> =n!\int_0^{+\infty} e^{-x}\,\mathrm{d}x=n!, </eqn></section><p>即 <eq> n!=\Gamma(n+1)=\int_0^{+\infty} x^n e^{-x}\,\mathrm{d}x </eq>。因此 <eq> \Gamma(s+1) </eq> 可以看成 <eq> n! </eq> 的推广。</p>
+<p><strong>3. B函数的另一表达式</strong></p>
+<section><eqn> \mathrm{B}(p,q)=2\int_0^{\pi/2}\cos^{2p-1}\theta\sin^{2q-1}\theta\,\mathrm{d}\theta. </eqn></section><p>这只要在 <eq> \mathrm{B}(p,q)=\int_0^1 x^{p-1}(1-x)^{q-1}\,\mathrm{d}x </eq> 中令 <eq> x=\cos^2\theta </eq>，那么 <eq> x^{p-1}=\cos^{2p-2}\theta </eq>，<eq> (1-x)^{q-1}=\sin^{2q-2}\theta </eq>，<eq> \mathrm{d}x=-2\sin\theta\cos\theta\,\mathrm{d}\theta </eq>，于是得到 <eq> \mathrm{B}(p,q)=2\int_0^{\pi/2}\cos^{2p-1}\theta\sin^{2q-1}\theta\,\mathrm{d}\theta </eq>。</p>
+<p><strong>4. 写出（但略去证明）B函数和Γ函数的关系</strong></p>
+<section><eqn> \mathrm{B}(p,q)=\frac{\Gamma(p)\Gamma(q)}{\Gamma(p+q)}\quad(p&gt;0,q&gt;0). </eqn></section><p>这一关系式表明，B函数可以用Γ函数表示，有了Γ函数值，就可以求得B函数的值。</p>
+<h3 id="例题-4">例题</h3>
+<p><strong>例 5</strong>　求二项式积分 <eq> \int_0^1 x^{p-1}(1-x^m)^{q-1}\,\mathrm{d}x </eq>（<eq> p,q,m&gt;0 </eq>）之值。</p>
+<p><strong>解</strong>　作代换 <eq> x^m=t </eq>，便有</p>
+<section><eqn> \int_0^1 x^{p-1}(1-x^m)^{q-1}\,\mathrm{d}x=\frac{1}{m}\int_0^1 t^{\frac{p}{m}-1}(1-t)^{q-1}\,\mathrm{d}t </eqn></section><section><eqn> =\frac{1}{m}\mathrm{B}\left(\frac{p}{m},q\right)=\frac{1}{m}\frac{\Gamma\left(\frac{p}{m}\right)\Gamma(q)}{\Gamma\left(\frac{p}{m}+q\right)}. </eqn></section><p><strong>例 6</strong>　求积分 <eq> \int_0^{+\infty} e^{-x^2}\,\mathrm{d}x </eq> 的值。</p>
+<p><strong>解</strong>　令 <eq> x^2=t </eq>，则</p>
+<section><eqn> \int_0^{+\infty} e^{-x^2}\,\mathrm{d}x=\frac{1}{2}\int_0^{+\infty} t^{-\frac{1}{2}}e^{-t}\,\mathrm{d}t=\frac{1}{2}\Gamma\left(\frac{1}{2}\right). </eqn></section><p>利用 B 函数与 Γ 函数的关系式得</p>
+<section><eqn> \mathrm{B}\left(\frac{1}{2},\frac{1}{2}\right)=\frac{\Gamma\left(\frac{1}{2}\right)\Gamma\left(\frac{1}{2}\right)}{\Gamma(1)}=\left(\Gamma\left(\frac{1}{2}\right)\right)^2, </eqn></section><p>再利用 B 函数的另一表达式，得</p>
+<section><eqn> \mathrm{B}\left(\frac{1}{2},\frac{1}{2}\right)=2\int_0^{\pi/2}\mathrm{d}\theta=\pi, </eqn></section><p>所以</p>
+<section><eqn> \Gamma\left(\frac{1}{2}\right)=\sqrt{\pi},\quad \int_0^{+\infty} e^{-x^2}\,\mathrm{d}x=\frac{\sqrt{\pi}}{2}. </eqn></section>]]></content>
+      <categories>
+        <category>Mathematics</category>
+        <category>数学分析</category>
+      </categories>
   </entry>
   <entry>
     <title>有人从秦皇岛来了</title>
@@ -1250,18 +1262,6 @@ h, &amp; |x|&lt;\dfrac{\tau}{2},\\[2mm]
       </categories>
       <tags>
         <tag>Diary</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>给阿嬷的情书</title>
-    <url>/2026/10/05/letter-to-grandma/</url>
-    <content><![CDATA[<p>非常好看。南枝真有实力，如果我是南枝我肯定选择和那个少爷走了，很真实。幸运咖9.9的拿铁很好喝，很有性价比。本来今天想出去吃北京烤鸭，看中了全聚德，结果竟然美团团购没有单人套餐，评论区又说分量很足，点2人餐肯定吃不完，所以晚上去二食堂吃了肥牛，米饭+素材4块，肥牛14，有点凉了。</p>
-]]></content>
-      <categories>
-        <category>Life</category>
-      </categories>
-      <tags>
-        <tag>Musings</tag>
       </tags>
   </entry>
 </search>
