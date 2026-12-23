@@ -7,6 +7,9 @@ categories:
   - [Mathematics, 数学分析]
 mathnotes: true
 ---
+
+![第十一章 函数项级数与幂级数 思维导图](/img/mindmap/ch11.png)
+
 ## §1 函数项级数的一致收敛
 
 ### 定义与定理

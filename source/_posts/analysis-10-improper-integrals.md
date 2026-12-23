@@ -7,6 +7,9 @@ categories:
   - [Mathematics, 数学分析]
 mathnotes: true
 ---
+
+![第十章 反常积分 思维导图](/img/mindmap/ch10.png)
+
 ## §1 无穷限的反常积分
 
 ### 定义与定理

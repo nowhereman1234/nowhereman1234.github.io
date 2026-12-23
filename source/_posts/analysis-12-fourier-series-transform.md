@@ -7,6 +7,9 @@ categories:
   - [Mathematics, 数学分析]
 mathnotes: true
 ---
+
+![第十二章 傅里叶级数和傅里叶变换 思维导图](/img/mindmap/ch12.png)
+
 ## §1 函数的傅里叶级数展开
 
 ### 定义与定理

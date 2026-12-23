@@ -7,6 +7,9 @@ categories:
   - [Mathematics, 数学分析]
 mathnotes: true
 ---
+
+![第九章 数项级数 思维导图](/img/mindmap/ch9.png)
+
 ## §1 预备知识：上极限和下极限
 
 ### 定义与定理

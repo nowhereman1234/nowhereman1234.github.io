@@ -7,6 +7,9 @@ categories:
   - [Mathematics, 数学分析]
 mathnotes: true
 ---
+
+![第十七章 含参变量的积分 思维导图](/img/mindmap/ch17.png)
+
 ## 含参变量的积分
 
 ### 定义与定理
