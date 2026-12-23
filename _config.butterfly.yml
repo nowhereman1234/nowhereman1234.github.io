@@ -26,6 +26,7 @@ menu:
   Archives: /archives/ || fas fa-archive
   Categories: /categories/ || fas fa-folder-open
   Tags: /tags/ || fas fa-tags
+  Books: /books/ || fas fa-book
   About: /about/ || fas fa-user
 
 # --------------------------------------
