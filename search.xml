@@ -1,240 +1,492 @@
 <?xml version="1.0" encoding="utf-8"?>
 <search>
   <entry>
-    <title>数分笔记 · 第十二章 傅里叶级数和傅里叶变换</title>
-    <url>/2026/12/21/analysis-12-fourier-series-transform/</url>
-    <content><![CDATA[<p><img src="/img/mindmap/ch12.png" alt="第十二章 傅里叶级数和傅里叶变换 思维导图"></p>
-<h2 id="§1-函数的傅里叶级数展开">§1 函数的傅里叶级数展开</h2>
+    <title>数分笔记 · 第十八章 含参变量的反常积分</title>
+    <url>/2026/12/21/analysis-18-improper-integrals-with-parameters/</url>
+    <content><![CDATA[<p><img src="/img/mindmap/ch18.png" alt="第十八章 含参变量的反常积分 思维导图"></p>
+<h2 id="一、一致收敛的定义">一、一致收敛的定义</h2>
 <h3 id="定义与定理">定义与定理</h3>
-<p><strong>定义</strong>　设 <eq> c </eq> 是任意实数，<eq> [c,c+2\pi] </eq> 是长度为 <eq> 2\pi </eq> 的区间，由于三角函数 <eq> \cos kx </eq>，<eq> \sin kx </eq> 是周期为 <eq> 2\pi </eq> 的函数，经过简单计算，有</p>
-<section><eqn> \begin{aligned}
-&amp;\int_c^{c+2\pi}\cos kx\,\mathrm{d}x=\int_0^{2\pi}\cos kx\,\mathrm{d}x=0,\\
-&amp;\int_c^{c+2\pi}\sin kx\,\mathrm{d}x=\int_0^{2\pi}\sin kx\,\mathrm{d}x=0,
-\end{aligned}\quad k=1,2,\cdots. \tag{1} </eqn></section><section><eqn> \begin{aligned}
-&amp;\int_c^{c+2\pi}\sin kx\cos lx\,\mathrm{d}x=0,\\
-&amp;\int_c^{c+2\pi}\sin kx\sin lx\,\mathrm{d}x=0,\quad k\ne l;\ k,l=1,2,\cdots,\\
-&amp;\int_c^{c+2\pi}\cos kx\cos lx\,\mathrm{d}x=0,
-\end{aligned} \tag{2} </eqn></section><p>还有</p>
-<section><eqn> \begin{aligned}
-&amp;\int_c^{c+2\pi}\cos^2 kx\,\mathrm{d}x=\int_0^{2\pi}\cos^2 kx\,\mathrm{d}x=\int_0^{2\pi}\frac{1+\cos 2kx}{2}\,\mathrm{d}x=\pi,\\
-&amp;\int_c^{c+2\pi}\sin^2 kx\,\mathrm{d}x=\pi,\quad k=1,2,\cdots,\\
-&amp;\int_c^{c+2\pi}1^2\,\mathrm{d}x=2\pi,
-\end{aligned} \tag{3} </eqn></section><p>现在考察三角函数系</p>
-<section><eqn> \{1,\cos x,\sin x,\cos 2x,\sin 2x,\cdots,\cos nx,\sin nx,\cdots\}, </eqn></section><p>其中每一个函数在长为 <eq> 2\pi </eq> 的区间上定义，其中任何两个不同的函数的乘积沿区间上的积分等于零（见(1),(2)），而每个函数自身平方的积分非零（见(3)）。称这个函数系在长为 <eq> 2\pi </eq> 的区间上具有正交性；以后为确定起见，长度为 <eq> 2\pi </eq> 的区间常取为 <eq> [-\pi,\pi] </eq> 或 <eq> [0,2\pi] </eq>。</p>
-<p><strong>定义</strong>　设周期为 <eq> 2\pi </eq> 的函数 <eq> f(x) </eq> 在区间 <eq> [-\pi,\pi] </eq> 上可积和绝对可积。按欧拉-傅里叶公式</p>
-<section><eqn> a_k=\frac{1}{\pi}\int_{-\pi}^{\pi}f(x)\cos kx\,\mathrm{d}x\quad(k=0,1,2,\cdots), </eqn></section><section><eqn> b_k=\frac{1}{\pi}\int_{-\pi}^{\pi}f(x)\sin kx\,\mathrm{d}x\quad(k=1,2,\cdots) </eqn></section><p>来确定所有的数 <eq> a_k,b_k </eq>，从而作出三角级数</p>
-<section><eqn> \frac{a_0}{2}+\sum_{k=1}^{\infty}(a_k\cos kx+b_k\sin kx), </eqn></section><p>称这级数是 <eq> f(x) </eq> 关于三角函数系 <eq> \{1,\cos x,\sin x,\cdots\} </eq> 的傅里叶级数，而 <eq> a_k,b_k </eq> 称为 <eq> f(x) </eq> 的傅里叶系数，记为</p>
-<section><eqn> f(x)\sim\frac{a_0}{2}+\sum_{k=1}^{\infty}(a_k\cos kx+b_k\sin kx). </eqn></section><p><strong>傅里叶级数的收敛判别法</strong>　设函数 <eq> f(x) </eq> 在 <eq> [-\pi,\pi] </eq> 上可积和绝对可积</p>
-<section><eqn> f(x)\sim\frac{a_0}{2}+\sum_{n=1}^{\infty}(a_n\cos nx+b_n\sin nx). </eqn></section><p>若 <eq> f(x) </eq> 在 <eq> x </eq> 点的左右极限 <eq> f(x-0) </eq> 和 <eq> f(x+0) </eq> 都存在，并且两个广义单侧导数</p>
-<section><eqn> \lim_{\Delta x\to+0}\frac{f(x+\Delta x)-f(x+0)}{\Delta x},\qquad
-\lim_{\Delta x\to-0}\frac{f(x+\Delta x)-f(x-0)}{\Delta x} </eqn></section><p>都存在，则 <eq> f(x) </eq> 的傅里叶级数在 <eq> x </eq> 点收敛。当 <eq> x </eq> 是 <eq> f(x) </eq> 的连续点时它收敛于 <eq> f(x) </eq>，当 <eq> x </eq> 是 <eq> f(x) </eq> 的间断点（一定是第一类间断点）时收敛于 <eq> \dfrac{1}{2}[f(x+0)+f(x-0)] </eq>。</p>
-<p>特别，若 <eq> f(x) </eq> 在 <eq> x </eq> 点可导或两个单侧导数 <eq> f&#x27;_-(x) </eq> 和 <eq> f&#x27;_+(x) </eq> 都存在，则 <eq> f(x) </eq> 的傅里叶级数在 <eq> x </eq> 点收敛于 <eq> f(x) </eq>。</p>
-<p><strong>证明</strong>　如果 <eq> f(x) </eq> 在 <eq> x </eq> 点有有限导数 <eq> f&#x27;(x) </eq>，或是有两个单侧的有限导数</p>
-<section><eqn> f&#x27;_+(x)=\lim_{u\to+0}\frac{f(x+u)-f(x)}{u}, </eqn></section><section><eqn> f&#x27;_-(x)=\lim_{u\to+0}\frac{f(x-u)-f(x)}{-u}, </eqn></section><p>甚至只是有更一般的有限导数</p>
-<section><eqn> \lim_{u\to+0}\frac{f(x+u)-f(x+0)}{u},\qquad
-\lim_{u\to+0}\frac{f(x-u)-f(x-0)}{-u}, </eqn></section><p>那么 <eq> f(x) </eq> 的傅里叶级数在 <eq> x </eq> 点收敛于 <eq> f(x) </eq> 或</p>
-<section><eqn> \frac{f(x+0)+f(x-0)}{2}. </eqn></section><p>因为这时对于函数 <eq> f(x) </eq> 在 <eq> x </eq> 点的 <eq> \alpha=1 </eq> 的利普希茨条件是成立的。</p>
-<p><strong>傅里叶级数的复数形式</strong>　由欧拉公式</p>
-<section><eqn> \cos\theta=\frac{1}{2}\left(\mathrm{e}^{\mathrm{i}\theta}+\mathrm{e}^{-\mathrm{i}\theta}\right), </eqn></section><section><eqn> \sin\theta=\frac{1}{2\mathrm{i}}\left(\mathrm{e}^{\mathrm{i}\theta}-\mathrm{e}^{-\mathrm{i}\theta}\right)=-\frac{\mathrm{i}}{2}\left(\mathrm{e}^{\mathrm{i}\theta}-\mathrm{e}^{-\mathrm{i}\theta}\right), </eqn></section><p>得</p>
-<section><eqn> \begin{aligned}
-&amp;\frac{a_0}{2}+\sum_{n=1}^{\infty}(a_n\cos n\omega t+b_n\sin n\omega t)\\
-&amp;\quad=\frac{a_0}{2}+\sum_{n=1}^{\infty}\left(\frac{a_n-\mathrm{i}b_n}{2}\mathrm{e}^{\mathrm{i}n\omega t}+\frac{a_n+\mathrm{i}b_n}{2}\mathrm{e}^{-\mathrm{i}n\omega t}\right).
-\end{aligned} </eqn></section><p>如果记 <eq> a_0=c_0 </eq>，<eq> a_n-\mathrm{i}b_n=c_n </eq>，<eq> a_n+\mathrm{i}b_n=c_{-n} </eq> <eq> (n=1,2,\cdots) </eq>，那么上面的傅里叶级数就化成一个简洁的形式</p>
-<section><eqn> \frac{1}{2}\sum_{n=-\infty}^{+\infty}c_n\mathrm{e}^{\mathrm{i}n\omega t}, </eqn></section><p>这就是傅里叶级数的复数形式，<eq> c_n </eq> 为复振幅，<eq> c_n </eq> 与 <eq> c_{-n} </eq> 是一对共轭复数。又</p>
-<section><eqn> \begin{aligned}
-c_n&amp;=a_n-\mathrm{i}b_n\\
-&amp;=\frac{2}{T}\int_{-T/2}^{T/2}f(t)\cos n\omega t\,\mathrm{d}t-\mathrm{i}\frac{2}{T}\int_{-T/2}^{T/2}f(t)\sin n\omega t\,\mathrm{d}t\\
-&amp;=\frac{2}{T}\int_{-T/2}^{T/2}f(t)\mathrm{e}^{-\mathrm{i}n\omega t}\,\mathrm{d}t\quad(n=1,2,\cdots),
-\end{aligned} </eqn></section><p>同样可得</p>
-<section><eqn> c_{-n}=a_n+\mathrm{i}b_n=\frac{2}{T}\int_{-T/2}^{T/2}f(t)\mathrm{e}^{\mathrm{i}n\omega t}\,\mathrm{d}t\quad(n=1,2,\cdots), </eqn></section><section><eqn> c_0=a_0=\frac{2}{T}\int_{-T/2}^{T/2}f(t)\,\mathrm{d}t, </eqn></section><p>归结成一个形式，就有</p>
-<section><eqn> c_n=\frac{2}{T}\int_{-T/2}^{T/2}f(t)\mathrm{e}^{-\mathrm{i}n\omega t}\,\mathrm{d}t\qquad\left(\text{其中 }\omega=\frac{2\pi}{T},\ n=0,\pm 1,\pm 2,\cdots\right). </eqn></section><p><strong>定义</strong>　<eq> S_n[f(x)] </eq> 的下列积分表达式都称为狄利克雷积分：</p>
-<section><eqn> S_n[f(x)]=\frac{1}{\pi}\int_{-\pi}^{\pi}f(x+u)\frac{\sin\frac{2n+1}{2}u}{2\sin\frac{u}{2}}\,\mathrm{d}u </eqn></section><section><eqn> =\frac{1}{\pi}\int_0^{\pi}[f(x+u)+f(x-u)]\frac{\sin\frac{2n+1}{2}u}{2\sin\frac{u}{2}}\,\mathrm{d}u. </eqn></section><p>又因为</p>
-<section><eqn> \frac{2}{\pi}\int_0^{\pi}\frac{\sin\frac{2n+1}{2}u}{2\sin\frac{u}{2}}\,\mathrm{d}u=\frac{2}{\pi}\int_0^{\pi}\left(\frac{1}{2}+\sum_{k=1}^{n}\cos ku\right)\mathrm{d}u=1, </eqn></section><p>所以</p>
-<section><eqn> S_n[f(x)]-s=\frac{1}{\pi}\int_0^{\pi}[f(x+u)+f(x-u)-2s]\frac{\sin\frac{2n+1}{2}u}{2\sin\frac{u}{2}}\,\mathrm{d}u. </eqn></section><p><strong>黎曼引理</strong>　设函数 <eq> \psi(u) </eq> 在区间 <eq> [a,b] </eq> 上可积和绝对可积，那么以下的极限式成立</p>
-<section><eqn> \lim_{p\to+\infty}\int_a^b\psi(u)\sin pu\,\mathrm{d}u=0,\qquad
-\lim_{p\to+\infty}\int_a^b\psi(u)\cos pu\,\mathrm{d}u=0. </eqn></section><p><strong>证明</strong>　<eq> 1^\circ </eq> 先设 <eq> \psi(u) </eq> 在 <eq> [a,b] </eq> 上有界可积。注意到对任意区间 <eq> [a,b] </eq>，有</p>
-<section><eqn> \left|\int_a^b\sin pu\,\mathrm{d}u\right|=\left|\frac{-\cos pb+\cos pa}{p}\right|\le\frac{2}{p}. </eqn></section><p>现在把区间 <eq> [a,b] </eq> 分为小区间：<eq> a=u_0&lt;u_1&lt;\cdots&lt;u_n=b </eq>，<eq> \Delta u_i=u_i-u_{i-1} </eq>，<eq> M_i,m_i </eq> 分别是 <eq> \psi(u) </eq> 在 <eq> [u_{i-1},u_i] </eq> 上的上、下确界，<eq> \omega_i=M_i-m_i </eq>，就有</p>
-<section><eqn> \begin{aligned}
-\left|\int_a^b\psi(u)\sin pu\,\mathrm{d}u\right|
-&amp;=\left|\sum_{i=1}^{n}\int_{u_{i-1}}^{u_i}\psi(u)\sin pu\,\mathrm{d}u\right|\\
-&amp;=\left|\sum_{i=1}^{n}\int_{u_{i-1}}^{u_i}[\psi(u)-m_i]\sin pu\,\mathrm{d}u+\sum_{i=1}^{n}\int_{u_{i-1}}^{u_i}m_i\sin pu\,\mathrm{d}u\right|\\
-&amp;\le\sum_{i=1}^{n}\int_{u_{i-1}}^{u_i}|\psi(u)-m_i|\,\mathrm{d}u+\sum_{i=1}^{n}|m_i|\left|\int_{u_{i-1}}^{u_i}\sin pu\,\mathrm{d}u\right|\\
-&amp;\le\sum_{i=1}^{n}\omega_i\Delta u_i+\frac{2}{p}\sum_{i=1}^{n}|m_i|,
-\end{aligned} </eqn></section><p>由于 <eq> \psi(u) </eq> 可积，对于任意正数 <eq> \varepsilon </eq>，存在划分，使</p>
-<section><eqn> \sum_{i=1}^{n}\omega_i\Delta u_i&lt;\frac{\varepsilon}{2}, </eqn></section><p>这时 <eq> \sum\limits_{i=1}^{n}|m_i| </eq> 已定，再取 <eq> p </eq> 充分大 <eq> p\ge p_0 </eq>，可使</p>
-<section><eqn> \frac{2}{p}\sum_{i=1}^{n}|m_i|&lt;\frac{\varepsilon}{2}, </eqn></section><p>因此，只要 <eq> p\ge p_0 </eq>，就有</p>
-<section><eqn> \left|\int_a^b\psi(u)\sin pu\,\mathrm{d}u\right|&lt;\varepsilon, </eqn></section><p>此即</p>
-<section><eqn> \lim_{p\to+\infty}\int_a^b\psi(u)\sin pu\,\mathrm{d}u=0. </eqn></section><p><eq> 2^\circ </eq> 设 <eq> \psi(u) </eq> 是无界且绝对可积的，不妨设只有 <eq> b </eq> 点是奇点。因为 <eq> |\psi(u)| </eq> 可积，所以对 <eq> \varepsilon&gt;0 </eq>，存在 <eq> \eta&gt;0 </eq>，使</p>
-<section><eqn> \int_{b-\eta}^{b}|\psi(u)|\,\mathrm{d}u&lt;\varepsilon, </eqn></section><p>从而</p>
-<section><eqn> \left|\int_a^b\psi(u)\sin pu\,\mathrm{d}u\right|\le\left|\int_a^{b-\eta}\psi(u)\sin pu\,\mathrm{d}u\right|+\left|\int_{b-\eta}^{b}\psi(u)\sin pu\,\mathrm{d}u\right|, </eqn></section><p>右边的第一项根据 <eq> 1^\circ </eq>，当 <eq> p </eq> 充分大，可使它小于 <eq> \varepsilon </eq>；而后一积分的绝对值小于 <eq> \int_{b-\eta}^{b}|\psi(u)|\,\mathrm{d}u&lt;\varepsilon </eq>，所以当 <eq> p </eq> 充分大时</p>
-<section><eqn> \left|\int_a^b\psi(u)\sin pu\,\mathrm{d}u\right|&lt;2\varepsilon, </eqn></section><p>即</p>
-<section><eqn> \lim_{p\to+\infty}\int_a^b\psi(u)\sin pu\,\mathrm{d}u=0. </eqn></section><p>同理可证</p>
-<section><eqn> \lim_{p\to+\infty}\int_a^b\psi(u)\cos pu\,\mathrm{d}u=0. </eqn></section><p><strong>局部性定理</strong>　函数 <eq> f(x) </eq> 的傅里叶级数在 <eq> x </eq> 点的收敛和发散情况，只和 <eq> f(x) </eq> 在这一点 <eq> x </eq> 的充分邻近区域的值有关。</p>
-<p><strong>证明</strong>　将 <eq> S_n[f(x)] </eq> 的积分分成两部分</p>
-<section><eqn> \frac{1}{\pi}\int_0^{\pi}[f(x+u)+f(x-u)]\frac{\sin\frac{2n+1}{2}u}{2\sin\frac{u}{2}}\,\mathrm{d}u=\frac{1}{\pi}\left[\int_0^{\delta}+\int_{\delta}^{\pi}\right], </eqn></section><p>这里 <eq> 0&lt;\delta&lt;\pi </eq>。把第二个积分写为</p>
-<section><eqn> \frac{1}{\pi}\int_{\delta}^{\pi}\frac{f(x+u)+f(x-u)}{2\sin\frac{u}{2}}\cdot\sin\left(n+\frac{1}{2}\right)u\,\mathrm{d}u, </eqn></section><p>积分号下的分式函数是可积和绝对可积的函数 <eq> f(x+u)+f(x-u) </eq> 同有界连续函数 <eq> \dfrac{1}{2\sin\frac{u}{2}} </eq> 的乘积，因此也是可积和绝对可积的。由黎曼引理推知，当 <eq> n\to\infty </eq> 时，这一积分趋于零，所以 <eq> S_n[f(x)] </eq> 的收敛问题就完全决定于积分</p>
-<section><eqn> \frac{1}{\pi}\int_0^{\delta}[f(x+u)+f(x-u)]\frac{\sin\frac{2n+1}{2}u}{2\sin\frac{u}{2}}\,\mathrm{d}u </eqn></section><p>当 <eq> n\to\infty </eq> 的极限情况。但在这积分中只涉及函数 <eq> f(x) </eq> 在区间 <eq> [x-\delta,x+\delta] </eq> 内的值，又 <eq> \delta </eq> 是任意正数，这就证明了结论。</p>
-<p><strong>迪尼定理（迪尼判别法）</strong>　设能取到适当的 <eq> s </eq>，使由函数 <eq> f(x) </eq> 以及 <eq> x </eq> 点所作出的 <eq> \varphi(u)=f(x+u)+f(x-u)-2s </eq> 满足条件：对某正数 <eq> h </eq>，使在 <eq> [0,h] </eq> 上，<eq> \dfrac{\varphi(u)}{u} </eq> 为可积和绝对可积，那么 <eq> f(x) </eq> 的傅里叶级数在 <eq> x </eq> 点收敛于 <eq> s </eq>。</p>
-<p><strong>证明</strong>　因为 <eq> f </eq> 可积和绝对可积，所以</p>
-<section><eqn> \frac{\varphi(u)}{u}=\frac{f(x+u)+f(x-u)-2s}{u} </eqn></section><p>在 <eq> [h,\pi] </eq> 上可积和绝对可积，又由假定 <eq> \dfrac{\varphi(u)}{u} </eq> 在 <eq> [0,h] </eq> 上也是如此。由黎曼引理知道</p>
-<section><eqn> \lim_{n\to+\infty}\frac{1}{\pi}\int_0^{\pi}\frac{\varphi(u)}{u}\sin\frac{2n+1}{2}u\,\mathrm{d}u=0, </eqn></section><p>这表示</p>
-<section><eqn> \lim_{n\to+\infty}S_n[f(x)]=s. </eqn></section><p>通常遇到的函数中，在点 <eq> x </eq> 连续或是有第一类间断的情形是常见的，这时 <eq> f(x+0) </eq> 和 <eq> f(x-0) </eq> 存在，以后只讨论这种函数的收敛性问题，而常假设</p>
-<section><eqn> s=\frac{f(x+0)+f(x-0)}{2} </eqn></section><p>来进行讨论。特别当 <eq> f(x) </eq> 在点 <eq> x </eq> 连续时，取 <eq> s=f(x) </eq>。利用迪尼定理可以得到一些收敛的充分条件。</p>
-<p>对于上面所说的点 <eq> x </eq>，在取了这样的 <eq> s </eq> 以后，可写出</p>
-<section><eqn> \frac{\varphi(u)}{u}=\frac{f(x+u)+f(x-u)-f(x+0)-f(x-0)}{u}=\frac{f(x+u)-f(x+0)}{u}+\frac{f(x-u)-f(x-0)}{u}, </eqn></section><p>显然，如果 <eq> \dfrac{f(x+u)-f(x+0)}{u} </eq> 和 <eq> \dfrac{f(x-u)-f(x-0)}{u} </eq> 在 <eq> [0,h] </eq> 上是可积和绝对可积的，<eq> \dfrac{\varphi(u)}{u} </eq> 就能满足迪尼定理的条件，从而 <eq> f(x) </eq> 的傅里叶级数在 <eq> x </eq> 点收敛于 <eq> \dfrac{f(x+0)+f(x-0)}{2} </eq>。</p>
-<p><strong>利普希茨（Lipschitz）判别法（迪尼判别法的一个推论）</strong>　如果函数 <eq> f(x) </eq> 在 <eq> x </eq> 点连续，并且对于充分小的正数 <eq> u </eq>，在 <eq> x </eq> 点的利普希茨条件</p>
-<section><eqn> |f(x\pm u)-f(x)|&lt;Lu^{\alpha}\quad(0&lt;u\le h) </eqn></section><p>成立，其中 <eq> L,\alpha </eq> 皆是正数，且 <eq> \alpha\le 1 </eq>，那么 <eq> f(x) </eq> 的傅里叶级数在 <eq> x </eq> 点收敛于 <eq> f(x) </eq>。更一般地，如果对于充分小的 <eq> u </eq> 成立，即</p>
-<section><eqn> |f(x\pm u)-f(x\pm 0)|&lt;Lu^{\alpha}, </eqn></section><p><eq> L,\alpha </eq> 同前，那么 <eq> f(x) </eq> 的傅里叶级数在 <eq> x </eq> 点收敛于</p>
-<section><eqn> \frac{f(x+0)+f(x-0)}{2}. </eqn></section><p><strong>证明</strong>　设 <eq> \alpha=1 </eq>，<eq> \dfrac{f(x\pm u)-f(x\pm 0)}{u} </eq> 在 <eq> [0,h] </eq> 上有界可积，所以适合迪尼定理的条件。</p>
-<p>设 <eq> \alpha&lt;1 </eq>，<eq> \left|\dfrac{f(x\pm u)-f(x\pm 0)}{u}\right|\le\dfrac{L}{u^{1-\alpha}} </eq>。因为 <eq> 1-\alpha&lt;1 </eq>，所以 <eq> \dfrac{f(x\pm u)-f(x\pm 0)}{u} </eq> 在 <eq> [0,h] </eq> 上可积和绝对可积，也适合迪尼定理的条件，从而结论成立。</p>
-<p>在本节中，我们将不加证明地介绍傅里叶级数的几个重要性质。</p>
-<p><strong>1. 一致收敛性</strong>　（1）设周期为 <eq> 2\pi </eq> 的可积和绝对可积函数 <eq> f(x) </eq> 在比 <eq> [a,b] </eq> 更宽的区间 <eq> [a-\delta,b+\delta] </eq>（其中 <eq> \delta&gt;0 </eq>）上有有界导数 <eq> f&#x27;(x) </eq>，那么 <eq> f(x) </eq> 的傅里叶级数在区间 <eq> [a,b] </eq> 上一致收敛于 <eq> f(x) </eq>。</p>
-<p>（2）设周期为 <eq> 2\pi </eq> 的可积和绝对可积函数 <eq> f(x) </eq> 在比 <eq> [a,b] </eq> 更宽的区间 <eq> [a-\delta,b+\delta] </eq>（其中 <eq> \delta&gt;0 </eq>）上连续且为分段单调函数，那么 <eq> f(x) </eq> 的傅里叶级数在区间 <eq> [a,b] </eq> 上一致收敛于 <eq> f(x) </eq>。</p>
-<p><strong>2. 傅里叶级数的逐项求积和逐项求导</strong>　设 <eq> f(x) </eq> 是 <eq> [-\pi,\pi] </eq> 上的分段连续函数，它的傅里叶级数是</p>
-<section><eqn> f(x)\sim\frac{a_0}{2}+\sum_{n=1}^{\infty}a_n\cos nx+b_n\sin nx. </eqn></section><p>我们并不假定右端级数的和是 <eq> f(x) </eq>，甚至也不假定它收敛，然而它却可以逐项积分，设 <eq> c </eq> 和 <eq> x </eq> 是 <eq> [-\pi,\pi] </eq> 上任意两点，则有</p>
-<section><eqn> \int_c^x f(t)\,\mathrm{d}t=\frac{a_0}{2}(x-c)+\sum_{n=1}^{\infty}\int_c^x(a_n\cos nt+b_n\sin nt)\,\mathrm{d}t. </eqn></section><p>要留意的是，一般而言傅里叶级数不能逐项求导。</p>
-<p><strong>3. 最佳平方平均逼近</strong>　设 <eq> T_n(x) </eq> 是任意一个 <eq> n </eq> 次三角多项式</p>
-<section><eqn> T_n(x)=\frac{A_0}{2}+\sum_{k=1}^{n}A_k\cos kx+B_k\sin kx, </eqn></section><p>其中 <eq> A_0,A_k,B_k\ (k=1,2,\cdots) </eq> 都是常数。又设 <eq> f(x) </eq> 是 <eq> [-\pi,\pi] </eq> 上可积和平方可积函数，称</p>
-<section><eqn> \delta^2(f,T_n)=\frac{1}{2\pi}\int_{-\pi}^{\pi}(f(x)-T_n(x))^2\,\mathrm{d}x </eqn></section><p>是用三角多项式 <eq> T_n(x) </eq> 在平方平均意义下逼近 <eq> f(x) </eq> 的偏差。我们问：选择怎样的三角多项式能够使这一偏差最小。</p>
-<p>设 <eq> f(x) </eq> 的傅里叶级数是</p>
-<section><eqn> f(x)\sim\frac{a_0}{2}+\sum_{n=1}^{\infty}a_n\cos nx+b_n\sin nx, </eqn></section><p>我们并不假定右端的级数是否收敛以及是否收敛于 <eq> f(x) </eq>，但它的 <eq> n </eq> 次部分和</p>
-<section><eqn> S_n(x)=\frac{a_0}{2}+\sum_{k=1}^{n}a_k\cos kx+b_k\sin kx </eqn></section><p>是 <eq> f(x) </eq> 的最佳平方平均逼近，亦即对任何 <eq> n </eq> 次三角多项式 <eq> T_n(x) </eq>，都有</p>
-<section><eqn> \delta^2(f,S_n)\le\delta^2(f,T_n). </eqn></section><h3 id="例题">例题</h3>
-<p><strong>例 1</strong>　在 <eq> [-\pi,\pi] </eq> 上展开函数 <eq> f(x)=x </eq> 为傅里叶级数。</p>
-<p><strong>解</strong>　在 <eq> [-\pi,\pi] </eq> 上，<eq> x </eq> 是奇函数，所以 <eq> a_k=0 </eq>；</p>
-<section><eqn> \begin{aligned}
-b_k&amp;=\frac{2}{\pi}\int_0^{\pi}x\sin kx\,\mathrm{d}x=\frac{2}{\pi}\left[-\frac{x\cos kx}{k}\Big|_0^{\pi}+\frac{1}{k}\int_0^{\pi}\cos kx\,\mathrm{d}x\right]\\
-&amp;=\frac{(-1)^{k-1}\cdot 2}{k},
-\end{aligned} </eqn></section><p>于是</p>
-<section><eqn> f(x)\sim 2\left(\sin x-\frac{\sin 2x}{2}+\frac{\sin 3x}{3}-\cdots+(-1)^{k-1}\frac{\sin kx}{k}+\cdots\right). </eqn></section><p>右边级数在 <eq> [-\pi,\pi] </eq> 上的收敛情况根据收敛判别法知</p>
-<section><eqn> f(x)\sim 2\sum_{k=1}^{\infty}\frac{(-1)^{k-1}}{k}\sin kx=
-\begin{cases}
-x, &amp; -\pi&lt;x&lt;\pi,\\
-0, &amp; x=\pm\pi,
-\end{cases} </eqn></section><p>而在其他区间上，例如在 <eq> [\pi,3\pi] </eq> 上为</p>
-<section><eqn> 2\sum_{k=1}^{\infty}\frac{(-1)^{k-1}}{k}\sin kx=
-\begin{cases}
-x-2\pi, &amp; \pi&lt;x&lt;3\pi,\\
-0, &amp; x=\pi,3\pi,
-\end{cases} </eqn></section><p>其傅里叶级数的图形如图 12-1 所示。</p>
-<p><strong>例 2</strong>　在 <eq> [-\pi,\pi] </eq> 上展开函数</p>
-<section><eqn> f(x)=\begin{cases}
-c_1, &amp; -\pi&lt;x&lt;0,\\
-c_2, &amp; 0&lt;x&lt;\pi
-\end{cases} </eqn></section><p>为傅里叶级数。</p>
-<p><strong>解</strong></p>
-<section><eqn> a_0=\frac{1}{\pi}\int_{-\pi}^{\pi}f(x)\,\mathrm{d}x=\frac{1}{\pi}\left(\int_{-\pi}^0 c_1\,\mathrm{d}x+\int_0^{\pi}c_2\,\mathrm{d}x\right)=c_1+c_2, </eqn></section><section><eqn> a_k=\frac{1}{\pi}\left(\int_{-\pi}^0 c_1\cos kx\,\mathrm{d}x+\int_0^{\pi}c_2\cos kx\,\mathrm{d}x\right)=0, </eqn></section><section><eqn> \begin{aligned}
-b_k&amp;=\frac{1}{\pi}\left(\int_{-\pi}^0 c_1\sin kx\,\mathrm{d}x+\int_0^{\pi}c_2\sin kx\,\mathrm{d}x\right)\\
-&amp;=\frac{(-1)^k-1}{\pi k}(c_1-c_2)=
-\begin{cases}
-0, &amp; k\text{ 为偶数},\\
-\dfrac{2(c_2-c_1)}{\pi k}, &amp; k\text{ 为奇数},
-\end{cases}
-\end{aligned} </eqn></section><p>所以</p>
-<section><eqn> \begin{aligned}
-f(x)&amp;\sim\frac{c_1+c_2}{2}+\frac{2(c_2-c_1)}{\pi}\left[\sin x+\frac{\sin 3x}{3}+\cdots+\frac{\sin(2k+1)x}{2k+1}+\cdots\right]\\
-&amp;=\begin{cases}
-c_1, &amp; -\pi&lt;x&lt;0,\\
-c_2, &amp; 0&lt;x&lt;\pi,\\
-\dfrac{c_1+c_2}{2}, &amp; x=0,\pm\pi.
-\end{cases}
-\end{aligned} </eqn></section><p><strong>例 3</strong>　在 <eq> [0,2\pi] </eq> 上展开 <eq> f(x)=x </eq> 为傅里叶级数。</p>
-<p><strong>解</strong></p>
-<section><eqn> a_0=\frac{1}{\pi}\int_0^{2\pi}x\,\mathrm{d}x=2\pi, </eqn></section><section><eqn> a_k=\frac{1}{\pi}\int_0^{2\pi}x\cos kx\,\mathrm{d}x=\frac{1}{k\pi}x\sin kx\Big|_0^{2\pi}-\frac{1}{k\pi}\int_0^{2\pi}\sin kx\,\mathrm{d}x=0, </eqn></section><section><eqn> b_k=\frac{1}{\pi}\int_0^{2\pi}x\sin kx\,\mathrm{d}x=-\frac{2}{k}, </eqn></section><section><eqn> \begin{aligned}
-f(x)&amp;\sim\pi-2\left(\sin x+\frac{\sin 2x}{2}+\cdots+\frac{\sin kx}{k}+\cdots\right)\\
-&amp;=\begin{cases}
-x, &amp; 0&lt;x&lt;2\pi,\\
-\pi, &amp; x=0,2\pi,
-\end{cases}
-\end{aligned} </eqn></section><p>从此得到</p>
-<section><eqn> \frac{\pi-x}{2}=\sin x+\frac{\sin 2x}{2}+\cdots+\frac{\sin kx}{k}+\cdots\quad(0&lt;x&lt;2\pi). </eqn></section><p>其傅里叶级数的图形如图 12-2 所示。</p>
-<p><strong>例 4</strong>　将 <eq> f(x)=x </eq> 在 <eq> [0,\pi] </eq> 上展开为余弦级数。</p>
-<p><strong>解</strong>　这一函数只在 <eq> [0,\pi] </eq> 上有定义，因此需要把它延拓为整个实轴上有定义的周期函数，再根据题意，还必须把它延拓为偶函数。图 12-3 是根据上述要求画出的延拓后的函数图形。</p>
-<section><eqn> a_0=\frac{2}{\pi}\int_0^{\pi}x\,\mathrm{d}x=\pi, </eqn></section><section><eqn> \begin{aligned}
-a_k&amp;=\frac{2}{\pi}\int_0^{\pi}x\cos kx\,\mathrm{d}x\\
-&amp;=\frac{2}{k^2\pi}\left[(-1)^k-1\right]=
-\begin{cases}
-0, &amp; k\text{ 为偶数},\\
--\dfrac{4}{\pi k^2}, &amp; k\text{ 为奇数},
-\end{cases}
-\end{aligned} </eqn></section><section><eqn> b_k=0\quad(\text{因为延拓后的函数为偶函数}), </eqn></section><p>故有</p>
-<section><eqn> x=\frac{\pi}{2}-\frac{4}{\pi}\left(\cos x+\frac{\cos 3x}{3^2}+\cdots+\frac{\cos(2k-1)x}{(2k-1)^2}+\cdots\right)\quad(0\le x\le\pi), </eqn></section><p>在 <eq> [-\pi,0] </eq> 上，右边的级数之和为 <eq> -x </eq>。</p>
-<p><strong>例 5</strong>　将以下函数展开为正弦级数</p>
-<section><eqn> f(x)=\begin{cases}
-\sin\dfrac{\pi x}{l}, &amp; 0&lt;x&lt;\dfrac{l}{2},\\[2mm]
-0, &amp; \dfrac{l}{2}&lt;x&lt;l.
-\end{cases} </eqn></section><p><strong>解</strong>　与例 4 相仿，必须先将 <eq> f(x) </eq> 作奇函数延拓，延拓后得</p>
-<section><eqn> a_k=0\quad(k=0,1,2,\cdots), </eqn></section><section><eqn> b_1=\frac{2}{l}\int_0^{l/2}\sin^2\frac{\pi x}{l}\,\mathrm{d}x=\frac{2}{\pi}\int_0^{\pi/2}\sin^2 t\,\mathrm{d}t=\frac{1}{2}, </eqn></section><section><eqn> \begin{aligned}
-b_k&amp;=\frac{2}{l}\int_0^{l/2}\sin\frac{\pi x}{l}\sin\frac{k\pi x}{l}\,\mathrm{d}x\\
-&amp;=\begin{cases}
-0, &amp; k&gt;1,\ k\text{ 为奇数},\\
--\dfrac{(-1)^{\frac{k}{2}}2k}{\pi(k^2-1)}, &amp; k\text{ 为偶数},
-\end{cases}
-\end{aligned} </eqn></section><section><eqn> \begin{aligned}
-f(x)&amp;\sim\frac{1}{2}\sin\frac{\pi x}{l}-\frac{4}{\pi}\sum_{n=1}^{\infty}\frac{(-1)^n n}{4n^2-1}\sin\frac{2n\pi x}{l}\\
-&amp;=\begin{cases}
-\sin\dfrac{\pi x}{l}, &amp; 0&lt;x&lt;\dfrac{l}{2},\\[2mm]
-0, &amp; \dfrac{l}{2}&lt;x&lt;l,\\[2mm]
-\dfrac{1}{2}, &amp; x=\dfrac{l}{2},\\[2mm]
-0, &amp; x=0,l.
-\end{cases}
-\end{aligned} </eqn></section><p>其傅里叶级数的图形如图 12-4 所示。</p>
-<h2 id="§2-傅里叶变换">§2 傅里叶变换</h2>
+<p>形如 <eq> \int_a^{+\infty} f(x,y)\,\mathrm{d}x </eq> 的积分，称为含参变量 <eq> y </eq> 的反常积分，在数理方程和概率论中经常出现这种形式的积分。</p>
+<p>和含参变量常义积分的情形一样，往往需要讨论这类积分的性质，如连续性、可微性等。但是这些性质的建立比含参变量的常义积分情形要复杂些。我们首先来定义积分的一致收敛性，它和函数项级数的一致收敛性的意义是相当的。设 <eq> f(x,y) </eq> 在 <eq> a\le x&lt;+\infty </eq>，<eq> c\le y\le d </eq> 上有定义，并且对每一个 <eq> y\in[c,d] </eq>，无穷限积分 <eq> \int_a^{+\infty} f(x,y)\,\mathrm{d}x </eq> 存在，也就是对任意给定的 <eq> \varepsilon&gt;0 </eq>，总存在 <eq> A_0(\varepsilon,y)&gt;a </eq>，使得当 <eq> A&#x27;,A\ge A_0 </eq> 时，成立</p>
+<section><eqn> \left|\int_A^{A&#x27;} f(x,y)\,\mathrm{d}x\right|&lt;\varepsilon \quad \text{或}\quad \left|\int_A^{+\infty} f(x,y)\,\mathrm{d}x\right|&lt;\varepsilon, </eqn></section><p>注意，这里的 <eq> A_0(\varepsilon,y) </eq> 不仅与 <eq> \varepsilon </eq> 有关而且与 <eq> y </eq> 有关。如果存在与 <eq> y\in[c,d] </eq> 无关的 <eq> A </eq>，就获得一致收敛的定义如下：</p>
+<p><strong>定义 1</strong>　若对任意给定的 <eq> \varepsilon&gt;0 </eq>，存在 <eq> A_0(\varepsilon)&gt;a </eq>（此 <eq> A(\varepsilon) </eq> 仅与 <eq> \varepsilon </eq> 有关），当 <eq> A&#x27; </eq>，<eq> A\ge A_0 </eq> 时，对一切 <eq> y\in[c,d] </eq>，成立</p>
+<section><eqn> \left|\int_A^{A&#x27;} f(x,y)\,\mathrm{d}x\right|&lt;\varepsilon \quad \text{或}\quad \left|\int_A^{+\infty} f(x,y)\,\mathrm{d}x\right|&lt;\varepsilon, </eqn></section><p>就称 <eq> \int_a^{+\infty} f(x,y)\,\mathrm{d}x </eq> 关于 <eq> y\in[c,d] </eq> 为一致收敛。</p>
+<p>这里的区间 <eq> [c,d] </eq> 可以换为其他区间，如 <eq> [c,d) </eq>，<eq> (c,d) </eq>，<eq> [c,+\infty) </eq> 等。对于无界函数的积分，也有类似的定义。</p>
+<p><strong>定义 2</strong>　设 <eq> \int_a^b f(x,y)\,\mathrm{d}x </eq> 对于 <eq> [c,d] </eq> 上的每一个 <eq> y </eq> 值，有一个奇点 <eq> x=b </eq>，又设对每一个 <eq> y </eq>，这个有奇点的反常积分存在，如果对于任何 <eq> \varepsilon&gt;0 </eq>，存在与 <eq> [c,d] </eq> 上的 <eq> y </eq> 无关的 <eq> \delta_0(\varepsilon) </eq>，使当 <eq> 0&lt;\eta,\eta&#x27;&lt;\delta_0(\varepsilon) </eq> 时</p>
+<section><eqn> \left|\int_{b-\eta}^{b-\eta&#x27;} f(x,y)\,\mathrm{d}x\right|&lt;\varepsilon \quad \text{或}\quad \left|\int_{b-\eta}^{b} f(x,y)\,\mathrm{d}x\right|&lt;\varepsilon </eqn></section><p>成立，就称 <eq> \int_a^b f(x,y)\,\mathrm{d}x </eq> 关于 <eq> y </eq> 在 <eq> [c,d] </eq> 上一致收敛。</p>
+<h2 id="二、一致收敛积分的判别法">二、一致收敛积分的判别法</h2>
 <h3 id="定义与定理-2">定义与定理</h3>
-<p><strong>定义</strong>　称</p>
-<section><eqn> \int_{-\infty}^{+\infty}f(x)\mathrm{e}^{-\mathrm{i}\omega x}\,\mathrm{d}x </eqn></section><p>是 <eq> f(x) </eq> 的傅里叶变换，并把它记为 <eq> F(f) </eq> 或 <eq> \hat f(\omega) </eq>。即</p>
-<section><eqn> F(f)=\hat f(\omega)=\int_{-\infty}^{+\infty}f(x)\mathrm{e}^{-\mathrm{i}\omega x}\,\mathrm{d}x. </eqn></section><p>由 <eq> f(x) </eq> 的绝对可积性以及 <eq> |\mathrm{e}^{-\mathrm{i}\omega x}|=1 </eq>，可以证明（见习题 1,2）：</p>
-<p>（1）<eq> \hat f(\omega) </eq> 是 <eq> \omega\in(-\infty,+\infty) </eq> 内的连续函数；</p>
-<p>（2）黎曼引理：<eq> \lim\limits_{\omega\to\infty}\hat f(\omega)=0 </eq>。</p>
-<p>并称</p>
-<section><eqn> f(x)=\frac{1}{2\pi}\int_{-\infty}^{+\infty}\hat f(\omega)\mathrm{e}^{\mathrm{i}\omega x}\,\mathrm{d}\omega </eqn></section><p>是 <eq> \hat f(\omega) </eq> 的傅里叶逆变换，又称</p>
-<section><eqn> f(x)=\frac{1}{2\pi}\int_{-\infty}^{+\infty}\left[\int_{-\infty}^{+\infty}f(x)\mathrm{e}^{-\mathrm{i}\omega x}\,\mathrm{d}x\right]\mathrm{e}^{\mathrm{i}\omega x}\,\mathrm{d}x </eqn></section><p>是 <eq> f(x) </eq> 的傅里叶积分公式。</p>
-<p><strong>傅里叶积分的三角形式</strong></p>
+<p>现在只对无穷限的积分 <eq> \int_a^{+\infty} f(x,y)\,\mathrm{d}x </eq> 来讲述一个最常用的判别法，对于其他类型的含参变量反常积分 <eq> \int_{-\infty}^b f(x,y)\,\mathrm{d}x </eq> 和无界函数的积分可以类似地叙述，这里就不一一说明。</p>
+<p>以下常假定积分 <eq> \int_a^{+\infty} f(x,y)\,\mathrm{d}x </eq> 已经收敛。</p>
+<p><strong>魏尔斯特拉斯判别法</strong>　设有函数 <eq> F(x) </eq>，使</p>
+<section><eqn> |f(x,y)|\le F(x),\quad a\le x&lt;+\infty,\quad c\le y\le d, </eqn></section><p>如果积分</p>
+<section><eqn> \int_a^{+\infty} F(x)\,\mathrm{d}x </eqn></section><p>收敛，那么 <eq> \int_a^{+\infty} f(x,y)\,\mathrm{d}x </eq> 关于 <eq> y </eq> 在 <eq> [c,d] </eq> 上一致收敛。</p>
+<p><strong>证明</strong>　由一致收敛性定义和不等式</p>
+<section><eqn> \left|\int_A^{A&#x27;} f(x,y)\,\mathrm{d}x\right|\le\int_A^{A&#x27;}|f(x,y)|\,\mathrm{d}x\le\left|\int_A^{A&#x27;} F(x)\,\mathrm{d}x\right| </eqn></section><p>就可推出结论。因为这时对 <eq> \varepsilon&gt;0 </eq>，有 <eq> A_0 </eq>，使当 <eq> A&#x27;,A\ge A_0 </eq> 时</p>
+<section><eqn> \left|\int_A^{A&#x27;} F(x)\,\mathrm{d}x\right|&lt;\varepsilon </eqn></section><p>成立。</p>
+<h3 id="例题">例题</h3>
+<p><strong>例 1</strong>　<eq> \int_0^{+\infty} e^{-\alpha x}\sin x\,\mathrm{d}x </eq> 在 <eq> \alpha\in[\alpha_0,+\infty) </eq>（<eq> \alpha_0&gt;0 </eq>）内是一致收敛的。</p>
+<p><strong>解</strong>　这是因为当 <eq> \alpha\in[\alpha_0,+\infty) </eq> 时</p>
+<section><eqn> \left|e^{-\alpha x}\sin x\right|\le e^{-\alpha_0 x}, </eqn></section><p>而 <eq> \int_0^{+\infty} e^{-\alpha_0 x}\,\mathrm{d}x </eq> 是收敛的，由魏尔斯特拉斯判别法得 <eq> \int_0^{+\infty} e^{-\alpha x}\sin x\,\mathrm{d}x </eq> 在 <eq> \alpha\in[\alpha_0,+\infty) </eq> 内一致收敛。</p>
+<h2 id="三、一致收敛积分的性质">三、一致收敛积分的性质</h2>
+<h3 id="定义与定理-3">定义与定理</h3>
+<p>这一节只对无穷限积分来讨论，对于无界函数的积分有类似的结论，就不一一叙述。还应该注意到，这些定理的条件和结论是和函数项级数中所讨论的完全一样。</p>
+<p><strong>1. 连续性定理</strong></p>
+<p>设 <eq> f(x,y) </eq> 在 <eq> [a,+\infty;c,d] </eq> 上连续，<eq> \int_a^{+\infty} f(x,y)\,\mathrm{d}x </eq> 关于 <eq> y </eq> 在 <eq> [c,d] </eq> 上一致收敛，那么 <eq> I(y)=\int_a^{+\infty} f(x,y)\,\mathrm{d}x </eq> 是 <eq> y </eq> 在 <eq> [c,d] </eq> 上的连续函数。</p>
+<p><strong>证明</strong>　因为 <eq> \int_a^{+\infty} f(x,y)\,\mathrm{d}x </eq> 在 <eq> [c,d] </eq> 上一致收敛，所以对于任意给定的 <eq> \varepsilon&gt;0 </eq>，常存在 <eq> A_0(\varepsilon) </eq>，使当 <eq> A\ge A_0 </eq> 时</p>
+<section><eqn> \left|\int_A^{+\infty} f(x,y)\,\mathrm{d}x\right|&lt;\varepsilon </eqn></section><p>对 <eq> [c,d] </eq> 上一切 <eq> y </eq> 成立，因此当 <eq> y+\Delta y </eq> 在 <eq> [c,d] </eq> 上时，也对一切 <eq> \Delta y </eq> 成立</p>
+<section><eqn> \left|\int_A^{+\infty} f(x,y+\Delta y)\,\mathrm{d}x\right|&lt;\varepsilon, </eqn></section><p>又 <eq> f(x,y) </eq> 在 <eq> [a,A;c,d] </eq> 上连续，所以 <eq> \int_a^A f(x,y)\,\mathrm{d}x </eq> 是 <eq> y </eq> 在 <eq> [c,d] </eq> 上的连续函数，对 <eq> \varepsilon&gt;0 </eq>，存在 <eq> \delta&gt;0 </eq>，使当 <eq> |\Delta y|&lt;\delta </eq> 时</p>
+<section><eqn> \left|\int_a^A f(x,y+\Delta y)\,\mathrm{d}x-\int_a^A f(x,y)\,\mathrm{d}x\right|&lt;\varepsilon, </eqn></section><p>因此，当 <eq> |\Delta y|&lt;\delta </eq> 时，有</p>
 <section><eqn> \begin{aligned}
-f(x)&amp;=\frac{1}{2\pi}\int_{-\infty}^{+\infty}\left[\int_{-\infty}^{+\infty}f(\tau)\mathrm{e}^{-\mathrm{i}\omega\tau}\,\mathrm{d}\tau\right]\mathrm{e}^{\mathrm{i}\omega x}\,\mathrm{d}\omega\\
-&amp;=\frac{1}{2\pi}\int_{-\infty}^{+\infty}\left[\int_{-\infty}^{+\infty}f(\tau)\mathrm{e}^{\mathrm{i}\omega(x-\tau)}\,\mathrm{d}\tau\right]\mathrm{d}\omega\\
-&amp;=\frac{1}{2\pi}\int_{-\infty}^{+\infty}\left[\int_{-\infty}^{+\infty}f(\tau)\cos\omega(x-\tau)\,\mathrm{d}\tau+\mathrm{i}\int_{-\infty}^{+\infty}f(\tau)\sin\omega(x-\tau)\,\mathrm{d}\tau\right]\mathrm{d}\omega,
-\end{aligned} </eqn></section><p>记</p>
-<section><eqn> G(\omega)=\int_{-\infty}^{+\infty}f(\tau)\sin\omega(x-\tau)\,\mathrm{d}\tau, </eqn></section><p>它是一个奇函数，因此 <eq> \int_{-\infty}^{+\infty}G(\omega)\,\mathrm{d}\omega=0 </eq>，于是</p>
-<section><eqn> f(x)=\frac{1}{2\pi}\int_{-\infty}^{+\infty}\left[\int_{-\infty}^{+\infty}f(\tau)\cos\omega(x-\tau)\,\mathrm{d}\tau\right]\mathrm{d}\omega, </eqn></section><p>这就是傅里叶积分的三角形式。或者，由于 <eq> \int_{-\infty}^{+\infty}f(\tau)\cos\omega(x-\tau)\,\mathrm{d}\tau </eq> 是 <eq> \omega </eq> 的偶函数，上述公式又可写为</p>
-<section><eqn> f(x)=\frac{1}{\pi}\int_0^{+\infty}\left[\int_{-\infty}^{+\infty}f(\tau)\cos\omega(x-\tau)\,\mathrm{d}\tau\right]\mathrm{d}\omega. </eqn></section><p><strong>性质 1（线性）</strong>　<eq> F(a_1f_1+a_2f_2)=a_1F(f_1)+a_2F(f_2) </eq>，其中 <eq> a_1,a_2 </eq> 是两个任意给定的常数。</p>
-<p><strong>证明</strong>　根据傅里叶变换的定义，证明是很明显的。</p>
-<p><strong>性质 2（平移）</strong>　对任何函数 <eq> f(x) </eq>，设 <eq> \tau_sf(x)=f(x-s) </eq>（即 <eq> f(x) </eq> 的平移），那么 <eq> F(\tau_sf)=\mathrm{e}^{-\mathrm{i}s\omega}F(f) </eq>。这个性质表明平移后的傅里叶变换等于未作平移的傅里叶变换乘 <eq> \mathrm{e}^{-\mathrm{i}s\omega} </eq>。</p>
-<p><strong>证明</strong></p>
+|I(y+\Delta y)-I(y)|
+&amp;\le\left|\int_a^A f(x,y+\Delta y)\,\mathrm{d}x-\int_a^A f(x,y)\,\mathrm{d}x\right|\\
+&amp;\quad+\left|\int_A^{+\infty} f(x,y+\Delta y)\,\mathrm{d}x\right|+\left|\int_A^{+\infty} f(x,y)\,\mathrm{d}x\right|\\
+&amp;&lt;3\varepsilon,
+\end{aligned} </eqn></section><p>即 <eq> I(y) </eq> 是 <eq> [c,d] </eq> 上的连续函数。</p>
+<p><strong>2. 积分顺序交换定理</strong></p>
+<p>设函数 <eq> f(x,y) </eq> 在 <eq> [a,+\infty;c,d] </eq> 上连续，<eq> \int_a^{+\infty} f(x,y)\,\mathrm{d}x </eq> 关于 <eq> y\in[c,d] </eq> 一致收敛，那么 <eq> I(y)=\int_a^{+\infty} f(x,y)\,\mathrm{d}x </eq> 在 <eq> [c,d] </eq> 上的积分可以在积分号下进行</p>
+<section><eqn> \int_c^d \mathrm{d}y\int_a^{+\infty} f(x,y)\,\mathrm{d}x=\int_a^{+\infty}\mathrm{d}x\int_c^d f(x,y)\,\mathrm{d}y, </eqn></section><p>或者说，积分顺序可交换。</p>
+<p><strong>证明</strong>　利用含参变量积分与函数项级数的联系来证明定理。为此先说明一下它们之间的联系。</p>
+<p>设积分 <eq> \int_a^{+\infty} f(x,y)\,\mathrm{d}x </eq> 在 <eq> [c,d] </eq> 上一致收敛，并设 <eq> \{A_n\} </eq> 为一单调增加数列，<eq> A_0=a </eq>，<eq> A_n\to+\infty\ (n\to+\infty) </eq>。记</p>
+<section><eqn> u_n(y)=\int_{A_{n-1}}^{A_n} f(x,y)\,\mathrm{d}x, </eqn></section><p>那么级数 <eq> \sum\limits_{n=1}^{\infty} u_n(y) </eq> 在 <eq> [c,d] </eq> 上是否也一致收敛？对于任意给定的 <eq> \varepsilon&gt;0 </eq>，由反常积分的一致收敛，总存在 <eq> \overline{A} </eq>，当 <eq> A&#x27;,A\ge\overline{A} </eq> 时，对一切 <eq> y\in[c,d] </eq> 成立</p>
+<section><eqn> \left|\int_A^{A&#x27;} f(x,y)\,\mathrm{d}x\right|&lt;\varepsilon, </eqn></section><p>现在 <eq> A_n\to+\infty </eq>，故存在 <eq> N </eq>，当 <eq> k&gt;N </eq> 时成立</p>
+<section><eqn> A_k&gt;\overline{A}, </eqn></section><p>因此，当 <eq> m&gt;n-1&gt;N </eq> 时，对一切 <eq> y\in[c,d] </eq> 有</p>
+<section><eqn> \left|u_n(y)+u_{n+1}(y)+\cdots+u_m(y)\right|&lt;\left|\int_{A_{n-1}}^{A_m} f(x,y)\,\mathrm{d}x\right|&lt;\varepsilon, </eqn></section><p>这说明 <eq> \sum\limits_{n=1}^{\infty} u_n(y) </eq> 在 <eq> [c,d] </eq> 上一致收敛。</p>
+<p>反过来，设对任何一列单调增加的数列 <eq> A_n </eq>，<eq> A_0=a </eq>，<eq> A_n\to+\infty\ (n\to+\infty) </eq>，记 <eq> u_n(y)=\int_{A_{n-1}}^{A_n} f(x,y)\,\mathrm{d}y </eq>，如果级数 <eq> \sum\limits_{n=1}^{\infty} u_n(y) </eq> 在 <eq> [c,d] </eq> 上一致收敛，则积分 <eq> \int_a^{+\infty} f(x,y)\,\mathrm{d}x </eq> 关于 <eq> y </eq> 在 <eq> [c,d] </eq> 上也一致收敛。这是不难证明的，请读者考虑。</p>
+<p>利用以上事实来证明积分顺序交换定理。</p>
+<p>由假定，按以上所述可推知级数 <eq> \sum\limits_{n=1}^{\infty} u_n(y) </eq> 在 <eq> [c,d] </eq> 上一致收敛，并且 <eq> \int_{A_{n-1}}^{A_n} f(x,y)\,\mathrm{d}x=u_n(y) </eq> 在 <eq> [c,d] </eq> 上都连续。所以</p>
+<section><eqn> \int_c^d I(y)\,\mathrm{d}y=\int_c^d \sum_{n=1}^{\infty} u_n(y)\,\mathrm{d}y=\sum_{n=1}^{\infty}\int_c^d u_n(y)\,\mathrm{d}y </eqn></section><section><eqn> =\sum_{n=1}^{\infty}\int_c^d \mathrm{d}y\int_{A_{n-1}}^{A_n} f(x,y)\,\mathrm{d}x=\sum_{n=1}^{\infty}\int_{A_{n-1}}^{A_n}\mathrm{d}x\int_c^d f(x,y)\,\mathrm{d}y </eqn></section><section><eqn> =\int_a^{+\infty}\mathrm{d}x\int_c^d f(x,y)\,\mathrm{d}y. </eqn></section><p>如果 <eq> y </eq> 的变化范围也是无限区间 <eq> [c,+\infty) </eq>，就有下面的积分顺序交换定理：设 <eq> f(x,y) </eq> 在 <eq> [a,+\infty;c,+\infty) </eq> 连续，并且两个积分 <eq> \int_a^{+\infty} f(x,y)\,\mathrm{d}x </eq> 和 <eq> \int_c^{+\infty} f(x,y)\,\mathrm{d}y </eq> 分别关于 <eq> y </eq> 在任何 <eq> [c,C] </eq> 上和关于 <eq> x </eq> 在任何 <eq> [a,A] </eq> 上一致收敛，并且</p>
+<section><eqn> \int_a^{+\infty}\mathrm{d}x\int_c^{+\infty}|f(x,y)|\,\mathrm{d}y,\quad \int_c^{+\infty}\mathrm{d}y\int_a^{+\infty}|f(x,y)|\,\mathrm{d}x </eqn></section><p>中有一个存在，那么</p>
+<section><eqn> \int_a^{+\infty}\mathrm{d}x\int_c^{+\infty} f(x,y)\,\mathrm{d}y=\int_c^{+\infty}\mathrm{d}y\int_a^{+\infty} f(x,y)\,\mathrm{d}x. </eqn></section><p>这一定理的证明比较复杂。但在数学系的后继课程实函数论中，一旦把积分的概念加以必要的拓广以后，积分次序的交换问题将变得很容易解决。因此，这里不证明这个定理了。</p>
+<p><strong>3. 积分号下求导的定理</strong></p>
+<p>设 <eq> f(x,y) </eq>，<eq> f_y(x,y) </eq> 在 <eq> [a,+\infty;c,d] </eq> 上连续，<eq> \int_a^{+\infty} f(x,y)\,\mathrm{d}x </eq> 存在，<eq> \int_a^{+\infty} f_y(x,y)\,\mathrm{d}x </eq> 关于 <eq> y </eq> 在 <eq> [c,d] </eq> 上一致收敛，那么</p>
+<section><eqn> I(y)=\int_a^{+\infty} f(x,y)\,\mathrm{d}x </eqn></section><p>的导数存在，且</p>
+<section><eqn> \frac{\mathrm{d}}{\mathrm{d}y}\int_a^{+\infty} f(x,y)\,\mathrm{d}x=\int_a^{+\infty}\frac{\partial f(x,y)}{\partial y}\,\mathrm{d}x. </eqn></section><p>或者说，求导和积分可交换。</p>
+<p><strong>证明</strong>　记 <eq> \varphi(y)=\int_a^{+\infty} f_y(x,y)\,\mathrm{d}x </eq>，由连续性定理知 <eq> \varphi(y) </eq> 是 <eq> [c,d] </eq> 上的连续函数，沿区间 <eq> [c,y] </eq>（<eq> c&lt;y\le d </eq>）积分 <eq> \varphi(y) </eq>，得到</p>
+<section><eqn> \int_c^y \varphi(y)\,\mathrm{d}y=\int_c^y \mathrm{d}y\int_a^{+\infty} f_y(x,y)\,\mathrm{d}x=\int_a^{+\infty}\mathrm{d}x\int_c^y f_y(x,y)\,\mathrm{d}y </eqn></section><section><eqn> =\int_a^{+\infty} f(x,y)\,\mathrm{d}x-\int_a^{+\infty} f(x,c)\,\mathrm{d}x=I(y)-I(c), </eqn></section><p>对上式两边求导，由于 <eq> \varphi(y) </eq> 连续，得到</p>
+<section><eqn> I&#x27;(y)=\varphi(y), </eqn></section><p>这就是所要证明的。</p>
+<h3 id="例题-2">例题</h3>
+<p><strong>例 2</strong>　计算 <eq> I(y)=\int_0^{+\infty} e^{-a^2x^2}\cos 2yx\,\mathrm{d}x\ (a&gt;0) </eq> 之值。</p>
+<p><strong>解</strong>　记 <eq> f(x,y)=e^{-a^2x^2}\cos 2yx </eq>，考虑积分</p>
+<section><eqn> \int_0^{+\infty} f_y(x,y)\,\mathrm{d}x=-2\int_0^{+\infty} x e^{-a^2x^2}\sin 2yx\,\mathrm{d}x, </eqn></section><p>由于 <eq> |x e^{-a^2x^2}\sin 2yx|\le x e^{-a^2x^2} </eq>，又 <eq> \int_0^{+\infty} x e^{-a^2x^2}\,\mathrm{d}x </eq> 收敛，所以</p>
+<section><eqn> \int_0^{+\infty} f_y(x,y)\,\mathrm{d}x </eqn></section><p>一致收敛。从而</p>
+<section><eqn> I&#x27;(y)=-2\int_0^{+\infty} x e^{-a^2x^2}\sin 2yx\,\mathrm{d}x, </eqn></section><p>对右边分部积分，得到</p>
+<section><eqn> I&#x27;(y)=\left.\frac{1}{a^2}e^{-a^2x^2}\sin 2yx\right|_{x=0}^{x=+\infty}-\frac{2y}{a^2}\int_0^{+\infty} e^{-a^2x^2}\cos 2yx\,\mathrm{d}x </eqn></section><section><eqn> =-\frac{2y}{a^2}I(y), </eqn></section><p>积分这个方程，得到 <eq> I(y)=C e^{-\frac{y^2}{a^2}} </eq>。常数 <eq> C </eq> 的确定如下：令 <eq> y=0 </eq> 得</p>
+<section><eqn> C=I(0)=\int_0^{+\infty} e^{-a^2x^2}\,\mathrm{d}x=\frac{1}{a}\int_0^{+\infty} e^{-u^2}\,\mathrm{d}u, </eqn></section><p>右端的 <eq> \int_0^{+\infty} e^{-u^2}\,\mathrm{d}u </eq> 是一个著名的积分，它在概率论中有重要应用，其值 <eq> \int_0^{+\infty} e^{-u^2}\,\mathrm{d}u=\frac{\sqrt{\pi}}{2} </eq>，参见下面的例 6 或第二十章 §4 的例 2。</p>
+<p>所以</p>
+<section><eqn> \int_0^{+\infty} e^{-a^2x^2}\cos 2yx\,\mathrm{d}x=\frac{\sqrt{\pi}}{2a}e^{-\frac{y^2}{a^2}}. </eqn></section><h2 id="四、阿贝尔判别法、狄利克雷判别法">*四、阿贝尔判别法、狄利克雷判别法</h2>
+<h3 id="定义与定理-4">定义与定理</h3>
+<p>和级数相仿，含参变量反常积分也有阿贝尔判别法和狄利克雷判别法。</p>
+<p><strong>1. 阿贝尔判别法</strong></p>
+<p>设 <eq> \int_a^{+\infty} f(x,y)\,\mathrm{d}x </eq> 关于 <eq> y\in[c,d] </eq> 为一致收敛，<eq> g(x,y) </eq> 对 <eq> x </eq> 单调（即对每个固定的 <eq> y\in[c,d] </eq>，<eq> g(x,y) </eq> 作为 <eq> x </eq> 的函数是单调的），并且关于 <eq> y </eq> 为一致有界，即存在正数 <eq> L </eq>，对所讨论范围内的一切 <eq> x,y </eq> 成立 <eq> |g(x,y)|&lt;L </eq>，那么积分</p>
+<section><eqn> \int_a^{+\infty} f(x,y)g(x,y)\,\mathrm{d}x </eqn></section><p>关于 <eq> y </eq> 在 <eq> [c,d] </eq> 上一致收敛。</p>
+<p><strong>证明</strong>　根据 <eq> \int_a^{+\infty} f(x,y)\,\mathrm{d}x </eq> 的一致收敛性，对任意正数 <eq> \varepsilon&gt;0 </eq>，都存在 <eq> A_0\ge a </eq>，使当 <eq> A&#x27;,A\ge A_0 </eq> 时，成立</p>
+<section><eqn> \left|\int_A^{A&#x27;} f(x,y)\,\mathrm{d}x\right|&lt;\varepsilon, </eqn></section><p>因此，当 <eq> A&#x27;,A\ge A_0 </eq> 时，按积分第二中值定理中的公式</p>
 <section><eqn> \begin{aligned}
-F(\tau_sf)&amp;=\int_{-\infty}^{+\infty}f(x-s)\mathrm{e}^{-\mathrm{i}\omega x}\,\mathrm{d}x=\int_{-\infty}^{+\infty}f(t)\mathrm{e}^{-\mathrm{i}\omega(t+s)}\,\mathrm{d}t\\
-&amp;=\mathrm{e}^{-\mathrm{i}s\omega}\int_{-\infty}^{+\infty}f(t)\mathrm{e}^{-\mathrm{i}\omega t}\,\mathrm{d}t=\mathrm{e}^{-\mathrm{i}s\omega}F(f).
-\end{aligned} </eqn></section><p><strong>性质 3（导数）</strong>　设 <eq> f(x)\to 0\ (x\to\pm\infty) </eq>，则</p>
-<section><eqn> F\left(\frac{\mathrm{d}}{\mathrm{d}x}f\right)=\mathrm{i}\omega F(f)
-\quad\text{或}\quad
-\hat f&#x27;=\mathrm{i}\omega\hat f. </eqn></section><p>这一性质告诉我们，求导运算在傅里叶变换下成为乘积运算。</p>
-<p><strong>证明</strong>　利用分部积分公式，有</p>
+\int_A^{A&#x27;} f(x,y)g(x,y)\,\mathrm{d}x
+&amp;=g(A,y)\int_A^{\xi(y)} f(x,y)\,\mathrm{d}x\\
+&amp;\quad+g(A&#x27;,y)\int_{\xi(y)}^{A&#x27;} f(x,y)\,\mathrm{d}x,
+\end{aligned} </eqn></section><p>有</p>
+<section><eqn> \left|\int_A^{A&#x27;} f(x,y)g(x,y)\,\mathrm{d}x\right|\le 2L\varepsilon, </eqn></section><p>所以 <eq> \int_a^{+\infty} f(x,y)g(x,y)\,\mathrm{d}x </eq> 关于 <eq> y </eq> 在 <eq> [c,d] </eq> 上一致收敛。</p>
+<p><strong>2. 狄利克雷判别法</strong></p>
+<p>设积分 <eq> \int_a^A f(x,y)\,\mathrm{d}x </eq> 对于 <eq> A\ge a </eq> 和 <eq> y\in[c,d] </eq> 一致有界，即存在正数 <eq> K </eq>，使对上述的 <eq> A,y </eq> 成立</p>
+<section><eqn> \left|\int_a^A f(x,y)\,\mathrm{d}x\right|\le K. </eqn></section><p>又 <eq> g(x,y) </eq> 关于 <eq> x </eq> 为单调，并且当 <eq> x\to+\infty </eq> 时，<eq> g(x,y) </eq> 关于 <eq> [c,d] </eq> 上的 <eq> y </eq> 一致趋于零，即对任意给定的正数 <eq> \varepsilon </eq>，有 <eq> A_0 </eq>，当 <eq> x\ge A_0 </eq> 时，对一切 <eq> y\in[c,d] </eq> 成立</p>
+<section><eqn> |g(x,y)|&lt;\varepsilon, </eqn></section><p>那么积分 <eq> \int_a^{+\infty} f(x,y)g(x,y)\,\mathrm{d}x </eq> 关于 <eq> y </eq> 在 <eq> [c,d] </eq> 上一致收敛。</p>
+<p><strong>证明</strong>　由所设的条件可推出对任何 <eq> A&#x27;,A\ge a </eq>，有</p>
+<section><eqn> \left|\int_A^{A&#x27;} f(x,y)\,\mathrm{d}x\right|\le\left|\int_a^A f(x,y)\,\mathrm{d}x\right|+\left|\int_a^{A&#x27;} f(x,y)\,\mathrm{d}x\right|\le 2K, </eqn></section><p>由此及 <eq> |g(x,y)|&lt;\varepsilon </eq> 推知当 <eq> A,A&#x27;\ge A_0 </eq> 时</p>
 <section><eqn> \begin{aligned}
-\hat f&#x27;(\omega)&amp;=\int_{-\infty}^{+\infty}f&#x27;(x)\mathrm{e}^{-\mathrm{i}\omega x}\,\mathrm{d}x\\
-&amp;=f(x)\mathrm{e}^{-\mathrm{i}\omega x}\Big|_{-\infty}^{+\infty}+\mathrm{i}\omega\int_{-\infty}^{+\infty}f(x)\mathrm{e}^{-\mathrm{i}\omega x}\,\mathrm{d}x\\
-&amp;=\mathrm{i}\omega\hat f(\omega).
-\end{aligned} </eqn></section><h3 id="例题-2">例题</h3>
-<p><strong>例 1</strong>　求单个矩形脉冲</p>
-<section><eqn> f(x)=\begin{cases}
-h, &amp; |x|&lt;\dfrac{\tau}{2},\\[2mm]
-0, &amp; |x|&gt;\dfrac{\tau}{2}
-\end{cases} </eqn></section><p>的傅里叶变换和傅里叶积分公式。</p>
-<p><strong>解</strong></p>
-<section><eqn> \begin{aligned}
-\hat f(\omega)&amp;=\int_{-\infty}^{+\infty}f(x)\mathrm{e}^{-\mathrm{i}\omega x}\,\mathrm{d}x=\int_{-\tau/2}^{\tau/2}h\mathrm{e}^{-\mathrm{i}\omega x}\,\mathrm{d}x\\
-&amp;=\frac{2h}{\omega}\sin\frac{\omega\tau}{2}\quad(\omega\ne 0),
-\end{aligned} </eqn></section><section><eqn> \hat f(0)=\int_{-\infty}^{+\infty}f(x)\,\mathrm{d}x=h\tau. </eqn></section><p>傅里叶积分公式为</p>
-<section><eqn> f(x)=\frac{1}{2\pi}\int_{-\infty}^{+\infty}\frac{2h}{\omega}\sin\frac{\omega\tau}{2}\mathrm{e}^{\mathrm{i}\omega x}\,\mathrm{d}\omega. </eqn></section><p><strong>例 2</strong>　求衰减函数</p>
-<section><eqn> f(x)=\begin{cases}
-\mathrm{e}^{-ax}, &amp; x&gt;0,\\
-0, &amp; x\le 0
-\end{cases} </eqn></section><p>的傅里叶变换。</p>
-<p><strong>解</strong></p>
-<section><eqn> \hat f(\omega)=\int_0^{+\infty}\mathrm{e}^{-ax}\mathrm{e}^{-\mathrm{i}\omega x}\,\mathrm{d}x=\frac{1}{a+\mathrm{i}\omega}. </eqn></section>]]></content>
+\left|\int_A^{A&#x27;} f(x,y)g(x,y)\,\mathrm{d}x\right|
+&amp;\le |g(A,y)|\left|\int_A^{\xi(y)} f(x,y)\,\mathrm{d}x\right|\\
+&amp;\quad+|g(A&#x27;,y)|\left|\int_{\xi(y)}^{A&#x27;} f(x,y)\,\mathrm{d}x\right|\\
+&amp;&lt;\varepsilon\cdot 2K+\varepsilon\cdot 2K=4K\varepsilon,
+\end{aligned} </eqn></section><p>所以 <eq> \int_a^{+\infty} f(x,y)g(x,y)\,\mathrm{d}x </eq> 关于 <eq> y </eq> 在 <eq> [c,d] </eq> 上一致收敛。</p>
+<p>注意：在以上两个判别法中，如果 <eq> f(x,y) </eq> 或 <eq> g(x,y) </eq> 中不含 <eq> y </eq>，有关的条件中的一致性自然就满足了。</p>
+<h3 id="例题-3">例题</h3>
+<p><strong>例 3</strong>　<eq> \int_0^{+\infty} e^{-\alpha x}\dfrac{\sin x}{x}\,\mathrm{d}x </eq> 关于 <eq> \alpha </eq> 在 <eq> [0,+\infty) </eq> 内一致收敛。</p>
+<p><strong>解</strong>　因为 <eq> \int_0^{+\infty}\dfrac{\sin x}{x}\,\mathrm{d}x </eq> 收敛，不含参数 <eq> \alpha </eq>，所以关于 <eq> \alpha </eq> 一致收敛。<eq> e^{-\alpha x} </eq> 关于 <eq> x </eq> 是单调函数，关于 <eq> \alpha </eq> 是 <eq> x </eq> 的一致有界函数</p>
+<section><eqn> 0\le e^{-\alpha x}\le 1\quad(\alpha\ge 0,\ x\ge 0). </eqn></section><p>由阿贝尔判别法知道 <eq> \int_0^{+\infty} e^{-\alpha x}\dfrac{\sin x}{x}\,\mathrm{d}x </eq> 关于 <eq> \alpha </eq> 在 <eq> [0,+\infty) </eq> 内一致收敛。</p>
+<p><strong>例 4</strong>　求狄利克雷积分</p>
+<section><eqn> I=\int_0^{+\infty}\frac{\sin x}{x}\,\mathrm{d}x. </eqn></section><p><strong>解</strong>　引入一个因子 <eq> e^{-\alpha x} </eq> 到被积函数，而考虑积分</p>
+<section><eqn> I(\alpha)=\int_0^{+\infty} e^{-\alpha x}\frac{\sin x}{x}\,\mathrm{d}x\quad(\alpha\ge 0), </eqn></section><p>这是含参变量 <eq> \alpha </eq> 的积分。有了因子 <eq> e^{-\alpha x} </eq>，能保持积分有一致收敛性，这时 <eq> I=I(0) </eq>。</p>
+<p>记</p>
+<section><eqn> f(x,\alpha)=
+\begin{cases}
+1, &amp; x=0,\\
+e^{-\alpha x}\dfrac{\sin x}{x}, &amp; x\ne 0,
+\end{cases} </eqn></section><p>那么 <eq> f_\alpha(x,\alpha)=-e^{-\alpha x}\sin x </eq>，并且 <eq> f(x,\alpha) </eq>，<eq> f_\alpha(x,\alpha) </eq> 是 <eq> 0\le x&lt;+\infty </eq>，<eq> 0\le\alpha&lt;+\infty </eq> 上的连续函数，又</p>
+<section><eqn> \int_0^{+\infty} e^{-\alpha x}\frac{\sin x}{x}\,\mathrm{d}x </eqn></section><p>由例 3 知道关于 <eq> \alpha\ge 0 </eq> 为一致收敛。所以 <eq> I(\alpha) </eq> 是 <eq> [0,+\infty) </eq> 上的连续函数，从而</p>
+<section><eqn> I=I(0)=\lim_{\alpha\to 0}I(\alpha). </eqn></section><p>下面来求 <eq> I(\alpha) </eq>。为此考虑 <eq> I&#x27;(\alpha) </eq>（<eq> \alpha&gt;0 </eq>）。因为</p>
+<section><eqn> \int_0^{+\infty} f_\alpha(x,\alpha)\,\mathrm{d}x=-\int_0^{+\infty} e^{-\alpha x}\sin x\,\mathrm{d}x, </eqn></section><p>这个积分关于 <eq> \alpha </eq> 在任何区间 <eq> [\varepsilon,+\infty) </eq>（<eq> \varepsilon&gt;0 </eq>）上一致收敛，这是因为 <eq> |e^{-\alpha x}\sin x|\le e^{-\varepsilon x} </eq>，而 <eq> \int_0^{+\infty} e^{-\varepsilon x}\,\mathrm{d}x </eq> 收敛。由积分号下求导的定理，得到在 <eq> (\varepsilon,+\infty) </eq> 内成立</p>
+<section><eqn> I&#x27;(\alpha)=\int_0^{+\infty}-e^{-\alpha x}\sin x\,\mathrm{d}x=\left.\frac{e^{-\alpha x}(\alpha\sin x+\cos x)}{1+\alpha^2}\right|_{x=0}^{x=+\infty} </eqn></section><section><eqn> =-\frac{1}{1+\alpha^2}. </eqn></section><p>但对任何 <eq> \alpha&gt;0 </eq>，可取 <eq> \varepsilon&gt;0 </eq>，使 <eq> \varepsilon&lt;\alpha </eq> 即 <eq> [\varepsilon,+\infty) </eq> 中含有 <eq> \alpha </eq>。因此 <eq> I&#x27;(\alpha) </eq> 存在，也就是</p>
+<section><eqn> I&#x27;(\alpha)=-\frac{1}{1+\alpha^2} </eqn></section><p>对 <eq> \alpha&gt;0 </eq> 成立。所以当 <eq> \alpha&gt;0 </eq> 时</p>
+<section><eqn> I(\alpha)=-\arctan\alpha+C. </eqn></section><p>另一方面</p>
+<section><eqn> |I(\alpha)|=\left|\int_0^{+\infty} e^{-\alpha x}\frac{\sin x}{x}\,\mathrm{d}x\right|\le\int_0^{+\infty} e^{-\alpha x}\,\mathrm{d}x=\frac{1}{\alpha}, </eqn></section><p>当 <eq> \alpha\to+\infty </eq> 时，<eq> I(\alpha)\to 0 </eq>。因此得到</p>
+<section><eqn> 0=-\frac{\pi}{2}+C, </eqn></section><p>即</p>
+<section><eqn> C=\frac{\pi}{2}, </eqn></section><p>所以</p>
+<section><eqn> I=I(0)=\lim_{\alpha\to 0}I(\alpha)=\lim_{\alpha\to 0}\left(-\arctan\alpha+\frac{\pi}{2}\right)=\frac{\pi}{2}. </eqn></section><h2 id="五、欧拉积分，B函数和Γ函数">五、欧拉积分，B函数和Γ函数</h2>
+<h3 id="定义与定理-5">定义与定理</h3>
+<p>在数理方程、概率论中会经常遇到以下的含参变量的积分</p>
+<section><eqn> \mathrm{B}(p,q)=\int_0^1 x^{p-1}(1-x)^{q-1}\,\mathrm{d}x,\quad \Gamma(s)=\int_0^{+\infty} x^{s-1}e^{-x}\,\mathrm{d}x, </eqn></section><p>它们依次称为第一类和第二类欧拉积分，或依次称为 Beta 函数和 Gamma 函数，简记为 B 函数和 Γ 函数。不难知道，当 <eq> p&gt;0,q&gt;0 </eq> 时 <eq> \mathrm{B}(p,q) </eq> 收敛；当 <eq> s&gt;0 </eq> 时 <eq> \Gamma(s) </eq> 收敛，其他情形发散。这表明 <eq> \mathrm{B}(p,q) </eq> 的定义域是 <eq> p&gt;0,q&gt;0 </eq>。<eq> \Gamma(s) </eq> 的定义域是 <eq> s&gt;0 </eq>。下面讨论 B 函数和 Γ 函数的一些重要性质。</p>
+<p><strong>1. B函数和Γ函数的连续性</strong></p>
+<p><eq> 1^\circ </eq> B函数的连续性。对任何 <eq> p&gt;0 </eq>，<eq> q&gt;0 </eq>，存在 <eq> p_0,q_0 </eq>，使 <eq> p\ge p_0&gt;0 </eq>，<eq> q\ge q_0&gt;0 </eq>，因为 <eq> x^{p-1}(1-x)^{q-1}\le x^{p_0-1}(1-x)^{q_0-1} </eq>，而 <eq> \int_0^1 x^{p_0-1}(1-x)^{q_0-1}\,\mathrm{d}x </eq> 收敛，所以 <eq> \mathrm{B}(p,q) </eq> 在 <eq> [p_0,+\infty;q_0,+\infty) </eq> 上一致收敛，从而 <eq> \mathrm{B}(p,q) </eq> 在 <eq> p&gt;0,q&gt;0 </eq> 时连续。</p>
+<p><eq> 2^\circ </eq> Γ函数的连续性。<eq> \Gamma(s)=\int_0^{+\infty} x^{s-1}e^{-x}\,\mathrm{d}x </eq> 在任何 <eq> [s_0,S_0] </eq>（<eq> 0&lt;s_0&lt;S_0 </eq>）上一致收敛。事实上，</p>
+<section><eqn> \Gamma(s)=\int_0^1 x^{s-1}e^{-x}\,\mathrm{d}x+\int_1^{+\infty} x^{s-1}e^{-x}\,\mathrm{d}x=I_1(s)+I_2(s). </eqn></section><p>对 <eq> I_1 </eq>，<eq> x^{s-1}e^{-x}\le x^{s_0-1}e^{-x} </eq>，而 <eq> \int_0^1 x^{s_0-1}e^{-x}\,\mathrm{d}x </eq> 收敛，所以 <eq> I_1 </eq> 关于 <eq> s </eq> 在 <eq> [s_0,S_0] </eq> 上一致收敛。</p>
+<p>对 <eq> I_2 </eq>，<eq> x^{s-1}e^{-x}\le x^{S_0-1}e^{-x} </eq>，而 <eq> \int_1^{+\infty} x^{S_0-1}e^{-x}\,\mathrm{d}x </eq> 收敛，所以 <eq> I_2 </eq> 关于 <eq> s </eq> 在 <eq> [s_0,S_0] </eq> 上一致收敛。因此 <eq> \Gamma(s) </eq> 在 <eq> s&gt;0 </eq> 的范围内连续。</p>
+<p>可见 <eq> \mathrm{B}(p,q) </eq>，<eq> \Gamma(s) </eq> 在它们的定义域内是连续函数。</p>
+<p><strong>2. Γ函数的递推公式</strong></p>
+<section><eqn> \Gamma(s+1)=s\Gamma(s)\quad(s&gt;0). </eqn></section><p>这个公式由</p>
+<section><eqn> \Gamma(s+1)=\int_0^{+\infty} x^s e^{-x}\,\mathrm{d}x </eqn></section><section><eqn> =\left.-x^s e^{-x}\right|_0^{+\infty}+s\int_0^{+\infty} x^{s-1}e^{-x}\,\mathrm{d}x=s\Gamma(s) </eqn></section><p>立即得到。</p>
+<p>设 <eq> n&lt;s\le n+1 </eq>，即 <eq> 0&lt;s-n\le 1 </eq>，应用这个公式 <eq> n </eq> 次，得到</p>
+<section><eqn> \Gamma(s+1)=s\Gamma(s)=s(s-1)\Gamma(s-1) </eqn></section><section><eqn> =\cdots=s(s-1)\cdots(s-n)\Gamma(s-n), </eqn></section><p>从这个公式知道，如果 <eq> \Gamma(s) </eq> 在 <eq> 0&lt;s\le 1 </eq> 中之值已知，那么在其他范围的数值由乘法可以计算。</p>
+<p>设 <eq> s=n+1 </eq> 为正整数，那么</p>
+<section><eqn> \Gamma(n+1)=n(n-1)\cdots 2\cdot 1\cdot\Gamma(1) </eqn></section><section><eqn> =n!\int_0^{+\infty} e^{-x}\,\mathrm{d}x=n!, </eqn></section><p>即 <eq> n!=\Gamma(n+1)=\int_0^{+\infty} x^n e^{-x}\,\mathrm{d}x </eq>。因此 <eq> \Gamma(s+1) </eq> 可以看成 <eq> n! </eq> 的推广。</p>
+<p><strong>3. B函数的另一表达式</strong></p>
+<section><eqn> \mathrm{B}(p,q)=2\int_0^{\pi/2}\cos^{2p-1}\theta\sin^{2q-1}\theta\,\mathrm{d}\theta. </eqn></section><p>这只要在 <eq> \mathrm{B}(p,q)=\int_0^1 x^{p-1}(1-x)^{q-1}\,\mathrm{d}x </eq> 中令 <eq> x=\cos^2\theta </eq>，那么 <eq> x^{p-1}=\cos^{2p-2}\theta </eq>，<eq> (1-x)^{q-1}=\sin^{2q-2}\theta </eq>，<eq> \mathrm{d}x=-2\sin\theta\cos\theta\,\mathrm{d}\theta </eq>，于是得到 <eq> \mathrm{B}(p,q)=2\int_0^{\pi/2}\cos^{2p-1}\theta\sin^{2q-1}\theta\,\mathrm{d}\theta </eq>。</p>
+<p><strong>4. 写出（但略去证明）B函数和Γ函数的关系</strong></p>
+<section><eqn> \mathrm{B}(p,q)=\frac{\Gamma(p)\Gamma(q)}{\Gamma(p+q)}\quad(p&gt;0,q&gt;0). </eqn></section><p>这一关系式表明，B函数可以用Γ函数表示，有了Γ函数值，就可以求得B函数的值。</p>
+<h3 id="例题-4">例题</h3>
+<p><strong>例 5</strong>　求二项式积分 <eq> \int_0^1 x^{p-1}(1-x^m)^{q-1}\,\mathrm{d}x </eq>（<eq> p,q,m&gt;0 </eq>）之值。</p>
+<p><strong>解</strong>　作代换 <eq> x^m=t </eq>，便有</p>
+<section><eqn> \int_0^1 x^{p-1}(1-x^m)^{q-1}\,\mathrm{d}x=\frac{1}{m}\int_0^1 t^{\frac{p}{m}-1}(1-t)^{q-1}\,\mathrm{d}t </eqn></section><section><eqn> =\frac{1}{m}\mathrm{B}\left(\frac{p}{m},q\right)=\frac{1}{m}\frac{\Gamma\left(\frac{p}{m}\right)\Gamma(q)}{\Gamma\left(\frac{p}{m}+q\right)}. </eqn></section><p><strong>例 6</strong>　求积分 <eq> \int_0^{+\infty} e^{-x^2}\,\mathrm{d}x </eq> 的值。</p>
+<p><strong>解</strong>　令 <eq> x^2=t </eq>，则</p>
+<section><eqn> \int_0^{+\infty} e^{-x^2}\,\mathrm{d}x=\frac{1}{2}\int_0^{+\infty} t^{-\frac{1}{2}}e^{-t}\,\mathrm{d}t=\frac{1}{2}\Gamma\left(\frac{1}{2}\right). </eqn></section><p>利用 B 函数与 Γ 函数的关系式得</p>
+<section><eqn> \mathrm{B}\left(\frac{1}{2},\frac{1}{2}\right)=\frac{\Gamma\left(\frac{1}{2}\right)\Gamma\left(\frac{1}{2}\right)}{\Gamma(1)}=\left(\Gamma\left(\frac{1}{2}\right)\right)^2, </eqn></section><p>再利用 B 函数的另一表达式，得</p>
+<section><eqn> \mathrm{B}\left(\frac{1}{2},\frac{1}{2}\right)=2\int_0^{\pi/2}\mathrm{d}\theta=\pi, </eqn></section><p>所以</p>
+<section><eqn> \Gamma\left(\frac{1}{2}\right)=\sqrt{\pi},\quad \int_0^{+\infty} e^{-x^2}\,\mathrm{d}x=\frac{\sqrt{\pi}}{2}. </eqn></section>]]></content>
       <categories>
         <category>Mathematics</category>
         <category>数学分析</category>
       </categories>
+  </entry>
+  <entry>
+    <title>数分笔记 · 第十章 反常积分</title>
+    <url>/2026/11/01/analysis-10-improper-integrals/</url>
+    <content><![CDATA[<p><img src="/img/mindmap/ch10.png" alt="第十章 反常积分 思维导图"></p>
+<h2 id="§1-无穷限的反常积分">§1 无穷限的反常积分</h2>
+<h3 id="定义与定理">定义与定理</h3>
+<p><strong>定义</strong>　设函数 <eq> f(x) </eq> 在 <eq> [a,+\infty) </eq> 有定义，并且对于任意的 <eq> A\ (A&gt;a) </eq> 在区间 <eq> [a,A] </eq> 上可积。当极限</p>
+<section><eqn> \lim_{A\to+\infty}\int_a^A f(x)\,\mathrm{d}x </eqn></section><p>存在时，称这极限值为 <eq> f(x) </eq> 在区间 <eq> [a,+\infty) </eq> 上（或是从 <eq> a </eq> 到 <eq> +\infty </eq>）的反常积分的积分值，记作</p>
+<section><eqn> \int_a^{+\infty}f(x)\,\mathrm{d}x=\lim_{A\to+\infty}\int_a^A f(x)\,\mathrm{d}x, </eqn></section><p>这时也称积分 <eq> \int_a^{+\infty}f(x)\,\mathrm{d}x </eq> 是收敛的，它的值就是上述极限值。有时又称函数 <eq> f(x) </eq> 在 <eq> [a,+\infty) </eq> 可积。如果上述的极限不存在，称积分 <eq> \int_a^{+\infty}f(x)\,\mathrm{d}x </eq> 是发散的。</p>
+<p>类似地可定义反常积分 <eq> \int_{-\infty}^b f(x)\,\mathrm{d}x </eq> 的收敛和发散。</p>
+<p>对反常积分 <eq> \int_{-\infty}^{+\infty}f(x)\,\mathrm{d}x </eq>，当 <eq> \int_a^{+\infty}f(x)\,\mathrm{d}x </eq> 和 <eq> \int_{-\infty}^a f(x)\,\mathrm{d}x </eq> 都收敛时（<eq> a </eq> 是一个任意固定的数），就说 <eq> \int_{-\infty}^{+\infty}f(x)\,\mathrm{d}x </eq> 收敛，并且有</p>
+<section><eqn> \int_{-\infty}^{+\infty}f(x)\,\mathrm{d}x=\int_{-\infty}^a f(x)\,\mathrm{d}x+\int_a^{+\infty}f(x)\,\mathrm{d}x, </eqn></section><p>这时，显然有</p>
+<section><eqn> \int_{-\infty}^{+\infty}f(x)\,\mathrm{d}x=\lim_{\substack{A\to+\infty\\ A&#x27;\to-\infty}}\int_{A&#x27;}^{A}f(x)\,\mathrm{d}x. </eqn></section><p>必须注意的是：这里 <eq> A\to+\infty </eq> 和 <eq> A&#x27;\to-\infty </eq> 两者之间是独立变化的。如果上式右边的极限不存在，就称 <eq> \int_{-\infty}^{+\infty}f(x)\,\mathrm{d}x </eq> 发散。</p>
+<p>由定义不难知道，如果 <eq> f(x) </eq> 在 <eq> [a,+\infty) </eq> 连续，<eq> F(x) </eq> 是 <eq> f(x) </eq> 的原函数，并且 <eq> F(+\infty)=\lim\limits_{A\to+\infty}F(A) </eq> 存在，那么</p>
+<section><eqn> \int_a^{+\infty}f(x)\,\mathrm{d}x=F(+\infty)-F(a). </eqn></section><p>对 <eq> \int_{-\infty}^a f(x)\,\mathrm{d}x </eq> 和 <eq> \int_{-\infty}^{+\infty}f(x)\,\mathrm{d}x </eq> 也有相仿的结论。</p>
+<p>由于 <eq> \int_a^{+\infty}f(x)\,\mathrm{d}x </eq> 的收敛问题就是函数 <eq> I(A)=\int_a^A f(x)\,\mathrm{d}x </eq> 当 <eq> A\to+\infty </eq> 的收敛问题，所以根据函数极限存在的充要条件就可以得到反常积分收敛的充要条件如下：</p>
+<p><strong>柯西收敛原理</strong>　<eq> \int_a^{+\infty}f(x)\,\mathrm{d}x </eq> 收敛的充要条件是：对任意给定的 <eq> \varepsilon&gt;0 </eq>，存在 <eq> A&gt;0 </eq>，当 <eq> A&#x27;,A&#x27;&#x27;&gt;A </eq> 时，总有</p>
+<section><eqn> \left|\int_{A&#x27;}^{A&#x27;&#x27;}f(x)\,\mathrm{d}x\right|&lt;\varepsilon. </eqn></section><p><strong>定义</strong>　和无穷级数相仿，在反常积分中也有绝对收敛和条件收敛的概念：设对任何 <eq> A&gt;a </eq>，<eq> f(x) </eq> 在 <eq> [a,A] </eq> 上可积，并且 <eq> \int_a^{+\infty}|f(x)|\,\mathrm{d}x </eq> 收敛，就称 <eq> \int_a^{+\infty}f(x)\,\mathrm{d}x </eq> 绝对收敛。收敛但不绝对收敛的反常积分称为条件收敛。</p>
+<p><strong>比较判别法</strong>　如果对充分大的 <eq> x </eq>（亦即存在 <eq> x_0 </eq>，当 <eq> x\ge x_0 </eq> 时）有 <eq> |f(x)|\le\varphi(x) </eq>，而积分 <eq> \int_a^{+\infty}\varphi(x)\,\mathrm{d}x </eq> 收敛，那么积分 <eq> \int_a^{+\infty}f(x)\,\mathrm{d}x </eq> 绝对收敛；又如果对充分大的 <eq> x </eq> 有 <eq> |f(x)|\ge\varphi(x)\ge 0 </eq>，而积分 <eq> \int_a^{+\infty}\varphi(x)\,\mathrm{d}x </eq> 发散，那么积分 <eq> \int_a^{+\infty}|f(x)|\,\mathrm{d}x </eq> 发散。</p>
+<p>这个判别法可直接从收敛性定义推出，同时它有下面的极限形式。</p>
+<p><strong>比较判别法的极限形式</strong>　如果</p>
+<section><eqn> \lim_{x\to+\infty}\frac{|f(x)|}{\varphi(x)}=l,\qquad 0\le l&lt;+\infty, </eqn></section><p>且 <eq> \int_a^{+\infty}\varphi(x)\,\mathrm{d}x </eq> 收敛，那么积分 <eq> \int_a^{+\infty}f(x)\,\mathrm{d}x </eq> 绝对收敛。</p>
+<p>如果</p>
+<section><eqn> \lim_{x\to+\infty}\frac{|f(x)|}{\varphi(x)}=l,\qquad 0&lt;l\le+\infty, </eqn></section><p>且 <eq> \int_a^{+\infty}\varphi(x)\,\mathrm{d}x </eq> 发散，那么积分 <eq> \int_a^{+\infty}|f(x)|\,\mathrm{d}x </eq> 发散。</p>
+<p><strong>证明</strong>　如果 <eq> \lim\limits_{x\to+\infty}\dfrac{|f(x)|}{\varphi(x)}=l\ne 0 </eq>，那么对于 <eq> \varepsilon </eq>（使 <eq> l-\varepsilon&gt;0 </eq>），存在 <eq> x_0 </eq>，当 <eq> x\ge x_0 </eq> 时</p>
+<section><eqn> 0&lt;l-\varepsilon&lt;\frac{|f(x)|}{\varphi(x)}&lt;l+\varepsilon, </eqn></section><p>即</p>
+<section><eqn> (l-\varepsilon)\varphi(x)&lt;|f(x)|&lt;(l+\varepsilon)\varphi(x) </eqn></section><p>成立，显然 <eq> \int_a^{+\infty}\varphi(x)\,\mathrm{d}x </eq> 与 <eq> \int_a^{+\infty}|f(x)|\,\mathrm{d}x </eq> 同时收敛或发散。</p>
+<p>在 <eq> l=0 </eq>，<eq> l=\infty </eq> 时可以类似地证明。</p>
+<p>在上面的比较判别法中，取 <eq> \varphi(x)=\dfrac{c}{x^p}\ (c&gt;0) </eq>，就得到柯西判别法：</p>
+<p><strong>柯西判别法</strong>　如果 <eq> |f(x)|\le\dfrac{c}{x^p} </eq>，<eq> p&gt;1 </eq>，那么 <eq> \int_a^{+\infty}f(x)\,\mathrm{d}x </eq> 绝对收敛。</p>
+<p>如果 <eq> |f(x)|\ge\dfrac{c}{x^p} </eq>，<eq> p\le 1 </eq>，那么积分 <eq> \int_a^{+\infty}|f(x)|\,\mathrm{d}x </eq> 发散。</p>
+<p><strong>柯西判别法的极限形式</strong>　如果</p>
+<section><eqn> \lim_{x\to+\infty}\frac{|f(x)|}{\dfrac{1}{x^p}}=\lim_{x\to+\infty}x^p|f(x)|=l\qquad(0\le l&lt;+\infty,\ p&gt;1), </eqn></section><p>那么积分 <eq> \int_a^{+\infty}f(x)\,\mathrm{d}x </eq> 绝对收敛。</p>
+<p>如果 <eq> \lim\limits_{x\to+\infty}x^p|f(x)|=l </eq>，而 <eq> 0&lt;l\le+\infty </eq>，<eq> p\le 1 </eq>，那么 <eq> \int_a^{+\infty}|f(x)|\,\mathrm{d}x </eq> 发散。</p>
+<p><strong>第二中值定理</strong>　设 <eq> f(x) </eq> 在 <eq> [a,b] </eq> 上可积，而 <eq> g(x) </eq> 在 <eq> [a,b] </eq> 上单调，那么在 <eq> [a,b] </eq> 上存在 <eq> \xi </eq>，使</p>
+<section><eqn> \int_a^b f(x)g(x)\,\mathrm{d}x=g(a)\int_a^\xi f(x)\,\mathrm{d}x+g(b)\int_\xi^b f(x)\,\mathrm{d}x. \tag{1} </eqn></section><p>特别，如果 <eq> g(x) </eq> 单调增加并且 <eq> g(a)\ge 0 </eq>，那么有 <eq> \xi </eq>，使</p>
+<section><eqn> \int_a^b f(x)g(x)\,\mathrm{d}x=g(b)\int_\xi^b f(x)\,\mathrm{d}x; \tag{2} </eqn></section><p>如果 <eq> g(x) </eq> 单调减少并且 <eq> g(b)\ge 0 </eq>，那么有 <eq> \xi </eq>，使</p>
+<section><eqn> \int_a^b f(x)g(x)\,\mathrm{d}x=g(a)\int_a^\xi f(x)\,\mathrm{d}x. \tag{3} </eqn></section><p><strong>证明</strong>　由假定，<eq> f(x),g(x) </eq> 在区间 <eq> [a,b] </eq> 上都是可积的，因而 <eq> f(x)g(x) </eq> 可积。我们先在 <eq> g(x) </eq> 非负、单调增加的假定下证明（2），然后再推出一般情形的公式（1）。</p>
+<p>在 <eq> [a,b] </eq> 上取一列分点 <eq> a=x_0&lt;x_1&lt;\cdots&lt;x_{i-1}&lt;x_i&lt;\cdots&lt;x_n=b </eq>，记 <eq> \Delta x_i=x_i-x_{i-1} </eq>，<eq> \omega_i </eq> 是 <eq> g(x) </eq> 在 <eq> [x_{i-1},x_i] </eq> 上的振幅，即 <eq> \omega_i=g(x_i)-g(x_{i-1}) </eq>，把所讨论的积分作如下改变：</p>
+<section><eqn> \begin{aligned}
+\int_a^b f(x)g(x)\,\mathrm{d}x&amp;=\sum_{i=1}^{n}\int_{x_{i-1}}^{x_i}f(x)g(x)\,\mathrm{d}x\\
+&amp;=\sum_{i=1}^{n}g(x_i)\int_{x_{i-1}}^{x_i}f(x)\,\mathrm{d}x+\sum_{i=1}^{n}\int_{x_{i-1}}^{x_i}f(x)\left[g(x)-g(x_i)\right]\mathrm{d}x,
+\end{aligned} </eqn></section><p>记上式右端的和为 <eq> \sigma+\rho </eq>，因为 <eq> f(x) </eq> 在 <eq> [a,b] </eq> 上有界：<eq> |f(x)|\le L </eq>。估计</p>
+<section><eqn> \begin{aligned}
+|\rho|&amp;=\left|\sum_{i=1}^{n}\int_{x_{i-1}}^{x_i}f(x)\left[g(x)-g(x_i)\right]\mathrm{d}x\right|\\
+&amp;\le\sum_{i=1}^{n}\int_{x_{i-1}}^{x_i}|f(x)|\,|g(x)-g(x_i)|\,\mathrm{d}x\\
+&amp;\le L\sum_{i=1}^{n}\int_{x_{i-1}}^{x_i}\omega_i\,\mathrm{d}x=L\sum_{i=1}^{n}\omega_i\Delta x_i,
+\end{aligned} </eqn></section><p>由于 <eq> g(x) </eq> 可积，所以当 <eq> \lambda=\max\Delta x_i\to 0 </eq> 时，<eq> \sum\limits_{i=1}^{n}\omega_i\Delta x_i\to 0 </eq>；因此，<eq> \lim\limits_{\lambda\to 0}\rho=0 </eq>，从而</p>
+<section><eqn> \int_a^b f(x)g(x)\,\mathrm{d}x=\lim_{\lambda\to 0}\sigma=\lim_{\lambda\to 0}\sum_{i=1}^{n}g(x_i)\int_{x_{i-1}}^{x_i}f(x)\,\mathrm{d}x. </eqn></section><p>记 <eq> F(x)=\int_x^b f(x)\,\mathrm{d}x </eq>，那么 <eq> F(x) </eq> 是 <eq> [a,b] </eq> 上的连续函数，有最大值 <eq> M </eq> 和最小值 <eq> m </eq>，<eq> m\le F(x)\le M </eq>，显然有</p>
+<section><eqn> \int_{x_{i-1}}^{x_i}f(x)\,\mathrm{d}x=F(x_{i-1})-F(x_i),\qquad F(x_n)=F(b)=0, </eqn></section><p>从而</p>
+<section><eqn> \begin{aligned}
+\sigma&amp;=\sum_{i=1}^{n}g(x_i)\left[F(x_{i-1})-F(x_i)\right]\\
+&amp;=\sum_{i=1}^{n}g(x_i)F(x_{i-1})-\sum_{i=1}^{n}g(x_i)F(x_i)\\
+&amp;=g(x_1)F(x_0)+\sum_{i=2}^{n}g(x_i)F(x_{i-1})-\sum_{i=1}^{n-1}g(x_i)F(x_i)\\
+&amp;=g(x_1)F(x_0)+\sum_{i=1}^{n-1}\left[g(x_{i+1})-g(x_i)\right]F(x_i).
+\end{aligned} </eqn></section><p>因为 <eq> g(x_1)\ge g(x_0)=g(a)\ge 0 </eq>，<eq> g(x_{i+1})-g(x_i)\ge 0 </eq>，所以</p>
+<section><eqn> \begin{aligned}
+&amp;m\left\{g(x_1)+\sum_{i=1}^{n-1}\left(g(x_{i+1})-g(x_i)\right)\right\}\\
+&amp;\qquad\le\sigma\le M\left\{g(x_1)+\sum_{i=1}^{n-1}\left(g(x_{i+1})-g(x_i)\right)\right\},
+\end{aligned} </eqn></section><section><eqn> mg(b)\le\sigma\le Mg(b), </eqn></section><p>因此 <eq> \lim\limits_{\lambda\to 0}\sigma=\mu g(b) </eq>，而 <eq> \mu </eq> 在 <eq> m,M </eq> 之间。因为 <eq> F(x) </eq> 连续，在 <eq> [a,b] </eq> 内必存在 <eq> \xi </eq>，使 <eq> \mu=F(\xi)=\int_\xi^b f(x)\,\mathrm{d}x </eq>，从而公式（2）</p>
+<section><eqn> \int_a^b f(x)g(x)\,\mathrm{d}x=g(b)\int_\xi^b f(x)\,\mathrm{d}x </eqn></section><p>得到证明。对 <eq> g(x) </eq> 单调减少且 <eq> g(b)\ge 0 </eq> 情形的公式（3）的证明是相仿的。</p>
+<p>在 <eq> g(x) </eq> 是一般的单调增加情形，作 <eq> \psi(x)=g(x)-g(a) </eq>，<eq> \psi(x) </eq> 为单调增加且 <eq> \psi(a)\ge 0 </eq>，公式（2）对 <eq> \psi(x) </eq> 成立，即有 <eq> \xi </eq>，使</p>
+<section><eqn> \int_a^b f(x)\left[g(x)-g(a)\right]\mathrm{d}x=\left[g(b)-g(a)\right]\int_\xi^b f(x)\,\mathrm{d}x </eqn></section><p>成立，这就是公式（1）</p>
+<section><eqn> \int_a^b f(x)g(x)\,\mathrm{d}x=g(a)\int_a^\xi f(x)\,\mathrm{d}x+g(b)\int_\xi^b f(x)\,\mathrm{d}x, </eqn></section><p>当 <eq> g(x) </eq> 是一般的单调减少情形，这时应用公式（3），同样可得公式（1）。</p>
+<p><strong>阿贝尔判别法</strong>　如果 <eq> f(x) </eq> 在 <eq> [a,+\infty) </eq> 上可积，<eq> g(x) </eq> 单调有界，那么积分 <eq> \int_a^{+\infty}f(x)g(x)\,\mathrm{d}x </eq> 收敛。</p>
+<p><strong>证明</strong>　依假定，可以利用第二中值定理，在任何 <eq> [A,A&#x27;] </eq> 上，存在 <eq> \xi </eq>，使</p>
+<section><eqn> \int_A^{A&#x27;}f(x)g(x)\,\mathrm{d}x=g(A)\int_A^\xi f(x)\,\mathrm{d}x+g(A&#x27;)\int_\xi^{A&#x27;}f(x)\,\mathrm{d}x, </eqn></section><p>因为 <eq> \int_a^{+\infty}f(x)\,\mathrm{d}x </eq> 收敛，所以对于任何 <eq> \varepsilon&gt;0 </eq>，存在 <eq> A_0\ge a </eq>，使得当 <eq> A&#x27;,A\ge A_0 </eq> 时，成立</p>
+<section><eqn> \left|\int_A^\xi f(x)\,\mathrm{d}x\right|&lt;\varepsilon,\qquad\left|\int_\xi^{A&#x27;}f(x)\,\mathrm{d}x\right|&lt;\varepsilon, </eqn></section><p>又 <eq> g(x) </eq> 有界，设 <eq> |g(x)|&lt;L </eq>，所以当 <eq> A&#x27;,A\ge A_0 </eq> 时，有</p>
+<section><eqn> \begin{aligned}
+\left|\int_A^{A&#x27;}f(x)g(x)\,\mathrm{d}x\right|&amp;\le|g(A)|\left|\int_A^\xi f(x)\,\mathrm{d}x\right|+|g(A&#x27;)|\left|\int_\xi^{A&#x27;}f(x)\,\mathrm{d}x\right|\\
+&amp;\le 2L\varepsilon,
+\end{aligned} </eqn></section><p>根据柯西收敛原理推知积分 <eq> \int_a^{+\infty}f(x)g(x)\,\mathrm{d}x </eq> 收敛。</p>
+<p><strong>狄利克雷判别法</strong>　如果对任何 <eq> A&gt;a </eq>，<eq> F(A)=\int_a^A f(x)\,\mathrm{d}x </eq> 有界：<eq> \left|\int_a^A f(x)\,\mathrm{d}x\right|\le K </eq>，<eq> g(x) </eq> 单调且当 <eq> x\to+\infty </eq> 时趋向于零，那么积分 <eq> \int_a^{+\infty}f(x)g(x)\,\mathrm{d}x </eq> 收敛。</p>
+<p><strong>证明</strong>　因为 <eq> g(x)\to 0\ (x\to+\infty) </eq>，故对任何 <eq> \varepsilon&gt;0 </eq>，有 <eq> A_0 </eq>，当 <eq> A&#x27;&gt;A\ge A_0 </eq> 时，<eq> |g(A)|&lt;\varepsilon </eq>，<eq> |g(A&#x27;)|&lt;\varepsilon </eq>。又因 <eq> \left|\int_a^A f(x)\,\mathrm{d}x\right|\le K </eq>，所以</p>
+<section><eqn> \left|\int_A^\xi f(x)\,\mathrm{d}x\right|=\left|\int_a^\xi f(x)\,\mathrm{d}x-\int_a^A f(x)\,\mathrm{d}x\right|\le 2K, </eqn></section><p>同样有</p>
+<section><eqn> \left|\int_\xi^{A&#x27;}f(x)\,\mathrm{d}x\right|\le 2K, </eqn></section><p>利用第二中值定理，得到只要 <eq> A&#x27;,A\ge A_0 </eq>，就有</p>
+<section><eqn> \begin{aligned}
+\left|\int_A^{A&#x27;}f(x)g(x)\,\mathrm{d}x\right|&amp;\le|g(A)|\left|\int_A^\xi f(x)\,\mathrm{d}x\right|+|g(A&#x27;)|\left|\int_\xi^{A&#x27;}f(x)\,\mathrm{d}x\right|\\
+&amp;\le 4K\varepsilon,
+\end{aligned} </eqn></section><p>所以积分 <eq> \int_a^{+\infty}f(x)g(x)\,\mathrm{d}x </eq> 收敛。</p>
+<h3 id="例题">例题</h3>
+<p><strong>例 1</strong>　讨论积分 <eq> \int_0^{+\infty}\dfrac{\mathrm{d}x}{1+x^2} </eq>，<eq> \int_{-\infty}^0\dfrac{\mathrm{d}x}{1+x^2} </eq>，<eq> \int_{-\infty}^{+\infty}\dfrac{\mathrm{d}x}{1+x^2} </eq> 的收敛性。</p>
+<p><strong>解</strong></p>
+<section><eqn> \int_0^A\frac{\mathrm{d}x}{1+x^2}=\arctan x\Big|_0^A=\arctan A-\arctan 0=\arctan A\to\frac{\pi}{2}\qquad(A\to+\infty), </eqn></section><p>所以积分 <eq> \int_0^{+\infty}\dfrac{\mathrm{d}x}{1+x^2} </eq> 收敛，数值等于 <eq> \dfrac{\pi}{2} </eq>。</p>
+<p>同样</p>
+<section><eqn> \int_{-\infty}^0\frac{\mathrm{d}x}{1+x^2}=\lim_{A&#x27;\to-\infty}(\arctan 0-\arctan A&#x27;)=-\left(-\frac{\pi}{2}\right)=\frac{\pi}{2}, </eqn></section><p>因此</p>
+<section><eqn> \int_{-\infty}^{+\infty}\frac{\mathrm{d}x}{1+x^2}=\int_{-\infty}^0\frac{\mathrm{d}x}{1+x^2}+\int_0^{+\infty}\frac{\mathrm{d}x}{1+x^2}=\frac{\pi}{2}+\frac{\pi}{2}=\pi. </eqn></section><p><strong>例 2</strong>　讨论 <eq> \int_a^{+\infty}\dfrac{\mathrm{d}x}{x^p}\ (a&gt;0) </eq> 的收敛情形，这里 <eq> p </eq> 是实数。</p>
+<p><strong>解</strong>　设 <eq> p\ne 1 </eq>，</p>
+<section><eqn> \int_a^A\frac{\mathrm{d}x}{x^p}=\frac{1}{1-p}x^{1-p}\Big|_a^A=\frac{1}{1-p}\left(A^{1-p}-a^{1-p}\right)=I_p(A), </eqn></section><p>可见</p>
+<section><eqn> \lim_{A\to+\infty}I_p(A)=\begin{cases}+\infty, &amp; p&lt;1,\\[2mm] \dfrac{1}{1-p}a^{1-p}, &amp; p&gt;1.\end{cases} </eqn></section><p>当 <eq> p=1 </eq> 时，<eq> \int_a^A\dfrac{\mathrm{d}x}{x}=\ln A-\ln a\to+\infty\ (A\to+\infty) </eq>，</p>
+<p>所以积分 <eq> \int_a^{+\infty}\dfrac{\mathrm{d}x}{x^p} </eq> 当 <eq> p&gt;1 </eq> 时收敛，并且有</p>
+<section><eqn> \int_a^{+\infty}\frac{\mathrm{d}x}{x^p}=\frac{1}{p-1}a^{1-p}, </eqn></section><p>当 <eq> p\le 1 </eq> 时积分发散。</p>
+<p><strong>例 3</strong>　<eq> \int_{-\infty}^{+\infty}\sin x\,\mathrm{d}x </eq> 是发散的积分。这是因为对任何 <eq> A </eq> 和 <eq> A&#x27; </eq>，</p>
+<section><eqn> \int_{A&#x27;}^A\sin x\,\mathrm{d}x=-\cos A+\cos A&#x27;, </eqn></section><p>当 <eq> A </eq> 与 <eq> A&#x27; </eq> 独立，并且 <eq> A\to+\infty </eq>，<eq> A&#x27;\to-\infty </eq> 时，上述极限显然不存在。</p>
+<p>但如果取 <eq> A&#x27;=-A </eq>，这时有</p>
+<section><eqn> \int_{-A}^A\sin x\,\mathrm{d}x=0, </eqn></section><p>从而又有</p>
+<section><eqn> \lim_{A\to+\infty}\int_{-A}^A\sin x\,\mathrm{d}x=0, </eqn></section><p>却不能断言 <eq> \int_{-\infty}^{+\infty}\sin x\,\mathrm{d}x </eq> 收敛。这是因为 <eq> A\to+\infty </eq> 和 <eq> A&#x27;\to-\infty </eq> 不是独立的。</p>
+<p><strong>例 4</strong>　判定 <eq> \int_1^{+\infty}\dfrac{\sin x}{x\sqrt{1+x^2}}\,\mathrm{d}x </eq> 的收敛性。</p>
+<p><strong>解</strong>　因为</p>
+<section><eqn> \left|\frac{\sin x}{x\sqrt{1+x^2}}\right|\le\frac{1}{x^{\frac{3}{2}}}, </eqn></section><p>所以积分绝对收敛。</p>
+<p><strong>例 5</strong>　对于任何 <eq> \alpha </eq>，<eq> \int_1^{+\infty}x^{\alpha}\mathrm{e}^{-x}\,\mathrm{d}x </eq> 收敛。</p>
+<p>因为对于任何固定的 <eq> \alpha </eq>，<eq> \lim\limits_{x\to+\infty}x^2\left(x^{\alpha}\mathrm{e}^{-x}\right)=0 </eq>，由柯西判别法的极限形式知积分收敛。</p>
+<p><strong>例 6</strong>　讨论积分 <eq> \int_2^{+\infty}\dfrac{\mathrm{d}x}{x^{\lambda}\ln x} </eq> 的收敛性。</p>
+<p><strong>解</strong>　当 <eq> \lambda&gt;1 </eq> 时，有 <eq> \dfrac{1}{x^{\lambda}\ln x}&lt;\dfrac{1}{x^{\lambda}} </eq>（其中 <eq> x&gt;\mathrm{e} </eq>），而 <eq> \int_2^{+\infty}\dfrac{\mathrm{d}x}{x^{\lambda}} </eq> 收敛，所以 <eq> \int_2^{+\infty}\dfrac{\mathrm{d}x}{x^{\lambda}\ln x} </eq> 收敛。</p>
+<p>当 <eq> \lambda&lt;1 </eq> 时，存在 <eq> \beta </eq> 满足 <eq> \lambda&lt;\beta&lt;1 </eq>，由 <eq> \lim\limits_{x\to+\infty}x^{\beta}\cdot\dfrac{1}{x^{\lambda}\ln x}=+\infty </eq>，得出 <eq> \int_2^{+\infty}\dfrac{\mathrm{d}x}{x^{\lambda}\ln x} </eq> 发散。</p>
+<p>当 <eq> \lambda=1 </eq> 时，<eq> \int_2^{+\infty}\dfrac{\mathrm{d}x}{x\ln x}=\ln\ln x\Big|_2^{+\infty}=+\infty </eq>，所以积分发散。综合起来，<eq> \int_2^{+\infty}\dfrac{\mathrm{d}x}{x^{\lambda}\ln x} </eq> 当 <eq> \lambda&gt;1 </eq> 时收敛，当 <eq> \lambda\le 1 </eq> 时发散。</p>
+<p><strong>例 7</strong>　积分 <eq> \int_1^{+\infty}\dfrac{\sin x}{x}\,\mathrm{d}x </eq> 收敛，而不绝对收敛。</p>
+<p>因为 <eq> \left|\int_1^A\sin x\,\mathrm{d}x\right|=|\cos A-\cos 1|\le 2 </eq>，又由 <eq> \dfrac{1}{x} </eq> 单调而且当 <eq> x\to+\infty </eq> 时趋于零，由狄利克雷判别法知 <eq> \int_1^{+\infty}\dfrac{\sin x}{x}\,\mathrm{d}x </eq> 收敛。但</p>
+<section><eqn> \left|\frac{\sin x}{x}\right|\ge\frac{\sin^2 x}{x}=\frac{1}{2x}-\frac{\cos 2x}{2x}, </eqn></section><p>考虑 <eq> \int_1^{+\infty}\dfrac{\cos 2x}{2x}\,\mathrm{d}x </eq>，因为 <eq> \left|\int_1^A\cos 2x\,\mathrm{d}x\right|=\dfrac{1}{2}|\sin 2A-\sin 2|\le 1 </eq> 以及 <eq> \dfrac{1}{2x}\to 0 </eq>（<eq> x\to+\infty </eq> 时，单调地趋于 <eq> 0 </eq>），应用狄利克雷判别法得 <eq> \int_1^{+\infty}\dfrac{\cos 2x}{2x}\,\mathrm{d}x </eq> 收敛，然而 <eq> \int_1^{+\infty}\dfrac{\mathrm{d}x}{2x} </eq> 发散，所以 <eq> \int_1^{+\infty}\dfrac{|\sin x|}{x}\,\mathrm{d}x </eq> 发散。</p>
+<p>作为习题，请读者证明 <eq> \int_1^{+\infty}\dfrac{\sin x}{x^{\lambda}}\,\mathrm{d}x </eq> 和 <eq> \int_1^{+\infty}\dfrac{\cos x}{x^{\lambda}}\,\mathrm{d}x </eq> 当 <eq> 0&lt;\lambda&lt;1 </eq> 时收敛，但非绝对收敛。</p>
+<p><strong>例 8</strong>　积分 <eq> \int_1^{+\infty}\dfrac{\sin x\cdot\arctan x}{x^{\lambda}}\,\mathrm{d}x\ (0&lt;\lambda\le 1) </eq> 收敛。</p>
+<p>因为 <eq> \int_1^{+\infty}\dfrac{\sin x}{x^{\lambda}}\,\mathrm{d}x </eq> 收敛，又 <eq> \arctan x </eq> 在 <eq> [1,+\infty) </eq> 上单调有界，由阿贝尔判别法知道所讨论的积分是收敛的。</p>
+<p><strong>例 9</strong>　积分 <eq> \int_0^{+\infty}\sin(x^2)\,\mathrm{d}x </eq> 和 <eq> \int_0^{+\infty}\cos(x^2)\,\mathrm{d}x </eq> 都收敛。</p>
+<p>考虑第一个积分。作代换 <eq> t=x^2 </eq>，</p>
+<section><eqn> \int_0^{+\infty}\sin(x^2)\,\mathrm{d}x=\frac{1}{2}\int_0^{+\infty}\frac{\sin t}{\sqrt{t}}\,\mathrm{d}t, </eqn></section><p>对任何 <eq> A&gt;0 </eq>，<eq> \left|\int_0^A\sin t\,\mathrm{d}t\right|\le 2 </eq>，并且 <eq> \dfrac{1}{\sqrt{t}} </eq> 在 <eq> [0,+\infty) </eq> 内单调，<eq> \dfrac{1}{\sqrt{t}}\to 0\ (t\to+\infty) </eq>，由狄利克雷判别法，得 <eq> \int_0^{+\infty}\dfrac{\sin t}{\sqrt{t}}\,\mathrm{d}t </eq> 收敛，所以 <eq> \int_0^{+\infty}\sin(x^2)\,\mathrm{d}x </eq> 也收敛。</p>
+<p>同样可以得到 <eq> \int_0^{+\infty}\cos(x^2)\,\mathrm{d}x </eq> 收敛。</p>
+<p>这个例子还表明一个事实：若 <eq> \int_0^{+\infty}f(x)\,\mathrm{d}x </eq> 收敛，但未必有 <eq> \lim\limits_{x\to+\infty}f(x)=0 </eq>。</p>
+<hr>
+<h2 id="§2-无界函数的反常积分">§2 无界函数的反常积分</h2>
+<h3 id="定义与定理-2">定义与定理</h3>
+<p><strong>定义</strong>　设函数 <eq> f(x) </eq> 在 <eq> x=b </eq> 点的任一左邻域无界（称 <eq> b </eq> 点为 <eq> f(x) </eq> 的奇点），但对于任意充分小的正数 <eq> \eta </eq>，<eq> f(x) </eq> 在 <eq> [a,b-\eta] </eq> 上可积，则称积分</p>
+<section><eqn> \int_a^b f(x)\,\mathrm{d}x </eqn></section><p>是无界函数 <eq> f(x) </eq> 在 <eq> [a,b] </eq> 上的反常积分。这一积分是否存在，以及它的积分值是多少，现在讨论如下。令</p>
+<section><eqn> \phi(\eta)=\int_a^{b-\eta}f(x)\,\mathrm{d}x, </eqn></section><p>如果 <eq> \lim\limits_{\eta\to 0}\phi(\eta) </eq> 存在，则称此极限是上述反常积分的积分值，亦即</p>
+<section><eqn> \int_a^b f(x)\,\mathrm{d}x=\lim_{\eta\to 0}\int_a^{b-\eta}f(x)\,\mathrm{d}x. </eqn></section><p>并称无界函数 <eq> f(x) </eq> 在 <eq> [a,b] </eq> 上可积，又称反常积分 <eq> \int_a^b f(x)\,\mathrm{d}x </eq> 收敛。如果上述的极限不存在，就说积分 <eq> \int_a^b f(x)\,\mathrm{d}x </eq> 发散。</p>
+<p>如果 <eq> x=a </eq> 是 <eq> f(x) </eq> 的奇点，可以相仿地给出定义。另外，如果 <eq> f(x) </eq> 在 <eq> [a,b] </eq> 内部有一个奇点 <eq> c </eq>，<eq> a&lt;c&lt;b </eq>，就分别考察 <eq> \int_a^c f(x)\,\mathrm{d}x </eq> 和 <eq> \int_c^b f(x)\,\mathrm{d}x </eq>，如果后两者都收敛，就称 <eq> \int_a^b f(x)\,\mathrm{d}x </eq> 收敛，并且 <eq> \int_a^b f(x)\,\mathrm{d}x=\int_a^c f(x)\,\mathrm{d}x+\int_c^b f(x)\,\mathrm{d}x </eq>。即</p>
+<section><eqn> \int_a^b f(x)\,\mathrm{d}x=\lim_{\eta\to+0}\int_a^{c-\eta}f(x)\,\mathrm{d}x+\lim_{\eta&#x27;\to+0}\int_{c+\eta&#x27;}^b f(x)\,\mathrm{d}x, </eqn></section><p>其中 <eq> \eta </eq> 和 <eq> \eta&#x27; </eq> 是相互独立地趋于 <eq> +0 </eq>。</p>
+<p><strong>柯西收敛原理</strong>　若 <eq> f(x) </eq> 在 <eq> x=a </eq> 有奇点，<eq> \int_a^b f(x)\,\mathrm{d}x </eq> 收敛的充要条件是：对任意给定的 <eq> \varepsilon&gt;0 </eq>，存在 <eq> \delta&gt;0 </eq>，当 <eq> 0&lt;\eta,\eta&#x27;&lt;\delta </eq> 时总有</p>
+<section><eqn> \left|\int_{a+\eta}^{a+\eta&#x27;}f(x)\,\mathrm{d}x\right|&lt;\varepsilon. </eqn></section><p><strong>柯西判别法</strong>　设 <eq> x=a </eq> 是 <eq> f(x) </eq> 的奇点，如果 <eq> |f(x)|\le\dfrac{c}{(x-a)^p}\ (c&gt;0) </eq>，<eq> p&lt;1 </eq>，那么 <eq> \int_a^b f(x)\,\mathrm{d}x </eq> 绝对收敛。</p>
+<p>如果 <eq> |f(x)|\ge\dfrac{c}{(x-a)^p}\ (c&gt;0) </eq>，<eq> p\ge 1 </eq>，那么 <eq> \int_a^b|f(x)|\,\mathrm{d}x </eq> 发散。</p>
+<p><strong>柯西判别法的极限形式</strong>　设</p>
+<section><eqn> \lim_{x\to a}(x-a)^p|f(x)|=k, </eqn></section><p>如果 <eq> 0\le k&lt;\infty </eq>，<eq> p&lt;1 </eq>，那么 <eq> \int_a^b f(x)\,\mathrm{d}x </eq> 为绝对收敛；</p>
+<p>如果 <eq> 0&lt;k\le\infty </eq>，<eq> p\ge 1 </eq>，那么 <eq> \int_a^b|f(x)|\,\mathrm{d}x </eq> 发散。</p>
+<p><strong>阿贝尔判别法</strong>　设 <eq> f(x) </eq> 在 <eq> x=a </eq> 有奇点，<eq> \int_a^b f(x)\,\mathrm{d}x </eq> 收敛，<eq> g(x) </eq> 单调有界，那么积分 <eq> \int_a^b f(x)g(x)\,\mathrm{d}x </eq> 收敛。</p>
+<p><strong>狄利克雷判别法</strong>　设 <eq> f(x) </eq> 在 <eq> x=a </eq> 有奇点，<eq> \int_{a+\eta}^b f(x)\,\mathrm{d}x </eq> 是 <eq> \eta </eq> 的有界函数，<eq> g(x) </eq> 单调且当 <eq> x\to a </eq> 时趋于零，那么积分 <eq> \int_a^b f(x)g(x)\,\mathrm{d}x </eq> 收敛。</p>
+<p>对 <eq> \int_{a+\eta}^{a+\eta&#x27;}f(x)g(x)\,\mathrm{d}x </eq> 应用第二中值定理可以证明上面的两个结论。</p>
+<p><strong>定义</strong>　设 <eq> f(x) </eq> 在 <eq> [a,b] </eq> 内无界，<eq> c </eq> 是唯一奇点，<eq> a&lt;c&lt;b </eq>，如果</p>
+<section><eqn> \lim_{\eta\to 0}\left[\int_a^{c-\eta}f(x)\,\mathrm{d}x+\int_{c+\eta}^b f(x)\,\mathrm{d}x\right] </eqn></section><p>存在（注意，<eq> c-\eta </eq> 与 <eq> c+\eta </eq> 中的 <eq> \eta </eq> 是同一个正数），就称此极限是反常积分 <eq> \int_a^b f(x)\,\mathrm{d}x </eq> 的柯西主值，记为</p>
+<section><eqn> \mathrm{P.V.}\int_a^b f(x)\,\mathrm{d}x=\lim_{\eta\to 0}\left[\int_a^{c-\eta}f(x)\,\mathrm{d}x+\int_{c+\eta}^b f(x)\,\mathrm{d}x\right]. </eqn></section><p><eq> \mathrm{P.V.} </eq> 是 Principal Value 的缩写。</p>
+<p>同样的，对于无穷限的反常积分，柯西主值为</p>
+<section><eqn> \mathrm{P.V.}\int_{-\infty}^{+\infty}f(x)\,\mathrm{d}x=\lim_{A\to+\infty}\int_{-A}^A f(x)\,\mathrm{d}x. </eqn></section><h3 id="例题-2">例题</h3>
+<p><strong>例 1</strong>　讨论积分 <eq> \int_a^b\dfrac{\mathrm{d}x}{(x-a)^p}\ (p&gt;0) </eq> 的收敛性。</p>
+<p>当 <eq> p&gt;0 </eq> 时，<eq> x=a </eq> 是 <eq> \dfrac{1}{(x-a)^p} </eq> 的奇点。</p>
+<p>当 <eq> p\ne 1 </eq> 时</p>
+<section><eqn> \int_{a+\eta}^b\frac{\mathrm{d}x}{(x-a)^p}=\frac{1}{1-p}(x-a)^{1-p}\Big|_{a+\eta}^b=\frac{1}{1-p}\left[(b-a)^{1-p}-\eta^{1-p}\right], </eqn></section><section><eqn> \lim_{\eta\to+0}\int_{a+\eta}^b\frac{\mathrm{d}x}{(x-a)^p}=\begin{cases}\dfrac{1}{1-p}(b-a)^{1-p}, &amp; p&lt;1,\\[2mm] +\infty, &amp; p&gt;1.\end{cases} </eqn></section><p>当 <eq> p=1 </eq> 时</p>
+<section><eqn> \int_{a+\eta}^b\frac{\mathrm{d}x}{x-a}=\ln(x-a)\Big|_{a+\eta}^b=\ln(b-a)-\ln\eta\to+\infty\qquad(\eta\to+0). </eqn></section><p>所以，当 <eq> p&lt;1 </eq> 时，积分 <eq> \int_a^b\dfrac{\mathrm{d}x}{(x-a)^p} </eq> 收敛于 <eq> \dfrac{1}{1-p}(b-a)^{1-p} </eq>，亦即</p>
+<section><eqn> \int_a^b\frac{\mathrm{d}x}{(x-a)^p}=\frac{1}{1-p}(b-a)^{1-p}; </eqn></section><p>当 <eq> p\ge 1 </eq> 时，积分发散。</p>
+<p>对于积分 <eq> \int_a^b\dfrac{\mathrm{d}x}{(b-x)^p} </eq> 的收敛性有相仿的结论。</p>
+<p>并由此不难获得 <eq> \int_a^b\dfrac{\mathrm{d}x}{(x-a)^p(b-x)^q}\ (p&gt;0,q&gt;0) </eq>，只有当 <eq> p&lt;1,q&lt;1 </eq> 时收敛，其他情形都发散。</p>
+<p><strong>例 2</strong>　讨论积分 <eq> \int_0^1\dfrac{\mathrm{d}x}{\sqrt{1-x^2}} </eq> 的收敛性。</p>
+<p><eq> x=1 </eq> 是被积函数的奇点。</p>
+<section><eqn> \int_0^{1-\eta}\frac{\mathrm{d}x}{\sqrt{1-x^2}}=\arcsin x\Big|_0^{1-\eta}=\arcsin(1-\eta)\to\frac{\pi}{2}\qquad(\eta\to 0). </eqn></section><p>所讨论的积分收敛，并且 <eq> \int_0^1\dfrac{\mathrm{d}x}{\sqrt{1-x^2}}=\dfrac{\pi}{2} </eq>。</p>
+<p><strong>例 3</strong>　讨论 <eq> \int_0^1\dfrac{\ln x}{\sqrt{x}}\,\mathrm{d}x </eq> 的收敛性。</p>
+<p>因为 <eq> \lim\limits_{x\to+0}x^{\frac{3}{4}}\dfrac{\ln x}{\sqrt{x}}=\lim\limits_{x\to+0}x^{\frac{1}{4}}\ln x=0 </eq>，所以 <eq> \int_0^1\dfrac{\ln x}{\sqrt{x}}\,\mathrm{d}x </eq> 收敛。</p>
+<p><strong>例 4</strong>　讨论积分 <eq> \int_0^{+\infty}\dfrac{\ln x\,\mathrm{d}x}{x^p|1-x|^q}\ (p&gt;0,\ q&gt;0) </eq> 的敛散性。</p>
+<p>将积分写为</p>
+<section><eqn> \begin{aligned}
+\int_0^{+\infty}\frac{\ln x\,\mathrm{d}x}{x^p|1-x|^q}&amp;=\left\{\int_0^{1/2}+\int_{1/2}^1+\int_1^2+\int_2^{+\infty}\right\}\frac{\ln x\,\mathrm{d}x}{x^p|1-x|^q}\\
+&amp;=I_1+I_2+I_3+I_4,
+\end{aligned} </eqn></section><p>在 <eq> I_1 </eq> 中 <eq> 0 </eq> 是奇点，在 <eq> I_2 </eq> 和 <eq> I_3 </eq> 中 <eq> 1 </eq> 是奇点，<eq> I_4 </eq> 是无穷限反常积分。</p>
+<p>讨论 <eq> I_1 </eq>，当 <eq> p\ge 1 </eq> 时 <eq> I_1 </eq> 发散。当 <eq> p&lt;1 </eq> 时，取 <eq> \alpha </eq> 使 <eq> p&lt;\alpha&lt;1 </eq>，有 <eq> \dfrac{\ln x}{x^p}=\dfrac{1}{x^\alpha}x^{\alpha-p}\ln x </eq>，而 <eq> x^{\alpha-p}\ln x\to 0\ (x\to+0) </eq>，所以 <eq> \dfrac{\ln x}{x^p}&lt;\dfrac{1}{x^\alpha} </eq>，而 <eq> \int_0^{1/2}\dfrac{\mathrm{d}x}{x^\alpha} </eq> 收敛，故 <eq> p&lt;1 </eq> 时 <eq> I_1 </eq> 收敛。</p>
+<p>讨论 <eq> I_2 </eq>，因为 <eq> \ln x=\ln[1+(x-1)]\sim x-1\ (x\to 1) </eq>，所以 <eq> \dfrac{\ln x}{|x-1|^q}\sim\dfrac{-1}{|x-1|^{q-1}}\ (x\to 1-0) </eq>，于是当 <eq> q-1&lt;1 </eq> 即 <eq> q&lt;2 </eq> 时 <eq> I_2 </eq> 收敛，<eq> q\ge 2 </eq> 时 <eq> I_2 </eq> 发散。</p>
+<p>讨论 <eq> I_3 </eq>，和 <eq> I_2 </eq> 相同，当 <eq> q&lt;2 </eq> 时 <eq> I_3 </eq> 收敛，当 <eq> q\ge 2 </eq> 时 <eq> I_3 </eq> 发散。</p>
+<p>讨论 <eq> I_4 </eq>，因为 <eq> x^p|1-x|^q\sim x^{p+q}\ (x\to+\infty) </eq>，得 <eq> p+q&gt;1 </eq> 时 <eq> I_4 </eq> 收敛（这是因为对任何 <eq> \alpha&gt;0 </eq>，<eq> \ln x\ll x^{\alpha}\ (x\to+\infty) </eq>，与 <eq> x^{p+q} </eq> 相比，<eq> \ln x </eq> 可以不予考虑）。当 <eq> p+q\le 1 </eq> 时 <eq> I_4 </eq> 发散。</p>
+<p>概括起来，当 <eq> p&lt;1 </eq>，<eq> q&lt;2 </eq>，<eq> p+q&gt;1 </eq> 时积分收敛，其他情形积分发散。</p>
+<p><strong>例 5</strong>　讨论积分 <eq> \int_0^1\dfrac{\sin\dfrac{1}{x}}{x^r}\,\mathrm{d}x\ (0&lt;r\le 2) </eq> 的收敛情形。</p>
+<p>当 <eq> 0&lt;r&lt;1 </eq>，<eq> \left|\dfrac{\sin\dfrac{1}{x}}{x^r}\right|\le\dfrac{1}{x^r} </eq>，积分绝对收敛。</p>
+<p>又</p>
+<section><eqn> \left|\int_\eta^1\frac{1}{x^2}\sin\frac{1}{x}\,\mathrm{d}x\right|\le\left|\cos 1-\cos\frac{1}{\eta}\right|\le 2, </eqn></section><section><eqn> \int_0^1\frac{\sin\dfrac{1}{x}}{x^r}\,\mathrm{d}x=\int_0^1 x^{2-r}\cdot\frac{1}{x^2}\sin\frac{1}{x}\,\mathrm{d}x </eqn></section><p>当 <eq> 2-r&gt;0 </eq> 即 <eq> r&lt;2 </eq> 时，由狄利克雷判别法，从 <eq> x^{2-r} </eq> 单调趋向于零（<eq> x\to 0 </eq>）推知积分收敛。</p>
+<p>当 <eq> r=2 </eq> 时，<eq> \int_\eta^1\dfrac{1}{x^2}\sin\dfrac{1}{x}\,\mathrm{d}x=\cos\dfrac{1}{\eta}-\cos 1 </eq>，当 <eq> \eta\to 0 </eq> 时无极限，所以积分 <eq> \int_0^1\dfrac{\sin\dfrac{1}{x}}{x^2}\,\mathrm{d}x </eq> 发散。</p>
+<p><strong>例 6</strong>　设 <eq> a&lt;c&lt;b </eq>，求 <eq> \int_a^b\dfrac{\mathrm{d}x}{x-c} </eq> 的主值。</p>
+<p><strong>解</strong>　容易知道，这一反常积分是发散的，但</p>
+<section><eqn> \begin{aligned}
+\mathrm{P.V.}\int_a^b\frac{\mathrm{d}x}{x-c}&amp;=\lim_{\eta\to 0}\left[\int_a^{c-\eta}\frac{\mathrm{d}x}{x-c}+\int_{c+\eta}^b\frac{\mathrm{d}x}{x-c}\right]\\
+&amp;=\lim_{\eta\to 0}\left[\ln(c-x)\Big|_a^{c-\eta}+\ln(x-c)\Big|_{c+\eta}^b\right]\\
+&amp;=\ln\frac{b-c}{c-a}.
+\end{aligned} </eqn></section>]]></content>
+      <categories>
+        <category>Mathematics</category>
+        <category>数学分析</category>
+      </categories>
+  </entry>
+  <entry>
+    <title>数分笔记 · 阿贝尔判别法与狄利克雷判别法总览</title>
+    <url>/2026/11/04/analysis-abel-dirichlet-overview/</url>
+    <content><![CDATA[<h2 id="一、结论">一、结论</h2>
+<p>数项级数、无穷限反常积分、无界函数反常积分、函数项级数、含参变量的反常积分五类对象上，阿贝尔判别法与狄利克雷判别法做的是同一件事：判断</p>
+<section><eqn> \sum a_n b_n \quad\text{或}\quad \int f g\,\mathrm{d}x </eqn></section><p>是否收敛。两个因子中，一个要求「本身收敛」或「部分和（部分积分）有界」，另一个要求「单调」。</p>
+<p>两条判别法的条件区别只有一处：</p>
+<ul>
+<li><strong>阿贝尔判别法</strong>：要求 <eq> b </eq> 的级数（或积分）<strong>本身收敛</strong>，要求 <eq> a </eq>（或 <eq> g </eq>）<strong>单调有界</strong>。</li>
+<li><strong>狄利克雷判别法</strong>：要求 <eq> b </eq> 的部分和（部分积分）<strong>有界</strong>，但要求 <eq> a </eq>（或 <eq> g </eq>）<strong>单调且趋于零</strong>。</li>
+</ul>
+<p>所以先看 <eq> b </eq>：<eq> b </eq> 的级数（积分）本身收敛就用阿贝尔判别法，只是部分和有界而本身不收敛（如 <eq> \sin x </eq>、<eq> (-1)^{n+1} </eq>）就用狄利克雷判别法。</p>
+<h2 id="二、五种情形的对照">二、五种情形的对照</h2>
+<table>
+<thead>
+<tr>
+<th>对象</th>
+<th>阿贝尔判别法</th>
+<th>狄利克雷判别法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>数项级数</strong><br><eq> \sum\limits_{n=1}^{\infty}a_n b_n </eq></td>
+<td>① <eq> \sum\limits_{n=1}^{\infty}b_n </eq> 收敛<br>② <eq> \{a_n\} </eq> 单调有界，<eq> \lvert a_n\rvert\le K </eq></td>
+<td>① <eq> \sum\limits_{n=1}^{\infty}b_n </eq> 的部分和 <eq> B_n </eq> 有界，<eq> \lvert B_n\rvert\le M </eq><br>② <eq> \{a_n\} </eq> 单调，且 <eq> a_n\to 0 </eq></td>
+</tr>
+<tr>
+<td><strong>无穷限反常积分</strong><br><eq> \int_a^{+\infty}f g\,\mathrm{d}x </eq></td>
+<td>① <eq> \int_a^{+\infty}f\,\mathrm{d}x </eq> 收敛<br>② <eq> g </eq> 单调有界</td>
+<td>① <eq> \left\lvert\int_a^A f\,\mathrm{d}x\right\rvert\le K </eq> 对一切 <eq> A&gt;a </eq> 成立<br>② <eq> g </eq> 单调，且 <eq> g\to 0\ (x\to+\infty) </eq></td>
+</tr>
+<tr>
+<td><strong>无界函数反常积分</strong><br><eq> \int_a^b f g\,\mathrm{d}x </eq>（<eq> a </eq> 为奇点）</td>
+<td>① <eq> \int_a^b f\,\mathrm{d}x </eq> 收敛<br>② <eq> g </eq> 单调有界</td>
+<td>① <eq> \int_{a+\eta}^b f\,\mathrm{d}x </eq> 是 <eq> \eta </eq> 的有界函数<br>② <eq> g </eq> 单调，且 <eq> g\to 0\ (x\to a) </eq></td>
+</tr>
+<tr>
+<td><strong>函数项级数</strong><br><eq> \sum\limits_{n=1}^{\infty}a_n(x)b_n(x) </eq> 在 <eq> X </eq> 上一致收敛</td>
+<td>① <eq> \sum\limits_{n=1}^{\infty}b_n(x) </eq> 在 <eq> X </eq> 上<strong>一致</strong>收敛<br>② 每个 <eq> x </eq> 上 <eq> \{a_n(x)\} </eq> 单调，且<strong>一致有界</strong> <eq> \lvert a_n(x)\rvert\le L </eq></td>
+<td>① <eq> \sum\limits_{n=1}^{\infty}b_n(x) </eq> 的部分和 <eq> B_n(x) </eq> 在 <eq> X </eq> 上<strong>一致</strong>有界<br>② 每个 <eq> x </eq> 上 <eq> \{a_n(x)\} </eq> 单调，且 <eq> \{a_n(x)\} </eq> <strong>一致</strong>收敛于零</td>
+</tr>
+<tr>
+<td><strong>含参变量的反常积分</strong><br><eq> \int_a^{+\infty}f(x,y)g(x,y)\,\mathrm{d}x </eq> 关于 <eq> y </eq> 在 <eq> [c,d] </eq> 上一致收敛</td>
+<td>① <eq> \int_a^{+\infty}f(x,y)\,\mathrm{d}x </eq> 关于 <eq> y\in[c,d] </eq> <strong>一致</strong>收敛<br>② <eq> g(x,y) </eq> 对 <eq> x </eq> 单调，且关于 <eq> y </eq> 为<strong>一致有界</strong>：<eq> \lvert g(x,y)\rvert&lt;L </eq></td>
+<td>① <eq> \left\lvert\int_a^A f(x,y)\,\mathrm{d}x\right\rvert\le K </eq> 对 <eq> A\ge a </eq>、<eq> y\in[c,d] </eq> <strong>一致</strong>有界<br>② <eq> g(x,y) </eq> 对 <eq> x </eq> 单调，且当 <eq> x\to+\infty </eq> 时关于 <eq> y\in[c,d] </eq> <strong>一致</strong>趋于零</td>
+</tr>
+</tbody>
+</table>
+<p>从数项级数推广到函数项级数、或推广到含参变量的反常积分，唯一需要改动的地方是把所有「有界」「收敛」加强为「一致有界」「一致收敛」。</p>
+<h2 id="三、证明所依据的工具">三、证明所依据的工具</h2>
+<p>五种情形用的是同一个方法，只是分部求和的对象不同：</p>
+<table>
+<thead>
+<tr>
+<th>对象</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>数项级数、函数项级数</td>
+<td><strong>阿贝尔变换</strong>，进而用<strong>阿贝尔引理</strong></td>
+</tr>
+<tr>
+<td>反常积分、含参变量的反常积分</td>
+<td><strong>第二中值定理</strong>（分部积分形式）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>阿贝尔变换</strong>　记 <eq> B_i=b_1+b_2+\cdots+b_i </eq>，则</p>
+<section><eqn> \sum_{i=1}^{m}a_i b_i=\sum_{i=1}^{m-1}(a_i-a_{i+1})B_i+a_m B_m. </eqn></section><p>它把逐项乘积改写为「相邻差乘以部分和」。因为 <eq> \{a_i\} </eq> 单调，所有 <eq> a_i-a_{i+1} </eq> 同号，于是差分的绝对值可以直接相加，得到</p>
+<p><strong>阿贝尔引理</strong>　若 <eq> \{a_i\} </eq> 单调，且 <eq> \lvert B_i\rvert\le M </eq>，则</p>
+<section><eqn> \left|\sum_{i=1}^{m}a_i b_i\right|\le M\left(\lvert a_1\rvert+2\lvert a_m\rvert\right). </eqn></section><p><strong>积分形式（第二中值定理）</strong>　<eq> g </eq> 单调时，在 <eq> [A,A&#x27;] </eq> 上存在 <eq> \xi </eq> 使</p>
+<section><eqn> \int_A^{A&#x27;}f(x)g(x)\,\mathrm{d}x=g(A)\int_A^{\xi}f(x)\,\mathrm{d}x+g(A&#x27;)\int_{\xi}^{A&#x27;}f(x)\,\mathrm{d}x. </eqn></section><p>两者得到的形式相同：右端都是「<eq> f </eq> 的局部积分或部分和」乘以「<eq> g </eq> 或 <eq> a </eq> 的值」。由于 <eq> f </eq> 的局部积分（部分和）被 <eq> \varepsilon </eq> 控制、<eq> g </eq> 有界或趋于零，整体被 <eq> \varepsilon </eq> 的常数倍控制，再用柯西收敛原理即得收敛。</p>
+<h2 id="四、逻辑关系">四、逻辑关系</h2>
+<section><eqn> \text{狄利克雷判别法}\ \Longrightarrow\ \text{阿贝尔判别法}\ \Longrightarrow\ \text{莱布尼茨定理} </eqn></section><p><strong>狄利克雷判别法推出阿贝尔判别法</strong>　由阿贝尔判别法的条件知 <eq> \{a_n\} </eq> 单调有界，故极限存在，记 <eq> a=\lim\limits_{n\to\infty}a_n </eq>。于是</p>
+<section><eqn> \sum_{n=1}^{\infty}a_n b_n=\sum_{n=1}^{\infty}(a_n-a)b_n+a\sum_{n=1}^{\infty}b_n . </eqn></section><p>右端第一项：<eq> \{a_n-a\} </eq> 单调趋于零，而 <eq> \sum b_n </eq> 的部分和有界，符合狄利克雷判别法的条件；第二项是常数乘收敛级数。故和收敛。</p>
+<p><strong>狄利克雷判别法推出莱布尼茨定理</strong>　取 <eq> a_n=u_n </eq>（单调趋于零）、<eq> b_n=(-1)^{n+1} </eq>，其部分和只在 <eq> 1 </eq> 与 <eq> 0 </eq> 之间取值，有界。狄利克雷判别法的条件成立，即得莱布尼茨定理。</p>
+<p>所以理论上只需记住狄利克雷判别法一条。但实际做题时，阿贝尔判别法与莱布尼茨定理的条件更好验证，用起来更直接。</p>
+<h2 id="五、选用对照">五、选用对照</h2>
+<table>
+<thead>
+<tr>
+<th>遇到</th>
+<th>选</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><eq> \sum a_n\sin nx </eq>、<eq> \sum a_n\cos nx </eq>，其中 <eq> a_n </eq> 单调趋于零</td>
+<td><strong>狄利克雷判别法</strong>（<eq> \sum\sin nx </eq> 的部分和有界）</td>
+</tr>
+<tr>
+<td>已知 <eq> \sum u_n </eq> 收敛，问 <eq> \sum\dfrac{u_n}{n} </eq>、<eq> \sum\dfrac{u_n}{\sqrt{n}} </eq>、<eq> \sum\dfrac{nu_n}{n+1} </eq> 是否收敛</td>
+<td><strong>阿贝尔判别法</strong>（<eq> \sum u_n </eq> 收敛，<eq> \left\{\frac1n\right\} </eq> 单调有界）</td>
+</tr>
+<tr>
+<td><eq> \sum(-1)^{n+1}u_n </eq>，<eq> u_n </eq> 单调趋于零</td>
+<td><strong>莱布尼茨定理</strong>（狄利克雷判别法的特例）</td>
+</tr>
+<tr>
+<td><eq> \int_1^{+\infty}\dfrac{\sin x}{x}\,\mathrm{d}x </eq></td>
+<td><strong>狄利克雷判别法</strong>（<eq> \int\sin x\,\mathrm{d}x </eq> 有界，<eq> \frac1x\searrow 0 </eq>）</td>
+</tr>
+<tr>
+<td><eq> \int_1^{+\infty}\dfrac{\sin x}{x^{\lambda}}\arctan x\,\mathrm{d}x </eq></td>
+<td><strong>阿贝尔判别法</strong>（<eq> \int\frac{\sin x}{x^\lambda}\,\mathrm{d}x </eq> 收敛，<eq> \arctan x </eq> 单调有界）</td>
+</tr>
+<tr>
+<td>幂级数在端点 <eq> x=\pm R </eq> 处的一致收敛</td>
+<td><strong>阿贝尔判别法</strong>（用于证明阿贝尔第二定理）</td>
+</tr>
+<tr>
+<td><eq> \int_0^{+\infty}e^{-\alpha x}\dfrac{\sin x}{x}\,\mathrm{d}x </eq> 关于 <eq> \alpha </eq> 在 <eq> [0,+\infty) </eq> 上一致收敛</td>
+<td><strong>阿贝尔判别法</strong>（<eq> \int_0^{+\infty}\frac{\sin x}{x}\,\mathrm{d}x </eq> 收敛，与 <eq> \alpha </eq> 无关；<eq> e^{-\alpha x} </eq> 对 <eq> x </eq> 单调且 <eq> 0\le e^{-\alpha x}\le 1 </eq> 关于 <eq> \alpha </eq> 一致有界）</td>
+</tr>
+</tbody>
+</table>
+<h2 id="六、另外两条以阿贝尔命名、但不是判别法的定理">六、另外两条以阿贝尔命名、但不是判别法的定理</h2>
+<p>第十一章幂级数部分还有两条定理，很容易与阿贝尔判别法混淆，一并列出：</p>
+<p><strong>阿贝尔第一定理</strong>　若 <eq> \sum\limits_{n=0}^{\infty}a_n(x-x_0)^n </eq> 在点 <eq> x=\xi </eq> 收敛，那么它必在 <eq> \lvert x-x_0\rvert&lt;\lvert\xi-x_0\rvert </eq> 内绝对收敛；又若在 <eq> x=\xi </eq> 发散，则它必在 <eq> \lvert x-x_0\rvert&gt;\lvert\xi-x_0\rvert </eq> 也发散。</p>
+<p>这一条的作用是由一个点的收敛性决定整个区间的收敛性，从而定义收敛半径 <eq> R </eq>。</p>
+<p><strong>阿贝尔第二定理</strong>　若 <eq> \sum\limits_{n=0}^{\infty}a_n(x-x_0)^n </eq> 的收敛半径为 <eq> R </eq>，则此级数在 <eq> (x_0-R,x_0+R) </eq> 内的任一个闭区间 <eq> [a,b] </eq> 上一致收敛（即内闭一致收敛）；又若级数在 <eq> x_0+R </eq> 点收敛，则它必在 <eq> [a,x_0+R] </eq> 上一致收敛。同理，当级数在 <eq> x_0-R </eq> 收敛时可得类似结论。</p>
+<p>这一条的作用是把一致收敛延拓到端点，用来证明和函数在端点连续，例如不必实际求和即可断定 <eq> \arctan x </eq> 在 <eq> x=\pm1 </eq> 处仍等于对应的幂级数。</p>
+<h2 id="七、其余几章的情况">七、其余几章的情况</h2>
+<ul>
+<li><strong>第十二章（傅里叶级数）</strong>：没有再出现以阿贝尔、狄利克雷命名的判别法。本章的「傅里叶级数的收敛判别法」判定的是傅里叶级数在一点的收敛性（条件为左右极限与两个广义单侧导数都存在），证明中用到狄利克雷积分、黎曼引理、局部性定理、迪尼定理、利普希茨判别法。</li>
+<li><strong>第十七章（含参变量的积分）</strong>：只讨论含参变量积分的连续性、可微性、可积性（积分号下求导、积分号下积分），没有这两条判别法。</li>
+<li><strong>第十八章（含参变量的反常积分）</strong>：第 4 节给出阿贝尔判别法与狄利克雷判别法，用于判断含参变量反常积分的一致收敛，已并入第二节表格的最后一行。</li>
+</ul>
+]]></content>
+      <categories>
+        <category>Mathematics</category>
+        <category>数学分析</category>
+      </categories>
+  </entry>
+  <entry>
+    <title>龙利鱼和甲鱼粥</title>
+    <url>/2026/10/03/basa-and-turtle-congee/</url>
+    <content><![CDATA[<p>二食堂的孜然龙利鱼感觉是深圳蛇口甲鱼粥的下位替代。龙利鱼是配上小米粥，甲鱼粥是配上炸豆腐，都是一个炸的配上粥蘸着吃，且都有味道，不过一个主要在炸的东西上，一个主要在粥上。龙利鱼配小米粥刚开始几口特别好吃，吃饱了后就感觉腻了，而炸豆腐配甲鱼粥就算肚子饱了，嘴巴还是想吃，所以龙利鱼是甲鱼粥的下位替代。但这龙利鱼可能不是真的龙利鱼，毕竟半盘也就不到10块。</p>
+]]></content>
+      <categories>
+        <category>Life</category>
+      </categories>
+      <tags>
+        <tag>Musings</tag>
+      </tags>
   </entry>
   <entry>
     <title>数分笔记 · 第十一章 函数项级数与幂级数</title>
@@ -426,588 +678,6 @@ h, &amp; |x|&lt;\dfrac{\tau}{2},\\[2mm]
         <category>Mathematics</category>
         <category>数学分析</category>
       </categories>
-  </entry>
-  <entry>
-    <title>数分笔记 · 第十章 反常积分</title>
-    <url>/2026/11/01/analysis-10-improper-integrals/</url>
-    <content><![CDATA[<p><img src="/img/mindmap/ch10.png" alt="第十章 反常积分 思维导图"></p>
-<h2 id="§1-无穷限的反常积分">§1 无穷限的反常积分</h2>
-<h3 id="定义与定理">定义与定理</h3>
-<p><strong>定义</strong>　设函数 <eq> f(x) </eq> 在 <eq> [a,+\infty) </eq> 有定义，并且对于任意的 <eq> A\ (A&gt;a) </eq> 在区间 <eq> [a,A] </eq> 上可积。当极限</p>
-<section><eqn> \lim_{A\to+\infty}\int_a^A f(x)\,\mathrm{d}x </eqn></section><p>存在时，称这极限值为 <eq> f(x) </eq> 在区间 <eq> [a,+\infty) </eq> 上（或是从 <eq> a </eq> 到 <eq> +\infty </eq>）的反常积分的积分值，记作</p>
-<section><eqn> \int_a^{+\infty}f(x)\,\mathrm{d}x=\lim_{A\to+\infty}\int_a^A f(x)\,\mathrm{d}x, </eqn></section><p>这时也称积分 <eq> \int_a^{+\infty}f(x)\,\mathrm{d}x </eq> 是收敛的，它的值就是上述极限值。有时又称函数 <eq> f(x) </eq> 在 <eq> [a,+\infty) </eq> 可积。如果上述的极限不存在，称积分 <eq> \int_a^{+\infty}f(x)\,\mathrm{d}x </eq> 是发散的。</p>
-<p>类似地可定义反常积分 <eq> \int_{-\infty}^b f(x)\,\mathrm{d}x </eq> 的收敛和发散。</p>
-<p>对反常积分 <eq> \int_{-\infty}^{+\infty}f(x)\,\mathrm{d}x </eq>，当 <eq> \int_a^{+\infty}f(x)\,\mathrm{d}x </eq> 和 <eq> \int_{-\infty}^a f(x)\,\mathrm{d}x </eq> 都收敛时（<eq> a </eq> 是一个任意固定的数），就说 <eq> \int_{-\infty}^{+\infty}f(x)\,\mathrm{d}x </eq> 收敛，并且有</p>
-<section><eqn> \int_{-\infty}^{+\infty}f(x)\,\mathrm{d}x=\int_{-\infty}^a f(x)\,\mathrm{d}x+\int_a^{+\infty}f(x)\,\mathrm{d}x, </eqn></section><p>这时，显然有</p>
-<section><eqn> \int_{-\infty}^{+\infty}f(x)\,\mathrm{d}x=\lim_{\substack{A\to+\infty\\ A&#x27;\to-\infty}}\int_{A&#x27;}^{A}f(x)\,\mathrm{d}x. </eqn></section><p>必须注意的是：这里 <eq> A\to+\infty </eq> 和 <eq> A&#x27;\to-\infty </eq> 两者之间是独立变化的。如果上式右边的极限不存在，就称 <eq> \int_{-\infty}^{+\infty}f(x)\,\mathrm{d}x </eq> 发散。</p>
-<p>由定义不难知道，如果 <eq> f(x) </eq> 在 <eq> [a,+\infty) </eq> 连续，<eq> F(x) </eq> 是 <eq> f(x) </eq> 的原函数，并且 <eq> F(+\infty)=\lim\limits_{A\to+\infty}F(A) </eq> 存在，那么</p>
-<section><eqn> \int_a^{+\infty}f(x)\,\mathrm{d}x=F(+\infty)-F(a). </eqn></section><p>对 <eq> \int_{-\infty}^a f(x)\,\mathrm{d}x </eq> 和 <eq> \int_{-\infty}^{+\infty}f(x)\,\mathrm{d}x </eq> 也有相仿的结论。</p>
-<p>由于 <eq> \int_a^{+\infty}f(x)\,\mathrm{d}x </eq> 的收敛问题就是函数 <eq> I(A)=\int_a^A f(x)\,\mathrm{d}x </eq> 当 <eq> A\to+\infty </eq> 的收敛问题，所以根据函数极限存在的充要条件就可以得到反常积分收敛的充要条件如下：</p>
-<p><strong>柯西收敛原理</strong>　<eq> \int_a^{+\infty}f(x)\,\mathrm{d}x </eq> 收敛的充要条件是：对任意给定的 <eq> \varepsilon&gt;0 </eq>，存在 <eq> A&gt;0 </eq>，当 <eq> A&#x27;,A&#x27;&#x27;&gt;A </eq> 时，总有</p>
-<section><eqn> \left|\int_{A&#x27;}^{A&#x27;&#x27;}f(x)\,\mathrm{d}x\right|&lt;\varepsilon. </eqn></section><p><strong>定义</strong>　和无穷级数相仿，在反常积分中也有绝对收敛和条件收敛的概念：设对任何 <eq> A&gt;a </eq>，<eq> f(x) </eq> 在 <eq> [a,A] </eq> 上可积，并且 <eq> \int_a^{+\infty}|f(x)|\,\mathrm{d}x </eq> 收敛，就称 <eq> \int_a^{+\infty}f(x)\,\mathrm{d}x </eq> 绝对收敛。收敛但不绝对收敛的反常积分称为条件收敛。</p>
-<p><strong>比较判别法</strong>　如果对充分大的 <eq> x </eq>（亦即存在 <eq> x_0 </eq>，当 <eq> x\ge x_0 </eq> 时）有 <eq> |f(x)|\le\varphi(x) </eq>，而积分 <eq> \int_a^{+\infty}\varphi(x)\,\mathrm{d}x </eq> 收敛，那么积分 <eq> \int_a^{+\infty}f(x)\,\mathrm{d}x </eq> 绝对收敛；又如果对充分大的 <eq> x </eq> 有 <eq> |f(x)|\ge\varphi(x)\ge 0 </eq>，而积分 <eq> \int_a^{+\infty}\varphi(x)\,\mathrm{d}x </eq> 发散，那么积分 <eq> \int_a^{+\infty}|f(x)|\,\mathrm{d}x </eq> 发散。</p>
-<p>这个判别法可直接从收敛性定义推出，同时它有下面的极限形式。</p>
-<p><strong>比较判别法的极限形式</strong>　如果</p>
-<section><eqn> \lim_{x\to+\infty}\frac{|f(x)|}{\varphi(x)}=l,\qquad 0\le l&lt;+\infty, </eqn></section><p>且 <eq> \int_a^{+\infty}\varphi(x)\,\mathrm{d}x </eq> 收敛，那么积分 <eq> \int_a^{+\infty}f(x)\,\mathrm{d}x </eq> 绝对收敛。</p>
-<p>如果</p>
-<section><eqn> \lim_{x\to+\infty}\frac{|f(x)|}{\varphi(x)}=l,\qquad 0&lt;l\le+\infty, </eqn></section><p>且 <eq> \int_a^{+\infty}\varphi(x)\,\mathrm{d}x </eq> 发散，那么积分 <eq> \int_a^{+\infty}|f(x)|\,\mathrm{d}x </eq> 发散。</p>
-<p><strong>证明</strong>　如果 <eq> \lim\limits_{x\to+\infty}\dfrac{|f(x)|}{\varphi(x)}=l\ne 0 </eq>，那么对于 <eq> \varepsilon </eq>（使 <eq> l-\varepsilon&gt;0 </eq>），存在 <eq> x_0 </eq>，当 <eq> x\ge x_0 </eq> 时</p>
-<section><eqn> 0&lt;l-\varepsilon&lt;\frac{|f(x)|}{\varphi(x)}&lt;l+\varepsilon, </eqn></section><p>即</p>
-<section><eqn> (l-\varepsilon)\varphi(x)&lt;|f(x)|&lt;(l+\varepsilon)\varphi(x) </eqn></section><p>成立，显然 <eq> \int_a^{+\infty}\varphi(x)\,\mathrm{d}x </eq> 与 <eq> \int_a^{+\infty}|f(x)|\,\mathrm{d}x </eq> 同时收敛或发散。</p>
-<p>在 <eq> l=0 </eq>，<eq> l=\infty </eq> 时可以类似地证明。</p>
-<p>在上面的比较判别法中，取 <eq> \varphi(x)=\dfrac{c}{x^p}\ (c&gt;0) </eq>，就得到柯西判别法：</p>
-<p><strong>柯西判别法</strong>　如果 <eq> |f(x)|\le\dfrac{c}{x^p} </eq>，<eq> p&gt;1 </eq>，那么 <eq> \int_a^{+\infty}f(x)\,\mathrm{d}x </eq> 绝对收敛。</p>
-<p>如果 <eq> |f(x)|\ge\dfrac{c}{x^p} </eq>，<eq> p\le 1 </eq>，那么积分 <eq> \int_a^{+\infty}|f(x)|\,\mathrm{d}x </eq> 发散。</p>
-<p><strong>柯西判别法的极限形式</strong>　如果</p>
-<section><eqn> \lim_{x\to+\infty}\frac{|f(x)|}{\dfrac{1}{x^p}}=\lim_{x\to+\infty}x^p|f(x)|=l\qquad(0\le l&lt;+\infty,\ p&gt;1), </eqn></section><p>那么积分 <eq> \int_a^{+\infty}f(x)\,\mathrm{d}x </eq> 绝对收敛。</p>
-<p>如果 <eq> \lim\limits_{x\to+\infty}x^p|f(x)|=l </eq>，而 <eq> 0&lt;l\le+\infty </eq>，<eq> p\le 1 </eq>，那么 <eq> \int_a^{+\infty}|f(x)|\,\mathrm{d}x </eq> 发散。</p>
-<p><strong>第二中值定理</strong>　设 <eq> f(x) </eq> 在 <eq> [a,b] </eq> 上可积，而 <eq> g(x) </eq> 在 <eq> [a,b] </eq> 上单调，那么在 <eq> [a,b] </eq> 上存在 <eq> \xi </eq>，使</p>
-<section><eqn> \int_a^b f(x)g(x)\,\mathrm{d}x=g(a)\int_a^\xi f(x)\,\mathrm{d}x+g(b)\int_\xi^b f(x)\,\mathrm{d}x. \tag{1} </eqn></section><p>特别，如果 <eq> g(x) </eq> 单调增加并且 <eq> g(a)\ge 0 </eq>，那么有 <eq> \xi </eq>，使</p>
-<section><eqn> \int_a^b f(x)g(x)\,\mathrm{d}x=g(b)\int_\xi^b f(x)\,\mathrm{d}x; \tag{2} </eqn></section><p>如果 <eq> g(x) </eq> 单调减少并且 <eq> g(b)\ge 0 </eq>，那么有 <eq> \xi </eq>，使</p>
-<section><eqn> \int_a^b f(x)g(x)\,\mathrm{d}x=g(a)\int_a^\xi f(x)\,\mathrm{d}x. \tag{3} </eqn></section><p><strong>证明</strong>　由假定，<eq> f(x),g(x) </eq> 在区间 <eq> [a,b] </eq> 上都是可积的，因而 <eq> f(x)g(x) </eq> 可积。我们先在 <eq> g(x) </eq> 非负、单调增加的假定下证明（2），然后再推出一般情形的公式（1）。</p>
-<p>在 <eq> [a,b] </eq> 上取一列分点 <eq> a=x_0&lt;x_1&lt;\cdots&lt;x_{i-1}&lt;x_i&lt;\cdots&lt;x_n=b </eq>，记 <eq> \Delta x_i=x_i-x_{i-1} </eq>，<eq> \omega_i </eq> 是 <eq> g(x) </eq> 在 <eq> [x_{i-1},x_i] </eq> 上的振幅，即 <eq> \omega_i=g(x_i)-g(x_{i-1}) </eq>，把所讨论的积分作如下改变：</p>
-<section><eqn> \begin{aligned}
-\int_a^b f(x)g(x)\,\mathrm{d}x&amp;=\sum_{i=1}^{n}\int_{x_{i-1}}^{x_i}f(x)g(x)\,\mathrm{d}x\\
-&amp;=\sum_{i=1}^{n}g(x_i)\int_{x_{i-1}}^{x_i}f(x)\,\mathrm{d}x+\sum_{i=1}^{n}\int_{x_{i-1}}^{x_i}f(x)\left[g(x)-g(x_i)\right]\mathrm{d}x,
-\end{aligned} </eqn></section><p>记上式右端的和为 <eq> \sigma+\rho </eq>，因为 <eq> f(x) </eq> 在 <eq> [a,b] </eq> 上有界：<eq> |f(x)|\le L </eq>。估计</p>
-<section><eqn> \begin{aligned}
-|\rho|&amp;=\left|\sum_{i=1}^{n}\int_{x_{i-1}}^{x_i}f(x)\left[g(x)-g(x_i)\right]\mathrm{d}x\right|\\
-&amp;\le\sum_{i=1}^{n}\int_{x_{i-1}}^{x_i}|f(x)|\,|g(x)-g(x_i)|\,\mathrm{d}x\\
-&amp;\le L\sum_{i=1}^{n}\int_{x_{i-1}}^{x_i}\omega_i\,\mathrm{d}x=L\sum_{i=1}^{n}\omega_i\Delta x_i,
-\end{aligned} </eqn></section><p>由于 <eq> g(x) </eq> 可积，所以当 <eq> \lambda=\max\Delta x_i\to 0 </eq> 时，<eq> \sum\limits_{i=1}^{n}\omega_i\Delta x_i\to 0 </eq>；因此，<eq> \lim\limits_{\lambda\to 0}\rho=0 </eq>，从而</p>
-<section><eqn> \int_a^b f(x)g(x)\,\mathrm{d}x=\lim_{\lambda\to 0}\sigma=\lim_{\lambda\to 0}\sum_{i=1}^{n}g(x_i)\int_{x_{i-1}}^{x_i}f(x)\,\mathrm{d}x. </eqn></section><p>记 <eq> F(x)=\int_x^b f(x)\,\mathrm{d}x </eq>，那么 <eq> F(x) </eq> 是 <eq> [a,b] </eq> 上的连续函数，有最大值 <eq> M </eq> 和最小值 <eq> m </eq>，<eq> m\le F(x)\le M </eq>，显然有</p>
-<section><eqn> \int_{x_{i-1}}^{x_i}f(x)\,\mathrm{d}x=F(x_{i-1})-F(x_i),\qquad F(x_n)=F(b)=0, </eqn></section><p>从而</p>
-<section><eqn> \begin{aligned}
-\sigma&amp;=\sum_{i=1}^{n}g(x_i)\left[F(x_{i-1})-F(x_i)\right]\\
-&amp;=\sum_{i=1}^{n}g(x_i)F(x_{i-1})-\sum_{i=1}^{n}g(x_i)F(x_i)\\
-&amp;=g(x_1)F(x_0)+\sum_{i=2}^{n}g(x_i)F(x_{i-1})-\sum_{i=1}^{n-1}g(x_i)F(x_i)\\
-&amp;=g(x_1)F(x_0)+\sum_{i=1}^{n-1}\left[g(x_{i+1})-g(x_i)\right]F(x_i).
-\end{aligned} </eqn></section><p>因为 <eq> g(x_1)\ge g(x_0)=g(a)\ge 0 </eq>，<eq> g(x_{i+1})-g(x_i)\ge 0 </eq>，所以</p>
-<section><eqn> \begin{aligned}
-&amp;m\left\{g(x_1)+\sum_{i=1}^{n-1}\left(g(x_{i+1})-g(x_i)\right)\right\}\\
-&amp;\qquad\le\sigma\le M\left\{g(x_1)+\sum_{i=1}^{n-1}\left(g(x_{i+1})-g(x_i)\right)\right\},
-\end{aligned} </eqn></section><section><eqn> mg(b)\le\sigma\le Mg(b), </eqn></section><p>因此 <eq> \lim\limits_{\lambda\to 0}\sigma=\mu g(b) </eq>，而 <eq> \mu </eq> 在 <eq> m,M </eq> 之间。因为 <eq> F(x) </eq> 连续，在 <eq> [a,b] </eq> 内必存在 <eq> \xi </eq>，使 <eq> \mu=F(\xi)=\int_\xi^b f(x)\,\mathrm{d}x </eq>，从而公式（2）</p>
-<section><eqn> \int_a^b f(x)g(x)\,\mathrm{d}x=g(b)\int_\xi^b f(x)\,\mathrm{d}x </eqn></section><p>得到证明。对 <eq> g(x) </eq> 单调减少且 <eq> g(b)\ge 0 </eq> 情形的公式（3）的证明是相仿的。</p>
-<p>在 <eq> g(x) </eq> 是一般的单调增加情形，作 <eq> \psi(x)=g(x)-g(a) </eq>，<eq> \psi(x) </eq> 为单调增加且 <eq> \psi(a)\ge 0 </eq>，公式（2）对 <eq> \psi(x) </eq> 成立，即有 <eq> \xi </eq>，使</p>
-<section><eqn> \int_a^b f(x)\left[g(x)-g(a)\right]\mathrm{d}x=\left[g(b)-g(a)\right]\int_\xi^b f(x)\,\mathrm{d}x </eqn></section><p>成立，这就是公式（1）</p>
-<section><eqn> \int_a^b f(x)g(x)\,\mathrm{d}x=g(a)\int_a^\xi f(x)\,\mathrm{d}x+g(b)\int_\xi^b f(x)\,\mathrm{d}x, </eqn></section><p>当 <eq> g(x) </eq> 是一般的单调减少情形，这时应用公式（3），同样可得公式（1）。</p>
-<p><strong>阿贝尔判别法</strong>　如果 <eq> f(x) </eq> 在 <eq> [a,+\infty) </eq> 上可积，<eq> g(x) </eq> 单调有界，那么积分 <eq> \int_a^{+\infty}f(x)g(x)\,\mathrm{d}x </eq> 收敛。</p>
-<p><strong>证明</strong>　依假定，可以利用第二中值定理，在任何 <eq> [A,A&#x27;] </eq> 上，存在 <eq> \xi </eq>，使</p>
-<section><eqn> \int_A^{A&#x27;}f(x)g(x)\,\mathrm{d}x=g(A)\int_A^\xi f(x)\,\mathrm{d}x+g(A&#x27;)\int_\xi^{A&#x27;}f(x)\,\mathrm{d}x, </eqn></section><p>因为 <eq> \int_a^{+\infty}f(x)\,\mathrm{d}x </eq> 收敛，所以对于任何 <eq> \varepsilon&gt;0 </eq>，存在 <eq> A_0\ge a </eq>，使得当 <eq> A&#x27;,A\ge A_0 </eq> 时，成立</p>
-<section><eqn> \left|\int_A^\xi f(x)\,\mathrm{d}x\right|&lt;\varepsilon,\qquad\left|\int_\xi^{A&#x27;}f(x)\,\mathrm{d}x\right|&lt;\varepsilon, </eqn></section><p>又 <eq> g(x) </eq> 有界，设 <eq> |g(x)|&lt;L </eq>，所以当 <eq> A&#x27;,A\ge A_0 </eq> 时，有</p>
-<section><eqn> \begin{aligned}
-\left|\int_A^{A&#x27;}f(x)g(x)\,\mathrm{d}x\right|&amp;\le|g(A)|\left|\int_A^\xi f(x)\,\mathrm{d}x\right|+|g(A&#x27;)|\left|\int_\xi^{A&#x27;}f(x)\,\mathrm{d}x\right|\\
-&amp;\le 2L\varepsilon,
-\end{aligned} </eqn></section><p>根据柯西收敛原理推知积分 <eq> \int_a^{+\infty}f(x)g(x)\,\mathrm{d}x </eq> 收敛。</p>
-<p><strong>狄利克雷判别法</strong>　如果对任何 <eq> A&gt;a </eq>，<eq> F(A)=\int_a^A f(x)\,\mathrm{d}x </eq> 有界：<eq> \left|\int_a^A f(x)\,\mathrm{d}x\right|\le K </eq>，<eq> g(x) </eq> 单调且当 <eq> x\to+\infty </eq> 时趋向于零，那么积分 <eq> \int_a^{+\infty}f(x)g(x)\,\mathrm{d}x </eq> 收敛。</p>
-<p><strong>证明</strong>　因为 <eq> g(x)\to 0\ (x\to+\infty) </eq>，故对任何 <eq> \varepsilon&gt;0 </eq>，有 <eq> A_0 </eq>，当 <eq> A&#x27;&gt;A\ge A_0 </eq> 时，<eq> |g(A)|&lt;\varepsilon </eq>，<eq> |g(A&#x27;)|&lt;\varepsilon </eq>。又因 <eq> \left|\int_a^A f(x)\,\mathrm{d}x\right|\le K </eq>，所以</p>
-<section><eqn> \left|\int_A^\xi f(x)\,\mathrm{d}x\right|=\left|\int_a^\xi f(x)\,\mathrm{d}x-\int_a^A f(x)\,\mathrm{d}x\right|\le 2K, </eqn></section><p>同样有</p>
-<section><eqn> \left|\int_\xi^{A&#x27;}f(x)\,\mathrm{d}x\right|\le 2K, </eqn></section><p>利用第二中值定理，得到只要 <eq> A&#x27;,A\ge A_0 </eq>，就有</p>
-<section><eqn> \begin{aligned}
-\left|\int_A^{A&#x27;}f(x)g(x)\,\mathrm{d}x\right|&amp;\le|g(A)|\left|\int_A^\xi f(x)\,\mathrm{d}x\right|+|g(A&#x27;)|\left|\int_\xi^{A&#x27;}f(x)\,\mathrm{d}x\right|\\
-&amp;\le 4K\varepsilon,
-\end{aligned} </eqn></section><p>所以积分 <eq> \int_a^{+\infty}f(x)g(x)\,\mathrm{d}x </eq> 收敛。</p>
-<h3 id="例题">例题</h3>
-<p><strong>例 1</strong>　讨论积分 <eq> \int_0^{+\infty}\dfrac{\mathrm{d}x}{1+x^2} </eq>，<eq> \int_{-\infty}^0\dfrac{\mathrm{d}x}{1+x^2} </eq>，<eq> \int_{-\infty}^{+\infty}\dfrac{\mathrm{d}x}{1+x^2} </eq> 的收敛性。</p>
-<p><strong>解</strong></p>
-<section><eqn> \int_0^A\frac{\mathrm{d}x}{1+x^2}=\arctan x\Big|_0^A=\arctan A-\arctan 0=\arctan A\to\frac{\pi}{2}\qquad(A\to+\infty), </eqn></section><p>所以积分 <eq> \int_0^{+\infty}\dfrac{\mathrm{d}x}{1+x^2} </eq> 收敛，数值等于 <eq> \dfrac{\pi}{2} </eq>。</p>
-<p>同样</p>
-<section><eqn> \int_{-\infty}^0\frac{\mathrm{d}x}{1+x^2}=\lim_{A&#x27;\to-\infty}(\arctan 0-\arctan A&#x27;)=-\left(-\frac{\pi}{2}\right)=\frac{\pi}{2}, </eqn></section><p>因此</p>
-<section><eqn> \int_{-\infty}^{+\infty}\frac{\mathrm{d}x}{1+x^2}=\int_{-\infty}^0\frac{\mathrm{d}x}{1+x^2}+\int_0^{+\infty}\frac{\mathrm{d}x}{1+x^2}=\frac{\pi}{2}+\frac{\pi}{2}=\pi. </eqn></section><p><strong>例 2</strong>　讨论 <eq> \int_a^{+\infty}\dfrac{\mathrm{d}x}{x^p}\ (a&gt;0) </eq> 的收敛情形，这里 <eq> p </eq> 是实数。</p>
-<p><strong>解</strong>　设 <eq> p\ne 1 </eq>，</p>
-<section><eqn> \int_a^A\frac{\mathrm{d}x}{x^p}=\frac{1}{1-p}x^{1-p}\Big|_a^A=\frac{1}{1-p}\left(A^{1-p}-a^{1-p}\right)=I_p(A), </eqn></section><p>可见</p>
-<section><eqn> \lim_{A\to+\infty}I_p(A)=\begin{cases}+\infty, &amp; p&lt;1,\\[2mm] \dfrac{1}{1-p}a^{1-p}, &amp; p&gt;1.\end{cases} </eqn></section><p>当 <eq> p=1 </eq> 时，<eq> \int_a^A\dfrac{\mathrm{d}x}{x}=\ln A-\ln a\to+\infty\ (A\to+\infty) </eq>，</p>
-<p>所以积分 <eq> \int_a^{+\infty}\dfrac{\mathrm{d}x}{x^p} </eq> 当 <eq> p&gt;1 </eq> 时收敛，并且有</p>
-<section><eqn> \int_a^{+\infty}\frac{\mathrm{d}x}{x^p}=\frac{1}{p-1}a^{1-p}, </eqn></section><p>当 <eq> p\le 1 </eq> 时积分发散。</p>
-<p><strong>例 3</strong>　<eq> \int_{-\infty}^{+\infty}\sin x\,\mathrm{d}x </eq> 是发散的积分。这是因为对任何 <eq> A </eq> 和 <eq> A&#x27; </eq>，</p>
-<section><eqn> \int_{A&#x27;}^A\sin x\,\mathrm{d}x=-\cos A+\cos A&#x27;, </eqn></section><p>当 <eq> A </eq> 与 <eq> A&#x27; </eq> 独立，并且 <eq> A\to+\infty </eq>，<eq> A&#x27;\to-\infty </eq> 时，上述极限显然不存在。</p>
-<p>但如果取 <eq> A&#x27;=-A </eq>，这时有</p>
-<section><eqn> \int_{-A}^A\sin x\,\mathrm{d}x=0, </eqn></section><p>从而又有</p>
-<section><eqn> \lim_{A\to+\infty}\int_{-A}^A\sin x\,\mathrm{d}x=0, </eqn></section><p>却不能断言 <eq> \int_{-\infty}^{+\infty}\sin x\,\mathrm{d}x </eq> 收敛。这是因为 <eq> A\to+\infty </eq> 和 <eq> A&#x27;\to-\infty </eq> 不是独立的。</p>
-<p><strong>例 4</strong>　判定 <eq> \int_1^{+\infty}\dfrac{\sin x}{x\sqrt{1+x^2}}\,\mathrm{d}x </eq> 的收敛性。</p>
-<p><strong>解</strong>　因为</p>
-<section><eqn> \left|\frac{\sin x}{x\sqrt{1+x^2}}\right|\le\frac{1}{x^{\frac{3}{2}}}, </eqn></section><p>所以积分绝对收敛。</p>
-<p><strong>例 5</strong>　对于任何 <eq> \alpha </eq>，<eq> \int_1^{+\infty}x^{\alpha}\mathrm{e}^{-x}\,\mathrm{d}x </eq> 收敛。</p>
-<p>因为对于任何固定的 <eq> \alpha </eq>，<eq> \lim\limits_{x\to+\infty}x^2\left(x^{\alpha}\mathrm{e}^{-x}\right)=0 </eq>，由柯西判别法的极限形式知积分收敛。</p>
-<p><strong>例 6</strong>　讨论积分 <eq> \int_2^{+\infty}\dfrac{\mathrm{d}x}{x^{\lambda}\ln x} </eq> 的收敛性。</p>
-<p><strong>解</strong>　当 <eq> \lambda&gt;1 </eq> 时，有 <eq> \dfrac{1}{x^{\lambda}\ln x}&lt;\dfrac{1}{x^{\lambda}} </eq>（其中 <eq> x&gt;\mathrm{e} </eq>），而 <eq> \int_2^{+\infty}\dfrac{\mathrm{d}x}{x^{\lambda}} </eq> 收敛，所以 <eq> \int_2^{+\infty}\dfrac{\mathrm{d}x}{x^{\lambda}\ln x} </eq> 收敛。</p>
-<p>当 <eq> \lambda&lt;1 </eq> 时，存在 <eq> \beta </eq> 满足 <eq> \lambda&lt;\beta&lt;1 </eq>，由 <eq> \lim\limits_{x\to+\infty}x^{\beta}\cdot\dfrac{1}{x^{\lambda}\ln x}=+\infty </eq>，得出 <eq> \int_2^{+\infty}\dfrac{\mathrm{d}x}{x^{\lambda}\ln x} </eq> 发散。</p>
-<p>当 <eq> \lambda=1 </eq> 时，<eq> \int_2^{+\infty}\dfrac{\mathrm{d}x}{x\ln x}=\ln\ln x\Big|_2^{+\infty}=+\infty </eq>，所以积分发散。综合起来，<eq> \int_2^{+\infty}\dfrac{\mathrm{d}x}{x^{\lambda}\ln x} </eq> 当 <eq> \lambda&gt;1 </eq> 时收敛，当 <eq> \lambda\le 1 </eq> 时发散。</p>
-<p><strong>例 7</strong>　积分 <eq> \int_1^{+\infty}\dfrac{\sin x}{x}\,\mathrm{d}x </eq> 收敛，而不绝对收敛。</p>
-<p>因为 <eq> \left|\int_1^A\sin x\,\mathrm{d}x\right|=|\cos A-\cos 1|\le 2 </eq>，又由 <eq> \dfrac{1}{x} </eq> 单调而且当 <eq> x\to+\infty </eq> 时趋于零，由狄利克雷判别法知 <eq> \int_1^{+\infty}\dfrac{\sin x}{x}\,\mathrm{d}x </eq> 收敛。但</p>
-<section><eqn> \left|\frac{\sin x}{x}\right|\ge\frac{\sin^2 x}{x}=\frac{1}{2x}-\frac{\cos 2x}{2x}, </eqn></section><p>考虑 <eq> \int_1^{+\infty}\dfrac{\cos 2x}{2x}\,\mathrm{d}x </eq>，因为 <eq> \left|\int_1^A\cos 2x\,\mathrm{d}x\right|=\dfrac{1}{2}|\sin 2A-\sin 2|\le 1 </eq> 以及 <eq> \dfrac{1}{2x}\to 0 </eq>（<eq> x\to+\infty </eq> 时，单调地趋于 <eq> 0 </eq>），应用狄利克雷判别法得 <eq> \int_1^{+\infty}\dfrac{\cos 2x}{2x}\,\mathrm{d}x </eq> 收敛，然而 <eq> \int_1^{+\infty}\dfrac{\mathrm{d}x}{2x} </eq> 发散，所以 <eq> \int_1^{+\infty}\dfrac{|\sin x|}{x}\,\mathrm{d}x </eq> 发散。</p>
-<p>作为习题，请读者证明 <eq> \int_1^{+\infty}\dfrac{\sin x}{x^{\lambda}}\,\mathrm{d}x </eq> 和 <eq> \int_1^{+\infty}\dfrac{\cos x}{x^{\lambda}}\,\mathrm{d}x </eq> 当 <eq> 0&lt;\lambda&lt;1 </eq> 时收敛，但非绝对收敛。</p>
-<p><strong>例 8</strong>　积分 <eq> \int_1^{+\infty}\dfrac{\sin x\cdot\arctan x}{x^{\lambda}}\,\mathrm{d}x\ (0&lt;\lambda\le 1) </eq> 收敛。</p>
-<p>因为 <eq> \int_1^{+\infty}\dfrac{\sin x}{x^{\lambda}}\,\mathrm{d}x </eq> 收敛，又 <eq> \arctan x </eq> 在 <eq> [1,+\infty) </eq> 上单调有界，由阿贝尔判别法知道所讨论的积分是收敛的。</p>
-<p><strong>例 9</strong>　积分 <eq> \int_0^{+\infty}\sin(x^2)\,\mathrm{d}x </eq> 和 <eq> \int_0^{+\infty}\cos(x^2)\,\mathrm{d}x </eq> 都收敛。</p>
-<p>考虑第一个积分。作代换 <eq> t=x^2 </eq>，</p>
-<section><eqn> \int_0^{+\infty}\sin(x^2)\,\mathrm{d}x=\frac{1}{2}\int_0^{+\infty}\frac{\sin t}{\sqrt{t}}\,\mathrm{d}t, </eqn></section><p>对任何 <eq> A&gt;0 </eq>，<eq> \left|\int_0^A\sin t\,\mathrm{d}t\right|\le 2 </eq>，并且 <eq> \dfrac{1}{\sqrt{t}} </eq> 在 <eq> [0,+\infty) </eq> 内单调，<eq> \dfrac{1}{\sqrt{t}}\to 0\ (t\to+\infty) </eq>，由狄利克雷判别法，得 <eq> \int_0^{+\infty}\dfrac{\sin t}{\sqrt{t}}\,\mathrm{d}t </eq> 收敛，所以 <eq> \int_0^{+\infty}\sin(x^2)\,\mathrm{d}x </eq> 也收敛。</p>
-<p>同样可以得到 <eq> \int_0^{+\infty}\cos(x^2)\,\mathrm{d}x </eq> 收敛。</p>
-<p>这个例子还表明一个事实：若 <eq> \int_0^{+\infty}f(x)\,\mathrm{d}x </eq> 收敛，但未必有 <eq> \lim\limits_{x\to+\infty}f(x)=0 </eq>。</p>
-<hr>
-<h2 id="§2-无界函数的反常积分">§2 无界函数的反常积分</h2>
-<h3 id="定义与定理-2">定义与定理</h3>
-<p><strong>定义</strong>　设函数 <eq> f(x) </eq> 在 <eq> x=b </eq> 点的任一左邻域无界（称 <eq> b </eq> 点为 <eq> f(x) </eq> 的奇点），但对于任意充分小的正数 <eq> \eta </eq>，<eq> f(x) </eq> 在 <eq> [a,b-\eta] </eq> 上可积，则称积分</p>
-<section><eqn> \int_a^b f(x)\,\mathrm{d}x </eqn></section><p>是无界函数 <eq> f(x) </eq> 在 <eq> [a,b] </eq> 上的反常积分。这一积分是否存在，以及它的积分值是多少，现在讨论如下。令</p>
-<section><eqn> \phi(\eta)=\int_a^{b-\eta}f(x)\,\mathrm{d}x, </eqn></section><p>如果 <eq> \lim\limits_{\eta\to 0}\phi(\eta) </eq> 存在，则称此极限是上述反常积分的积分值，亦即</p>
-<section><eqn> \int_a^b f(x)\,\mathrm{d}x=\lim_{\eta\to 0}\int_a^{b-\eta}f(x)\,\mathrm{d}x. </eqn></section><p>并称无界函数 <eq> f(x) </eq> 在 <eq> [a,b] </eq> 上可积，又称反常积分 <eq> \int_a^b f(x)\,\mathrm{d}x </eq> 收敛。如果上述的极限不存在，就说积分 <eq> \int_a^b f(x)\,\mathrm{d}x </eq> 发散。</p>
-<p>如果 <eq> x=a </eq> 是 <eq> f(x) </eq> 的奇点，可以相仿地给出定义。另外，如果 <eq> f(x) </eq> 在 <eq> [a,b] </eq> 内部有一个奇点 <eq> c </eq>，<eq> a&lt;c&lt;b </eq>，就分别考察 <eq> \int_a^c f(x)\,\mathrm{d}x </eq> 和 <eq> \int_c^b f(x)\,\mathrm{d}x </eq>，如果后两者都收敛，就称 <eq> \int_a^b f(x)\,\mathrm{d}x </eq> 收敛，并且 <eq> \int_a^b f(x)\,\mathrm{d}x=\int_a^c f(x)\,\mathrm{d}x+\int_c^b f(x)\,\mathrm{d}x </eq>。即</p>
-<section><eqn> \int_a^b f(x)\,\mathrm{d}x=\lim_{\eta\to+0}\int_a^{c-\eta}f(x)\,\mathrm{d}x+\lim_{\eta&#x27;\to+0}\int_{c+\eta&#x27;}^b f(x)\,\mathrm{d}x, </eqn></section><p>其中 <eq> \eta </eq> 和 <eq> \eta&#x27; </eq> 是相互独立地趋于 <eq> +0 </eq>。</p>
-<p><strong>柯西收敛原理</strong>　若 <eq> f(x) </eq> 在 <eq> x=a </eq> 有奇点，<eq> \int_a^b f(x)\,\mathrm{d}x </eq> 收敛的充要条件是：对任意给定的 <eq> \varepsilon&gt;0 </eq>，存在 <eq> \delta&gt;0 </eq>，当 <eq> 0&lt;\eta,\eta&#x27;&lt;\delta </eq> 时总有</p>
-<section><eqn> \left|\int_{a+\eta}^{a+\eta&#x27;}f(x)\,\mathrm{d}x\right|&lt;\varepsilon. </eqn></section><p><strong>柯西判别法</strong>　设 <eq> x=a </eq> 是 <eq> f(x) </eq> 的奇点，如果 <eq> |f(x)|\le\dfrac{c}{(x-a)^p}\ (c&gt;0) </eq>，<eq> p&lt;1 </eq>，那么 <eq> \int_a^b f(x)\,\mathrm{d}x </eq> 绝对收敛。</p>
-<p>如果 <eq> |f(x)|\ge\dfrac{c}{(x-a)^p}\ (c&gt;0) </eq>，<eq> p\ge 1 </eq>，那么 <eq> \int_a^b|f(x)|\,\mathrm{d}x </eq> 发散。</p>
-<p><strong>柯西判别法的极限形式</strong>　设</p>
-<section><eqn> \lim_{x\to a}(x-a)^p|f(x)|=k, </eqn></section><p>如果 <eq> 0\le k&lt;\infty </eq>，<eq> p&lt;1 </eq>，那么 <eq> \int_a^b f(x)\,\mathrm{d}x </eq> 为绝对收敛；</p>
-<p>如果 <eq> 0&lt;k\le\infty </eq>，<eq> p\ge 1 </eq>，那么 <eq> \int_a^b|f(x)|\,\mathrm{d}x </eq> 发散。</p>
-<p><strong>阿贝尔判别法</strong>　设 <eq> f(x) </eq> 在 <eq> x=a </eq> 有奇点，<eq> \int_a^b f(x)\,\mathrm{d}x </eq> 收敛，<eq> g(x) </eq> 单调有界，那么积分 <eq> \int_a^b f(x)g(x)\,\mathrm{d}x </eq> 收敛。</p>
-<p><strong>狄利克雷判别法</strong>　设 <eq> f(x) </eq> 在 <eq> x=a </eq> 有奇点，<eq> \int_{a+\eta}^b f(x)\,\mathrm{d}x </eq> 是 <eq> \eta </eq> 的有界函数，<eq> g(x) </eq> 单调且当 <eq> x\to a </eq> 时趋于零，那么积分 <eq> \int_a^b f(x)g(x)\,\mathrm{d}x </eq> 收敛。</p>
-<p>对 <eq> \int_{a+\eta}^{a+\eta&#x27;}f(x)g(x)\,\mathrm{d}x </eq> 应用第二中值定理可以证明上面的两个结论。</p>
-<p><strong>定义</strong>　设 <eq> f(x) </eq> 在 <eq> [a,b] </eq> 内无界，<eq> c </eq> 是唯一奇点，<eq> a&lt;c&lt;b </eq>，如果</p>
-<section><eqn> \lim_{\eta\to 0}\left[\int_a^{c-\eta}f(x)\,\mathrm{d}x+\int_{c+\eta}^b f(x)\,\mathrm{d}x\right] </eqn></section><p>存在（注意，<eq> c-\eta </eq> 与 <eq> c+\eta </eq> 中的 <eq> \eta </eq> 是同一个正数），就称此极限是反常积分 <eq> \int_a^b f(x)\,\mathrm{d}x </eq> 的柯西主值，记为</p>
-<section><eqn> \mathrm{P.V.}\int_a^b f(x)\,\mathrm{d}x=\lim_{\eta\to 0}\left[\int_a^{c-\eta}f(x)\,\mathrm{d}x+\int_{c+\eta}^b f(x)\,\mathrm{d}x\right]. </eqn></section><p><eq> \mathrm{P.V.} </eq> 是 Principal Value 的缩写。</p>
-<p>同样的，对于无穷限的反常积分，柯西主值为</p>
-<section><eqn> \mathrm{P.V.}\int_{-\infty}^{+\infty}f(x)\,\mathrm{d}x=\lim_{A\to+\infty}\int_{-A}^A f(x)\,\mathrm{d}x. </eqn></section><h3 id="例题-2">例题</h3>
-<p><strong>例 1</strong>　讨论积分 <eq> \int_a^b\dfrac{\mathrm{d}x}{(x-a)^p}\ (p&gt;0) </eq> 的收敛性。</p>
-<p>当 <eq> p&gt;0 </eq> 时，<eq> x=a </eq> 是 <eq> \dfrac{1}{(x-a)^p} </eq> 的奇点。</p>
-<p>当 <eq> p\ne 1 </eq> 时</p>
-<section><eqn> \int_{a+\eta}^b\frac{\mathrm{d}x}{(x-a)^p}=\frac{1}{1-p}(x-a)^{1-p}\Big|_{a+\eta}^b=\frac{1}{1-p}\left[(b-a)^{1-p}-\eta^{1-p}\right], </eqn></section><section><eqn> \lim_{\eta\to+0}\int_{a+\eta}^b\frac{\mathrm{d}x}{(x-a)^p}=\begin{cases}\dfrac{1}{1-p}(b-a)^{1-p}, &amp; p&lt;1,\\[2mm] +\infty, &amp; p&gt;1.\end{cases} </eqn></section><p>当 <eq> p=1 </eq> 时</p>
-<section><eqn> \int_{a+\eta}^b\frac{\mathrm{d}x}{x-a}=\ln(x-a)\Big|_{a+\eta}^b=\ln(b-a)-\ln\eta\to+\infty\qquad(\eta\to+0). </eqn></section><p>所以，当 <eq> p&lt;1 </eq> 时，积分 <eq> \int_a^b\dfrac{\mathrm{d}x}{(x-a)^p} </eq> 收敛于 <eq> \dfrac{1}{1-p}(b-a)^{1-p} </eq>，亦即</p>
-<section><eqn> \int_a^b\frac{\mathrm{d}x}{(x-a)^p}=\frac{1}{1-p}(b-a)^{1-p}; </eqn></section><p>当 <eq> p\ge 1 </eq> 时，积分发散。</p>
-<p>对于积分 <eq> \int_a^b\dfrac{\mathrm{d}x}{(b-x)^p} </eq> 的收敛性有相仿的结论。</p>
-<p>并由此不难获得 <eq> \int_a^b\dfrac{\mathrm{d}x}{(x-a)^p(b-x)^q}\ (p&gt;0,q&gt;0) </eq>，只有当 <eq> p&lt;1,q&lt;1 </eq> 时收敛，其他情形都发散。</p>
-<p><strong>例 2</strong>　讨论积分 <eq> \int_0^1\dfrac{\mathrm{d}x}{\sqrt{1-x^2}} </eq> 的收敛性。</p>
-<p><eq> x=1 </eq> 是被积函数的奇点。</p>
-<section><eqn> \int_0^{1-\eta}\frac{\mathrm{d}x}{\sqrt{1-x^2}}=\arcsin x\Big|_0^{1-\eta}=\arcsin(1-\eta)\to\frac{\pi}{2}\qquad(\eta\to 0). </eqn></section><p>所讨论的积分收敛，并且 <eq> \int_0^1\dfrac{\mathrm{d}x}{\sqrt{1-x^2}}=\dfrac{\pi}{2} </eq>。</p>
-<p><strong>例 3</strong>　讨论 <eq> \int_0^1\dfrac{\ln x}{\sqrt{x}}\,\mathrm{d}x </eq> 的收敛性。</p>
-<p>因为 <eq> \lim\limits_{x\to+0}x^{\frac{3}{4}}\dfrac{\ln x}{\sqrt{x}}=\lim\limits_{x\to+0}x^{\frac{1}{4}}\ln x=0 </eq>，所以 <eq> \int_0^1\dfrac{\ln x}{\sqrt{x}}\,\mathrm{d}x </eq> 收敛。</p>
-<p><strong>例 4</strong>　讨论积分 <eq> \int_0^{+\infty}\dfrac{\ln x\,\mathrm{d}x}{x^p|1-x|^q}\ (p&gt;0,\ q&gt;0) </eq> 的敛散性。</p>
-<p>将积分写为</p>
-<section><eqn> \begin{aligned}
-\int_0^{+\infty}\frac{\ln x\,\mathrm{d}x}{x^p|1-x|^q}&amp;=\left\{\int_0^{1/2}+\int_{1/2}^1+\int_1^2+\int_2^{+\infty}\right\}\frac{\ln x\,\mathrm{d}x}{x^p|1-x|^q}\\
-&amp;=I_1+I_2+I_3+I_4,
-\end{aligned} </eqn></section><p>在 <eq> I_1 </eq> 中 <eq> 0 </eq> 是奇点，在 <eq> I_2 </eq> 和 <eq> I_3 </eq> 中 <eq> 1 </eq> 是奇点，<eq> I_4 </eq> 是无穷限反常积分。</p>
-<p>讨论 <eq> I_1 </eq>，当 <eq> p\ge 1 </eq> 时 <eq> I_1 </eq> 发散。当 <eq> p&lt;1 </eq> 时，取 <eq> \alpha </eq> 使 <eq> p&lt;\alpha&lt;1 </eq>，有 <eq> \dfrac{\ln x}{x^p}=\dfrac{1}{x^\alpha}x^{\alpha-p}\ln x </eq>，而 <eq> x^{\alpha-p}\ln x\to 0\ (x\to+0) </eq>，所以 <eq> \dfrac{\ln x}{x^p}&lt;\dfrac{1}{x^\alpha} </eq>，而 <eq> \int_0^{1/2}\dfrac{\mathrm{d}x}{x^\alpha} </eq> 收敛，故 <eq> p&lt;1 </eq> 时 <eq> I_1 </eq> 收敛。</p>
-<p>讨论 <eq> I_2 </eq>，因为 <eq> \ln x=\ln[1+(x-1)]\sim x-1\ (x\to 1) </eq>，所以 <eq> \dfrac{\ln x}{|x-1|^q}\sim\dfrac{-1}{|x-1|^{q-1}}\ (x\to 1-0) </eq>，于是当 <eq> q-1&lt;1 </eq> 即 <eq> q&lt;2 </eq> 时 <eq> I_2 </eq> 收敛，<eq> q\ge 2 </eq> 时 <eq> I_2 </eq> 发散。</p>
-<p>讨论 <eq> I_3 </eq>，和 <eq> I_2 </eq> 相同，当 <eq> q&lt;2 </eq> 时 <eq> I_3 </eq> 收敛，当 <eq> q\ge 2 </eq> 时 <eq> I_3 </eq> 发散。</p>
-<p>讨论 <eq> I_4 </eq>，因为 <eq> x^p|1-x|^q\sim x^{p+q}\ (x\to+\infty) </eq>，得 <eq> p+q&gt;1 </eq> 时 <eq> I_4 </eq> 收敛（这是因为对任何 <eq> \alpha&gt;0 </eq>，<eq> \ln x\ll x^{\alpha}\ (x\to+\infty) </eq>，与 <eq> x^{p+q} </eq> 相比，<eq> \ln x </eq> 可以不予考虑）。当 <eq> p+q\le 1 </eq> 时 <eq> I_4 </eq> 发散。</p>
-<p>概括起来，当 <eq> p&lt;1 </eq>，<eq> q&lt;2 </eq>，<eq> p+q&gt;1 </eq> 时积分收敛，其他情形积分发散。</p>
-<p><strong>例 5</strong>　讨论积分 <eq> \int_0^1\dfrac{\sin\dfrac{1}{x}}{x^r}\,\mathrm{d}x\ (0&lt;r\le 2) </eq> 的收敛情形。</p>
-<p>当 <eq> 0&lt;r&lt;1 </eq>，<eq> \left|\dfrac{\sin\dfrac{1}{x}}{x^r}\right|\le\dfrac{1}{x^r} </eq>，积分绝对收敛。</p>
-<p>又</p>
-<section><eqn> \left|\int_\eta^1\frac{1}{x^2}\sin\frac{1}{x}\,\mathrm{d}x\right|\le\left|\cos 1-\cos\frac{1}{\eta}\right|\le 2, </eqn></section><section><eqn> \int_0^1\frac{\sin\dfrac{1}{x}}{x^r}\,\mathrm{d}x=\int_0^1 x^{2-r}\cdot\frac{1}{x^2}\sin\frac{1}{x}\,\mathrm{d}x </eqn></section><p>当 <eq> 2-r&gt;0 </eq> 即 <eq> r&lt;2 </eq> 时，由狄利克雷判别法，从 <eq> x^{2-r} </eq> 单调趋向于零（<eq> x\to 0 </eq>）推知积分收敛。</p>
-<p>当 <eq> r=2 </eq> 时，<eq> \int_\eta^1\dfrac{1}{x^2}\sin\dfrac{1}{x}\,\mathrm{d}x=\cos\dfrac{1}{\eta}-\cos 1 </eq>，当 <eq> \eta\to 0 </eq> 时无极限，所以积分 <eq> \int_0^1\dfrac{\sin\dfrac{1}{x}}{x^2}\,\mathrm{d}x </eq> 发散。</p>
-<p><strong>例 6</strong>　设 <eq> a&lt;c&lt;b </eq>，求 <eq> \int_a^b\dfrac{\mathrm{d}x}{x-c} </eq> 的主值。</p>
-<p><strong>解</strong>　容易知道，这一反常积分是发散的，但</p>
-<section><eqn> \begin{aligned}
-\mathrm{P.V.}\int_a^b\frac{\mathrm{d}x}{x-c}&amp;=\lim_{\eta\to 0}\left[\int_a^{c-\eta}\frac{\mathrm{d}x}{x-c}+\int_{c+\eta}^b\frac{\mathrm{d}x}{x-c}\right]\\
-&amp;=\lim_{\eta\to 0}\left[\ln(c-x)\Big|_a^{c-\eta}+\ln(x-c)\Big|_{c+\eta}^b\right]\\
-&amp;=\ln\frac{b-c}{c-a}.
-\end{aligned} </eqn></section>]]></content>
-      <categories>
-        <category>Mathematics</category>
-        <category>数学分析</category>
-      </categories>
-  </entry>
-  <entry>
-    <title>数分笔记 · 第十七章 含参变量的积分</title>
-    <url>/2026/12/21/analysis-17-integrals-with-parameters/</url>
-    <content><![CDATA[<p><img src="/img/mindmap/ch17.png" alt="第十七章 含参变量的积分 思维导图"></p>
-<h2 id="含参变量的积分">含参变量的积分</h2>
-<h3 id="定义与定理">定义与定理</h3>
-<p><strong>定义</strong>　设函数 <eq> f(x,y) </eq> 在矩形 <eq> [a,b;c,d] </eq>（即 <eq> a\le x\le b,\ c\le y\le d </eq>）上连续。如果把 <eq> y </eq> 固定为 <eq> [c,d] </eq> 上的一点 <eq> y_0 </eq>，函数 <eq> f(x,y_0) </eq> 就成为一个变量 <eq> x </eq> 的函数了。若这个函数在 <eq> [a,b] </eq> 上可积，则 <eq> \int_a^b f(x,y_0)\,\mathrm{d}x </eq> 就是一个唯一确定的数，这个数当然与 <eq> y_0 </eq> 有关。当 <eq> y </eq> 在 <eq> [c,d] </eq> 上变动时，所得到的积分值一般说来是不同的，记为</p>
-<section><eqn> I(y)=\int_a^b f(x,y)\,\mathrm{d}x, </eqn></section><p>它是 <eq> y </eq> 的函数，定义域为 <eq> [c,d] </eq>。称积分 <eq> \int_a^b f(x,y)\,\mathrm{d}x </eq> 为含参变量的积分，参变量是 <eq> y </eq>。</p>
-<h3 id="例题">例题</h3>
-<p><strong>例 1</strong>　设 <eq> F(y)=\int_y^{y^2}\dfrac{\sin yx}{x}\,\mathrm{d}x </eq>，求 <eq> F&#x27;(y) </eq>。</p>
-<p><strong>解</strong>　容易知道定理 4 的条件是满足的，应用定理 4，有</p>
-<section><eqn> F&#x27;(y)=\int_y^{y^2}\cos yx\,\mathrm{d}x+2y\cdot\frac{\sin y^3}{y^2}-1\cdot\frac{\sin y^2}{y} </eqn></section><section><eqn> =\left.\frac{\sin yx}{y}\right|_y^{y^2}+\frac{2\sin y^3}{y}-\frac{\sin y^2}{y}=\frac{3\sin y^3-2\sin y^2}{y}. </eqn></section><p><strong>例 2</strong>　求 <eq> I(\theta)=\int_0^\pi\ln(1+\theta\cos x)\,\mathrm{d}x </eq>，其中 <eq> |\theta|&lt;1 </eq>。</p>
-<p><strong>解</strong>　利用积分号下求导数来求这个积分。对 <eq> |\theta|&lt;1 </eq> 中任一定值 <eq> \theta </eq>，一定存在 <eq> b </eq>，使 <eq> |\theta|\le b&lt;1 </eq>。这时 <eq> f(x,\theta) </eq> 和 <eq> f_\theta(x,\theta) </eq> 是 <eq> 0\le x\le\pi </eq>，<eq> -b\le\theta\le b </eq> 上的连续函数，利用定理 2，有</p>
-<section><eqn> I&#x27;(\theta)=\int_0^\pi\frac{\cos x}{1+\theta\cos x}\,\mathrm{d}x=\frac{1}{\theta}\int_0^\pi\left(1-\frac{1}{1+\theta\cos x}\right)\mathrm{d}x </eqn></section><section><eqn> =\frac{\pi}{\theta}-\frac{1}{\theta}\int_0^\pi\frac{\mathrm{d}x}{1+\theta\cos x}, </eqn></section><p>对最后一个积分，作代换 <eq> t=\tan\dfrac{x}{2} </eq>，求得一个原函数</p>
-<section><eqn> \int\frac{\mathrm{d}x}{1+\theta\cos x}=\int\frac{\dfrac{2}{1+t^2}\,\mathrm{d}t}{1+\theta\dfrac{1-t^2}{1+t^2}}=\int\frac{2\,\mathrm{d}t}{(1+\theta)+(1-\theta)t^2} </eqn></section><section><eqn> =\frac{2}{\sqrt{1-\theta^2}}\arctan\left(\sqrt{\frac{1-\theta}{1+\theta}}\tan\frac{x}{2}\right), </eqn></section><p>所以</p>
-<section><eqn> I&#x27;(\theta)=\frac{\pi}{\theta}-\frac{2}{\theta\sqrt{1-\theta^2}}\cdot\frac{\pi}{2}=\pi\left(\frac{1}{\theta}-\frac{1}{\theta\sqrt{1-\theta^2}}\right), </eqn></section><p>这个结论对于 <eq> -1&lt;\theta&lt;1 </eq> 中一切 <eq> \theta </eq> 是成立的。</p>
-<p>再对 <eq> \theta </eq> 积分，得</p>
-<section><eqn> I(\theta)=\pi\left(\ln\theta+\ln\frac{1+\sqrt{1-\theta^2}}{\theta}\right)+C=\pi\ln(1+\sqrt{1-\theta^2})+C, </eqn></section><p>现在再来确定常数 <eq> C </eq>。由原来的定义知 <eq> I(0)=0 </eq>，于是由上面的式子得</p>
-<section><eqn> C=-\pi\ln 2=\pi\ln\frac{1}{2}, </eqn></section><p>最后得</p>
-<section><eqn> I(\theta)=\pi\ln\frac{1+\sqrt{1-\theta^2}}{2}. </eqn></section><p><strong>例 3</strong>　求 <eq> I=\int_0^1\dfrac{x^b-x^a}{\ln x}\,\mathrm{d}x </eq>（<eq> a&gt;0,b&gt;0 </eq>）。</p>
-<p><strong>解</strong>　已经知道</p>
-<section><eqn> \int_a^b x^y\,\mathrm{d}y=\frac{x^b-x^a}{\ln x}, </eqn></section><p>所以</p>
-<section><eqn> I=\int_0^1\mathrm{d}x\int_a^b x^y\,\mathrm{d}y, </eqn></section><p>变换积分顺序得（定理 5 的条件是满足的）</p>
-<section><eqn> I=\int_a^b\mathrm{d}y\int_0^1 x^y\,\mathrm{d}x=\int_a^b\frac{1}{1+y}\,\mathrm{d}y=\ln\frac{1+b}{1+a}. </eqn></section>]]></content>
-      <categories>
-        <category>Mathematics</category>
-        <category>数学分析</category>
-      </categories>
-  </entry>
-  <entry>
-    <title>数分笔记 · 第十八章 含参变量的反常积分</title>
-    <url>/2026/12/21/analysis-18-improper-integrals-with-parameters/</url>
-    <content><![CDATA[<p><img src="/img/mindmap/ch18.png" alt="第十八章 含参变量的反常积分 思维导图"></p>
-<h2 id="一、一致收敛的定义">一、一致收敛的定义</h2>
-<h3 id="定义与定理">定义与定理</h3>
-<p>形如 <eq> \int_a^{+\infty} f(x,y)\,\mathrm{d}x </eq> 的积分，称为含参变量 <eq> y </eq> 的反常积分，在数理方程和概率论中经常出现这种形式的积分。</p>
-<p>和含参变量常义积分的情形一样，往往需要讨论这类积分的性质，如连续性、可微性等。但是这些性质的建立比含参变量的常义积分情形要复杂些。我们首先来定义积分的一致收敛性，它和函数项级数的一致收敛性的意义是相当的。设 <eq> f(x,y) </eq> 在 <eq> a\le x&lt;+\infty </eq>，<eq> c\le y\le d </eq> 上有定义，并且对每一个 <eq> y\in[c,d] </eq>，无穷限积分 <eq> \int_a^{+\infty} f(x,y)\,\mathrm{d}x </eq> 存在，也就是对任意给定的 <eq> \varepsilon&gt;0 </eq>，总存在 <eq> A_0(\varepsilon,y)&gt;a </eq>，使得当 <eq> A&#x27;,A\ge A_0 </eq> 时，成立</p>
-<section><eqn> \left|\int_A^{A&#x27;} f(x,y)\,\mathrm{d}x\right|&lt;\varepsilon \quad \text{或}\quad \left|\int_A^{+\infty} f(x,y)\,\mathrm{d}x\right|&lt;\varepsilon, </eqn></section><p>注意，这里的 <eq> A_0(\varepsilon,y) </eq> 不仅与 <eq> \varepsilon </eq> 有关而且与 <eq> y </eq> 有关。如果存在与 <eq> y\in[c,d] </eq> 无关的 <eq> A </eq>，就获得一致收敛的定义如下：</p>
-<p><strong>定义 1</strong>　若对任意给定的 <eq> \varepsilon&gt;0 </eq>，存在 <eq> A_0(\varepsilon)&gt;a </eq>（此 <eq> A(\varepsilon) </eq> 仅与 <eq> \varepsilon </eq> 有关），当 <eq> A&#x27; </eq>，<eq> A\ge A_0 </eq> 时，对一切 <eq> y\in[c,d] </eq>，成立</p>
-<section><eqn> \left|\int_A^{A&#x27;} f(x,y)\,\mathrm{d}x\right|&lt;\varepsilon \quad \text{或}\quad \left|\int_A^{+\infty} f(x,y)\,\mathrm{d}x\right|&lt;\varepsilon, </eqn></section><p>就称 <eq> \int_a^{+\infty} f(x,y)\,\mathrm{d}x </eq> 关于 <eq> y\in[c,d] </eq> 为一致收敛。</p>
-<p>这里的区间 <eq> [c,d] </eq> 可以换为其他区间，如 <eq> [c,d) </eq>，<eq> (c,d) </eq>，<eq> [c,+\infty) </eq> 等。对于无界函数的积分，也有类似的定义。</p>
-<p><strong>定义 2</strong>　设 <eq> \int_a^b f(x,y)\,\mathrm{d}x </eq> 对于 <eq> [c,d] </eq> 上的每一个 <eq> y </eq> 值，有一个奇点 <eq> x=b </eq>，又设对每一个 <eq> y </eq>，这个有奇点的反常积分存在，如果对于任何 <eq> \varepsilon&gt;0 </eq>，存在与 <eq> [c,d] </eq> 上的 <eq> y </eq> 无关的 <eq> \delta_0(\varepsilon) </eq>，使当 <eq> 0&lt;\eta,\eta&#x27;&lt;\delta_0(\varepsilon) </eq> 时</p>
-<section><eqn> \left|\int_{b-\eta}^{b-\eta&#x27;} f(x,y)\,\mathrm{d}x\right|&lt;\varepsilon \quad \text{或}\quad \left|\int_{b-\eta}^{b} f(x,y)\,\mathrm{d}x\right|&lt;\varepsilon </eqn></section><p>成立，就称 <eq> \int_a^b f(x,y)\,\mathrm{d}x </eq> 关于 <eq> y </eq> 在 <eq> [c,d] </eq> 上一致收敛。</p>
-<h2 id="二、一致收敛积分的判别法">二、一致收敛积分的判别法</h2>
-<h3 id="定义与定理-2">定义与定理</h3>
-<p>现在只对无穷限的积分 <eq> \int_a^{+\infty} f(x,y)\,\mathrm{d}x </eq> 来讲述一个最常用的判别法，对于其他类型的含参变量反常积分 <eq> \int_{-\infty}^b f(x,y)\,\mathrm{d}x </eq> 和无界函数的积分可以类似地叙述，这里就不一一说明。</p>
-<p>以下常假定积分 <eq> \int_a^{+\infty} f(x,y)\,\mathrm{d}x </eq> 已经收敛。</p>
-<p><strong>魏尔斯特拉斯判别法</strong>　设有函数 <eq> F(x) </eq>，使</p>
-<section><eqn> |f(x,y)|\le F(x),\quad a\le x&lt;+\infty,\quad c\le y\le d, </eqn></section><p>如果积分</p>
-<section><eqn> \int_a^{+\infty} F(x)\,\mathrm{d}x </eqn></section><p>收敛，那么 <eq> \int_a^{+\infty} f(x,y)\,\mathrm{d}x </eq> 关于 <eq> y </eq> 在 <eq> [c,d] </eq> 上一致收敛。</p>
-<p><strong>证明</strong>　由一致收敛性定义和不等式</p>
-<section><eqn> \left|\int_A^{A&#x27;} f(x,y)\,\mathrm{d}x\right|\le\int_A^{A&#x27;}|f(x,y)|\,\mathrm{d}x\le\left|\int_A^{A&#x27;} F(x)\,\mathrm{d}x\right| </eqn></section><p>就可推出结论。因为这时对 <eq> \varepsilon&gt;0 </eq>，有 <eq> A_0 </eq>，使当 <eq> A&#x27;,A\ge A_0 </eq> 时</p>
-<section><eqn> \left|\int_A^{A&#x27;} F(x)\,\mathrm{d}x\right|&lt;\varepsilon </eqn></section><p>成立。</p>
-<h3 id="例题">例题</h3>
-<p><strong>例 1</strong>　<eq> \int_0^{+\infty} e^{-\alpha x}\sin x\,\mathrm{d}x </eq> 在 <eq> \alpha\in[\alpha_0,+\infty) </eq>（<eq> \alpha_0&gt;0 </eq>）内是一致收敛的。</p>
-<p><strong>解</strong>　这是因为当 <eq> \alpha\in[\alpha_0,+\infty) </eq> 时</p>
-<section><eqn> \left|e^{-\alpha x}\sin x\right|\le e^{-\alpha_0 x}, </eqn></section><p>而 <eq> \int_0^{+\infty} e^{-\alpha_0 x}\,\mathrm{d}x </eq> 是收敛的，由魏尔斯特拉斯判别法得 <eq> \int_0^{+\infty} e^{-\alpha x}\sin x\,\mathrm{d}x </eq> 在 <eq> \alpha\in[\alpha_0,+\infty) </eq> 内一致收敛。</p>
-<h2 id="三、一致收敛积分的性质">三、一致收敛积分的性质</h2>
-<h3 id="定义与定理-3">定义与定理</h3>
-<p>这一节只对无穷限积分来讨论，对于无界函数的积分有类似的结论，就不一一叙述。还应该注意到，这些定理的条件和结论是和函数项级数中所讨论的完全一样。</p>
-<p><strong>1. 连续性定理</strong></p>
-<p>设 <eq> f(x,y) </eq> 在 <eq> [a,+\infty;c,d] </eq> 上连续，<eq> \int_a^{+\infty} f(x,y)\,\mathrm{d}x </eq> 关于 <eq> y </eq> 在 <eq> [c,d] </eq> 上一致收敛，那么 <eq> I(y)=\int_a^{+\infty} f(x,y)\,\mathrm{d}x </eq> 是 <eq> y </eq> 在 <eq> [c,d] </eq> 上的连续函数。</p>
-<p><strong>证明</strong>　因为 <eq> \int_a^{+\infty} f(x,y)\,\mathrm{d}x </eq> 在 <eq> [c,d] </eq> 上一致收敛，所以对于任意给定的 <eq> \varepsilon&gt;0 </eq>，常存在 <eq> A_0(\varepsilon) </eq>，使当 <eq> A\ge A_0 </eq> 时</p>
-<section><eqn> \left|\int_A^{+\infty} f(x,y)\,\mathrm{d}x\right|&lt;\varepsilon </eqn></section><p>对 <eq> [c,d] </eq> 上一切 <eq> y </eq> 成立，因此当 <eq> y+\Delta y </eq> 在 <eq> [c,d] </eq> 上时，也对一切 <eq> \Delta y </eq> 成立</p>
-<section><eqn> \left|\int_A^{+\infty} f(x,y+\Delta y)\,\mathrm{d}x\right|&lt;\varepsilon, </eqn></section><p>又 <eq> f(x,y) </eq> 在 <eq> [a,A;c,d] </eq> 上连续，所以 <eq> \int_a^A f(x,y)\,\mathrm{d}x </eq> 是 <eq> y </eq> 在 <eq> [c,d] </eq> 上的连续函数，对 <eq> \varepsilon&gt;0 </eq>，存在 <eq> \delta&gt;0 </eq>，使当 <eq> |\Delta y|&lt;\delta </eq> 时</p>
-<section><eqn> \left|\int_a^A f(x,y+\Delta y)\,\mathrm{d}x-\int_a^A f(x,y)\,\mathrm{d}x\right|&lt;\varepsilon, </eqn></section><p>因此，当 <eq> |\Delta y|&lt;\delta </eq> 时，有</p>
-<section><eqn> \begin{aligned}
-|I(y+\Delta y)-I(y)|
-&amp;\le\left|\int_a^A f(x,y+\Delta y)\,\mathrm{d}x-\int_a^A f(x,y)\,\mathrm{d}x\right|\\
-&amp;\quad+\left|\int_A^{+\infty} f(x,y+\Delta y)\,\mathrm{d}x\right|+\left|\int_A^{+\infty} f(x,y)\,\mathrm{d}x\right|\\
-&amp;&lt;3\varepsilon,
-\end{aligned} </eqn></section><p>即 <eq> I(y) </eq> 是 <eq> [c,d] </eq> 上的连续函数。</p>
-<p><strong>2. 积分顺序交换定理</strong></p>
-<p>设函数 <eq> f(x,y) </eq> 在 <eq> [a,+\infty;c,d] </eq> 上连续，<eq> \int_a^{+\infty} f(x,y)\,\mathrm{d}x </eq> 关于 <eq> y\in[c,d] </eq> 一致收敛，那么 <eq> I(y)=\int_a^{+\infty} f(x,y)\,\mathrm{d}x </eq> 在 <eq> [c,d] </eq> 上的积分可以在积分号下进行</p>
-<section><eqn> \int_c^d \mathrm{d}y\int_a^{+\infty} f(x,y)\,\mathrm{d}x=\int_a^{+\infty}\mathrm{d}x\int_c^d f(x,y)\,\mathrm{d}y, </eqn></section><p>或者说，积分顺序可交换。</p>
-<p><strong>证明</strong>　利用含参变量积分与函数项级数的联系来证明定理。为此先说明一下它们之间的联系。</p>
-<p>设积分 <eq> \int_a^{+\infty} f(x,y)\,\mathrm{d}x </eq> 在 <eq> [c,d] </eq> 上一致收敛，并设 <eq> \{A_n\} </eq> 为一单调增加数列，<eq> A_0=a </eq>，<eq> A_n\to+\infty\ (n\to+\infty) </eq>。记</p>
-<section><eqn> u_n(y)=\int_{A_{n-1}}^{A_n} f(x,y)\,\mathrm{d}x, </eqn></section><p>那么级数 <eq> \sum\limits_{n=1}^{\infty} u_n(y) </eq> 在 <eq> [c,d] </eq> 上是否也一致收敛？对于任意给定的 <eq> \varepsilon&gt;0 </eq>，由反常积分的一致收敛，总存在 <eq> \overline{A} </eq>，当 <eq> A&#x27;,A\ge\overline{A} </eq> 时，对一切 <eq> y\in[c,d] </eq> 成立</p>
-<section><eqn> \left|\int_A^{A&#x27;} f(x,y)\,\mathrm{d}x\right|&lt;\varepsilon, </eqn></section><p>现在 <eq> A_n\to+\infty </eq>，故存在 <eq> N </eq>，当 <eq> k&gt;N </eq> 时成立</p>
-<section><eqn> A_k&gt;\overline{A}, </eqn></section><p>因此，当 <eq> m&gt;n-1&gt;N </eq> 时，对一切 <eq> y\in[c,d] </eq> 有</p>
-<section><eqn> \left|u_n(y)+u_{n+1}(y)+\cdots+u_m(y)\right|&lt;\left|\int_{A_{n-1}}^{A_m} f(x,y)\,\mathrm{d}x\right|&lt;\varepsilon, </eqn></section><p>这说明 <eq> \sum\limits_{n=1}^{\infty} u_n(y) </eq> 在 <eq> [c,d] </eq> 上一致收敛。</p>
-<p>反过来，设对任何一列单调增加的数列 <eq> A_n </eq>，<eq> A_0=a </eq>，<eq> A_n\to+\infty\ (n\to+\infty) </eq>，记 <eq> u_n(y)=\int_{A_{n-1}}^{A_n} f(x,y)\,\mathrm{d}y </eq>，如果级数 <eq> \sum\limits_{n=1}^{\infty} u_n(y) </eq> 在 <eq> [c,d] </eq> 上一致收敛，则积分 <eq> \int_a^{+\infty} f(x,y)\,\mathrm{d}x </eq> 关于 <eq> y </eq> 在 <eq> [c,d] </eq> 上也一致收敛。这是不难证明的，请读者考虑。</p>
-<p>利用以上事实来证明积分顺序交换定理。</p>
-<p>由假定，按以上所述可推知级数 <eq> \sum\limits_{n=1}^{\infty} u_n(y) </eq> 在 <eq> [c,d] </eq> 上一致收敛，并且 <eq> \int_{A_{n-1}}^{A_n} f(x,y)\,\mathrm{d}x=u_n(y) </eq> 在 <eq> [c,d] </eq> 上都连续。所以</p>
-<section><eqn> \int_c^d I(y)\,\mathrm{d}y=\int_c^d \sum_{n=1}^{\infty} u_n(y)\,\mathrm{d}y=\sum_{n=1}^{\infty}\int_c^d u_n(y)\,\mathrm{d}y </eqn></section><section><eqn> =\sum_{n=1}^{\infty}\int_c^d \mathrm{d}y\int_{A_{n-1}}^{A_n} f(x,y)\,\mathrm{d}x=\sum_{n=1}^{\infty}\int_{A_{n-1}}^{A_n}\mathrm{d}x\int_c^d f(x,y)\,\mathrm{d}y </eqn></section><section><eqn> =\int_a^{+\infty}\mathrm{d}x\int_c^d f(x,y)\,\mathrm{d}y. </eqn></section><p>如果 <eq> y </eq> 的变化范围也是无限区间 <eq> [c,+\infty) </eq>，就有下面的积分顺序交换定理：设 <eq> f(x,y) </eq> 在 <eq> [a,+\infty;c,+\infty) </eq> 连续，并且两个积分 <eq> \int_a^{+\infty} f(x,y)\,\mathrm{d}x </eq> 和 <eq> \int_c^{+\infty} f(x,y)\,\mathrm{d}y </eq> 分别关于 <eq> y </eq> 在任何 <eq> [c,C] </eq> 上和关于 <eq> x </eq> 在任何 <eq> [a,A] </eq> 上一致收敛，并且</p>
-<section><eqn> \int_a^{+\infty}\mathrm{d}x\int_c^{+\infty}|f(x,y)|\,\mathrm{d}y,\quad \int_c^{+\infty}\mathrm{d}y\int_a^{+\infty}|f(x,y)|\,\mathrm{d}x </eqn></section><p>中有一个存在，那么</p>
-<section><eqn> \int_a^{+\infty}\mathrm{d}x\int_c^{+\infty} f(x,y)\,\mathrm{d}y=\int_c^{+\infty}\mathrm{d}y\int_a^{+\infty} f(x,y)\,\mathrm{d}x. </eqn></section><p>这一定理的证明比较复杂。但在数学系的后继课程实函数论中，一旦把积分的概念加以必要的拓广以后，积分次序的交换问题将变得很容易解决。因此，这里不证明这个定理了。</p>
-<p><strong>3. 积分号下求导的定理</strong></p>
-<p>设 <eq> f(x,y) </eq>，<eq> f_y(x,y) </eq> 在 <eq> [a,+\infty;c,d] </eq> 上连续，<eq> \int_a^{+\infty} f(x,y)\,\mathrm{d}x </eq> 存在，<eq> \int_a^{+\infty} f_y(x,y)\,\mathrm{d}x </eq> 关于 <eq> y </eq> 在 <eq> [c,d] </eq> 上一致收敛，那么</p>
-<section><eqn> I(y)=\int_a^{+\infty} f(x,y)\,\mathrm{d}x </eqn></section><p>的导数存在，且</p>
-<section><eqn> \frac{\mathrm{d}}{\mathrm{d}y}\int_a^{+\infty} f(x,y)\,\mathrm{d}x=\int_a^{+\infty}\frac{\partial f(x,y)}{\partial y}\,\mathrm{d}x. </eqn></section><p>或者说，求导和积分可交换。</p>
-<p><strong>证明</strong>　记 <eq> \varphi(y)=\int_a^{+\infty} f_y(x,y)\,\mathrm{d}x </eq>，由连续性定理知 <eq> \varphi(y) </eq> 是 <eq> [c,d] </eq> 上的连续函数，沿区间 <eq> [c,y] </eq>（<eq> c&lt;y\le d </eq>）积分 <eq> \varphi(y) </eq>，得到</p>
-<section><eqn> \int_c^y \varphi(y)\,\mathrm{d}y=\int_c^y \mathrm{d}y\int_a^{+\infty} f_y(x,y)\,\mathrm{d}x=\int_a^{+\infty}\mathrm{d}x\int_c^y f_y(x,y)\,\mathrm{d}y </eqn></section><section><eqn> =\int_a^{+\infty} f(x,y)\,\mathrm{d}x-\int_a^{+\infty} f(x,c)\,\mathrm{d}x=I(y)-I(c), </eqn></section><p>对上式两边求导，由于 <eq> \varphi(y) </eq> 连续，得到</p>
-<section><eqn> I&#x27;(y)=\varphi(y), </eqn></section><p>这就是所要证明的。</p>
-<h3 id="例题-2">例题</h3>
-<p><strong>例 2</strong>　计算 <eq> I(y)=\int_0^{+\infty} e^{-a^2x^2}\cos 2yx\,\mathrm{d}x\ (a&gt;0) </eq> 之值。</p>
-<p><strong>解</strong>　记 <eq> f(x,y)=e^{-a^2x^2}\cos 2yx </eq>，考虑积分</p>
-<section><eqn> \int_0^{+\infty} f_y(x,y)\,\mathrm{d}x=-2\int_0^{+\infty} x e^{-a^2x^2}\sin 2yx\,\mathrm{d}x, </eqn></section><p>由于 <eq> |x e^{-a^2x^2}\sin 2yx|\le x e^{-a^2x^2} </eq>，又 <eq> \int_0^{+\infty} x e^{-a^2x^2}\,\mathrm{d}x </eq> 收敛，所以</p>
-<section><eqn> \int_0^{+\infty} f_y(x,y)\,\mathrm{d}x </eqn></section><p>一致收敛。从而</p>
-<section><eqn> I&#x27;(y)=-2\int_0^{+\infty} x e^{-a^2x^2}\sin 2yx\,\mathrm{d}x, </eqn></section><p>对右边分部积分，得到</p>
-<section><eqn> I&#x27;(y)=\left.\frac{1}{a^2}e^{-a^2x^2}\sin 2yx\right|_{x=0}^{x=+\infty}-\frac{2y}{a^2}\int_0^{+\infty} e^{-a^2x^2}\cos 2yx\,\mathrm{d}x </eqn></section><section><eqn> =-\frac{2y}{a^2}I(y), </eqn></section><p>积分这个方程，得到 <eq> I(y)=C e^{-\frac{y^2}{a^2}} </eq>。常数 <eq> C </eq> 的确定如下：令 <eq> y=0 </eq> 得</p>
-<section><eqn> C=I(0)=\int_0^{+\infty} e^{-a^2x^2}\,\mathrm{d}x=\frac{1}{a}\int_0^{+\infty} e^{-u^2}\,\mathrm{d}u, </eqn></section><p>右端的 <eq> \int_0^{+\infty} e^{-u^2}\,\mathrm{d}u </eq> 是一个著名的积分，它在概率论中有重要应用，其值 <eq> \int_0^{+\infty} e^{-u^2}\,\mathrm{d}u=\frac{\sqrt{\pi}}{2} </eq>，参见下面的例 6 或第二十章 §4 的例 2。</p>
-<p>所以</p>
-<section><eqn> \int_0^{+\infty} e^{-a^2x^2}\cos 2yx\,\mathrm{d}x=\frac{\sqrt{\pi}}{2a}e^{-\frac{y^2}{a^2}}. </eqn></section><h2 id="四、阿贝尔判别法、狄利克雷判别法">*四、阿贝尔判别法、狄利克雷判别法</h2>
-<h3 id="定义与定理-4">定义与定理</h3>
-<p>和级数相仿，含参变量反常积分也有阿贝尔判别法和狄利克雷判别法。</p>
-<p><strong>1. 阿贝尔判别法</strong></p>
-<p>设 <eq> \int_a^{+\infty} f(x,y)\,\mathrm{d}x </eq> 关于 <eq> y\in[c,d] </eq> 为一致收敛，<eq> g(x,y) </eq> 对 <eq> x </eq> 单调（即对每个固定的 <eq> y\in[c,d] </eq>，<eq> g(x,y) </eq> 作为 <eq> x </eq> 的函数是单调的），并且关于 <eq> y </eq> 为一致有界，即存在正数 <eq> L </eq>，对所讨论范围内的一切 <eq> x,y </eq> 成立 <eq> |g(x,y)|&lt;L </eq>，那么积分</p>
-<section><eqn> \int_a^{+\infty} f(x,y)g(x,y)\,\mathrm{d}x </eqn></section><p>关于 <eq> y </eq> 在 <eq> [c,d] </eq> 上一致收敛。</p>
-<p><strong>证明</strong>　根据 <eq> \int_a^{+\infty} f(x,y)\,\mathrm{d}x </eq> 的一致收敛性，对任意正数 <eq> \varepsilon&gt;0 </eq>，都存在 <eq> A_0\ge a </eq>，使当 <eq> A&#x27;,A\ge A_0 </eq> 时，成立</p>
-<section><eqn> \left|\int_A^{A&#x27;} f(x,y)\,\mathrm{d}x\right|&lt;\varepsilon, </eqn></section><p>因此，当 <eq> A&#x27;,A\ge A_0 </eq> 时，按积分第二中值定理中的公式</p>
-<section><eqn> \begin{aligned}
-\int_A^{A&#x27;} f(x,y)g(x,y)\,\mathrm{d}x
-&amp;=g(A,y)\int_A^{\xi(y)} f(x,y)\,\mathrm{d}x\\
-&amp;\quad+g(A&#x27;,y)\int_{\xi(y)}^{A&#x27;} f(x,y)\,\mathrm{d}x,
-\end{aligned} </eqn></section><p>有</p>
-<section><eqn> \left|\int_A^{A&#x27;} f(x,y)g(x,y)\,\mathrm{d}x\right|\le 2L\varepsilon, </eqn></section><p>所以 <eq> \int_a^{+\infty} f(x,y)g(x,y)\,\mathrm{d}x </eq> 关于 <eq> y </eq> 在 <eq> [c,d] </eq> 上一致收敛。</p>
-<p><strong>2. 狄利克雷判别法</strong></p>
-<p>设积分 <eq> \int_a^A f(x,y)\,\mathrm{d}x </eq> 对于 <eq> A\ge a </eq> 和 <eq> y\in[c,d] </eq> 一致有界，即存在正数 <eq> K </eq>，使对上述的 <eq> A,y </eq> 成立</p>
-<section><eqn> \left|\int_a^A f(x,y)\,\mathrm{d}x\right|\le K. </eqn></section><p>又 <eq> g(x,y) </eq> 关于 <eq> x </eq> 为单调，并且当 <eq> x\to+\infty </eq> 时，<eq> g(x,y) </eq> 关于 <eq> [c,d] </eq> 上的 <eq> y </eq> 一致趋于零，即对任意给定的正数 <eq> \varepsilon </eq>，有 <eq> A_0 </eq>，当 <eq> x\ge A_0 </eq> 时，对一切 <eq> y\in[c,d] </eq> 成立</p>
-<section><eqn> |g(x,y)|&lt;\varepsilon, </eqn></section><p>那么积分 <eq> \int_a^{+\infty} f(x,y)g(x,y)\,\mathrm{d}x </eq> 关于 <eq> y </eq> 在 <eq> [c,d] </eq> 上一致收敛。</p>
-<p><strong>证明</strong>　由所设的条件可推出对任何 <eq> A&#x27;,A\ge a </eq>，有</p>
-<section><eqn> \left|\int_A^{A&#x27;} f(x,y)\,\mathrm{d}x\right|\le\left|\int_a^A f(x,y)\,\mathrm{d}x\right|+\left|\int_a^{A&#x27;} f(x,y)\,\mathrm{d}x\right|\le 2K, </eqn></section><p>由此及 <eq> |g(x,y)|&lt;\varepsilon </eq> 推知当 <eq> A,A&#x27;\ge A_0 </eq> 时</p>
-<section><eqn> \begin{aligned}
-\left|\int_A^{A&#x27;} f(x,y)g(x,y)\,\mathrm{d}x\right|
-&amp;\le |g(A,y)|\left|\int_A^{\xi(y)} f(x,y)\,\mathrm{d}x\right|\\
-&amp;\quad+|g(A&#x27;,y)|\left|\int_{\xi(y)}^{A&#x27;} f(x,y)\,\mathrm{d}x\right|\\
-&amp;&lt;\varepsilon\cdot 2K+\varepsilon\cdot 2K=4K\varepsilon,
-\end{aligned} </eqn></section><p>所以 <eq> \int_a^{+\infty} f(x,y)g(x,y)\,\mathrm{d}x </eq> 关于 <eq> y </eq> 在 <eq> [c,d] </eq> 上一致收敛。</p>
-<p>注意：在以上两个判别法中，如果 <eq> f(x,y) </eq> 或 <eq> g(x,y) </eq> 中不含 <eq> y </eq>，有关的条件中的一致性自然就满足了。</p>
-<h3 id="例题-3">例题</h3>
-<p><strong>例 3</strong>　<eq> \int_0^{+\infty} e^{-\alpha x}\dfrac{\sin x}{x}\,\mathrm{d}x </eq> 关于 <eq> \alpha </eq> 在 <eq> [0,+\infty) </eq> 内一致收敛。</p>
-<p><strong>解</strong>　因为 <eq> \int_0^{+\infty}\dfrac{\sin x}{x}\,\mathrm{d}x </eq> 收敛，不含参数 <eq> \alpha </eq>，所以关于 <eq> \alpha </eq> 一致收敛。<eq> e^{-\alpha x} </eq> 关于 <eq> x </eq> 是单调函数，关于 <eq> \alpha </eq> 是 <eq> x </eq> 的一致有界函数</p>
-<section><eqn> 0\le e^{-\alpha x}\le 1\quad(\alpha\ge 0,\ x\ge 0). </eqn></section><p>由阿贝尔判别法知道 <eq> \int_0^{+\infty} e^{-\alpha x}\dfrac{\sin x}{x}\,\mathrm{d}x </eq> 关于 <eq> \alpha </eq> 在 <eq> [0,+\infty) </eq> 内一致收敛。</p>
-<p><strong>例 4</strong>　求狄利克雷积分</p>
-<section><eqn> I=\int_0^{+\infty}\frac{\sin x}{x}\,\mathrm{d}x. </eqn></section><p><strong>解</strong>　引入一个因子 <eq> e^{-\alpha x} </eq> 到被积函数，而考虑积分</p>
-<section><eqn> I(\alpha)=\int_0^{+\infty} e^{-\alpha x}\frac{\sin x}{x}\,\mathrm{d}x\quad(\alpha\ge 0), </eqn></section><p>这是含参变量 <eq> \alpha </eq> 的积分。有了因子 <eq> e^{-\alpha x} </eq>，能保持积分有一致收敛性，这时 <eq> I=I(0) </eq>。</p>
-<p>记</p>
-<section><eqn> f(x,\alpha)=
-\begin{cases}
-1, &amp; x=0,\\
-e^{-\alpha x}\dfrac{\sin x}{x}, &amp; x\ne 0,
-\end{cases} </eqn></section><p>那么 <eq> f_\alpha(x,\alpha)=-e^{-\alpha x}\sin x </eq>，并且 <eq> f(x,\alpha) </eq>，<eq> f_\alpha(x,\alpha) </eq> 是 <eq> 0\le x&lt;+\infty </eq>，<eq> 0\le\alpha&lt;+\infty </eq> 上的连续函数，又</p>
-<section><eqn> \int_0^{+\infty} e^{-\alpha x}\frac{\sin x}{x}\,\mathrm{d}x </eqn></section><p>由例 3 知道关于 <eq> \alpha\ge 0 </eq> 为一致收敛。所以 <eq> I(\alpha) </eq> 是 <eq> [0,+\infty) </eq> 上的连续函数，从而</p>
-<section><eqn> I=I(0)=\lim_{\alpha\to 0}I(\alpha). </eqn></section><p>下面来求 <eq> I(\alpha) </eq>。为此考虑 <eq> I&#x27;(\alpha) </eq>（<eq> \alpha&gt;0 </eq>）。因为</p>
-<section><eqn> \int_0^{+\infty} f_\alpha(x,\alpha)\,\mathrm{d}x=-\int_0^{+\infty} e^{-\alpha x}\sin x\,\mathrm{d}x, </eqn></section><p>这个积分关于 <eq> \alpha </eq> 在任何区间 <eq> [\varepsilon,+\infty) </eq>（<eq> \varepsilon&gt;0 </eq>）上一致收敛，这是因为 <eq> |e^{-\alpha x}\sin x|\le e^{-\varepsilon x} </eq>，而 <eq> \int_0^{+\infty} e^{-\varepsilon x}\,\mathrm{d}x </eq> 收敛。由积分号下求导的定理，得到在 <eq> (\varepsilon,+\infty) </eq> 内成立</p>
-<section><eqn> I&#x27;(\alpha)=\int_0^{+\infty}-e^{-\alpha x}\sin x\,\mathrm{d}x=\left.\frac{e^{-\alpha x}(\alpha\sin x+\cos x)}{1+\alpha^2}\right|_{x=0}^{x=+\infty} </eqn></section><section><eqn> =-\frac{1}{1+\alpha^2}. </eqn></section><p>但对任何 <eq> \alpha&gt;0 </eq>，可取 <eq> \varepsilon&gt;0 </eq>，使 <eq> \varepsilon&lt;\alpha </eq> 即 <eq> [\varepsilon,+\infty) </eq> 中含有 <eq> \alpha </eq>。因此 <eq> I&#x27;(\alpha) </eq> 存在，也就是</p>
-<section><eqn> I&#x27;(\alpha)=-\frac{1}{1+\alpha^2} </eqn></section><p>对 <eq> \alpha&gt;0 </eq> 成立。所以当 <eq> \alpha&gt;0 </eq> 时</p>
-<section><eqn> I(\alpha)=-\arctan\alpha+C. </eqn></section><p>另一方面</p>
-<section><eqn> |I(\alpha)|=\left|\int_0^{+\infty} e^{-\alpha x}\frac{\sin x}{x}\,\mathrm{d}x\right|\le\int_0^{+\infty} e^{-\alpha x}\,\mathrm{d}x=\frac{1}{\alpha}, </eqn></section><p>当 <eq> \alpha\to+\infty </eq> 时，<eq> I(\alpha)\to 0 </eq>。因此得到</p>
-<section><eqn> 0=-\frac{\pi}{2}+C, </eqn></section><p>即</p>
-<section><eqn> C=\frac{\pi}{2}, </eqn></section><p>所以</p>
-<section><eqn> I=I(0)=\lim_{\alpha\to 0}I(\alpha)=\lim_{\alpha\to 0}\left(-\arctan\alpha+\frac{\pi}{2}\right)=\frac{\pi}{2}. </eqn></section><h2 id="五、欧拉积分，B函数和Γ函数">五、欧拉积分，B函数和Γ函数</h2>
-<h3 id="定义与定理-5">定义与定理</h3>
-<p>在数理方程、概率论中会经常遇到以下的含参变量的积分</p>
-<section><eqn> \mathrm{B}(p,q)=\int_0^1 x^{p-1}(1-x)^{q-1}\,\mathrm{d}x,\quad \Gamma(s)=\int_0^{+\infty} x^{s-1}e^{-x}\,\mathrm{d}x, </eqn></section><p>它们依次称为第一类和第二类欧拉积分，或依次称为 Beta 函数和 Gamma 函数，简记为 B 函数和 Γ 函数。不难知道，当 <eq> p&gt;0,q&gt;0 </eq> 时 <eq> \mathrm{B}(p,q) </eq> 收敛；当 <eq> s&gt;0 </eq> 时 <eq> \Gamma(s) </eq> 收敛，其他情形发散。这表明 <eq> \mathrm{B}(p,q) </eq> 的定义域是 <eq> p&gt;0,q&gt;0 </eq>。<eq> \Gamma(s) </eq> 的定义域是 <eq> s&gt;0 </eq>。下面讨论 B 函数和 Γ 函数的一些重要性质。</p>
-<p><strong>1. B函数和Γ函数的连续性</strong></p>
-<p><eq> 1^\circ </eq> B函数的连续性。对任何 <eq> p&gt;0 </eq>，<eq> q&gt;0 </eq>，存在 <eq> p_0,q_0 </eq>，使 <eq> p\ge p_0&gt;0 </eq>，<eq> q\ge q_0&gt;0 </eq>，因为 <eq> x^{p-1}(1-x)^{q-1}\le x^{p_0-1}(1-x)^{q_0-1} </eq>，而 <eq> \int_0^1 x^{p_0-1}(1-x)^{q_0-1}\,\mathrm{d}x </eq> 收敛，所以 <eq> \mathrm{B}(p,q) </eq> 在 <eq> [p_0,+\infty;q_0,+\infty) </eq> 上一致收敛，从而 <eq> \mathrm{B}(p,q) </eq> 在 <eq> p&gt;0,q&gt;0 </eq> 时连续。</p>
-<p><eq> 2^\circ </eq> Γ函数的连续性。<eq> \Gamma(s)=\int_0^{+\infty} x^{s-1}e^{-x}\,\mathrm{d}x </eq> 在任何 <eq> [s_0,S_0] </eq>（<eq> 0&lt;s_0&lt;S_0 </eq>）上一致收敛。事实上，</p>
-<section><eqn> \Gamma(s)=\int_0^1 x^{s-1}e^{-x}\,\mathrm{d}x+\int_1^{+\infty} x^{s-1}e^{-x}\,\mathrm{d}x=I_1(s)+I_2(s). </eqn></section><p>对 <eq> I_1 </eq>，<eq> x^{s-1}e^{-x}\le x^{s_0-1}e^{-x} </eq>，而 <eq> \int_0^1 x^{s_0-1}e^{-x}\,\mathrm{d}x </eq> 收敛，所以 <eq> I_1 </eq> 关于 <eq> s </eq> 在 <eq> [s_0,S_0] </eq> 上一致收敛。</p>
-<p>对 <eq> I_2 </eq>，<eq> x^{s-1}e^{-x}\le x^{S_0-1}e^{-x} </eq>，而 <eq> \int_1^{+\infty} x^{S_0-1}e^{-x}\,\mathrm{d}x </eq> 收敛，所以 <eq> I_2 </eq> 关于 <eq> s </eq> 在 <eq> [s_0,S_0] </eq> 上一致收敛。因此 <eq> \Gamma(s) </eq> 在 <eq> s&gt;0 </eq> 的范围内连续。</p>
-<p>可见 <eq> \mathrm{B}(p,q) </eq>，<eq> \Gamma(s) </eq> 在它们的定义域内是连续函数。</p>
-<p><strong>2. Γ函数的递推公式</strong></p>
-<section><eqn> \Gamma(s+1)=s\Gamma(s)\quad(s&gt;0). </eqn></section><p>这个公式由</p>
-<section><eqn> \Gamma(s+1)=\int_0^{+\infty} x^s e^{-x}\,\mathrm{d}x </eqn></section><section><eqn> =\left.-x^s e^{-x}\right|_0^{+\infty}+s\int_0^{+\infty} x^{s-1}e^{-x}\,\mathrm{d}x=s\Gamma(s) </eqn></section><p>立即得到。</p>
-<p>设 <eq> n&lt;s\le n+1 </eq>，即 <eq> 0&lt;s-n\le 1 </eq>，应用这个公式 <eq> n </eq> 次，得到</p>
-<section><eqn> \Gamma(s+1)=s\Gamma(s)=s(s-1)\Gamma(s-1) </eqn></section><section><eqn> =\cdots=s(s-1)\cdots(s-n)\Gamma(s-n), </eqn></section><p>从这个公式知道，如果 <eq> \Gamma(s) </eq> 在 <eq> 0&lt;s\le 1 </eq> 中之值已知，那么在其他范围的数值由乘法可以计算。</p>
-<p>设 <eq> s=n+1 </eq> 为正整数，那么</p>
-<section><eqn> \Gamma(n+1)=n(n-1)\cdots 2\cdot 1\cdot\Gamma(1) </eqn></section><section><eqn> =n!\int_0^{+\infty} e^{-x}\,\mathrm{d}x=n!, </eqn></section><p>即 <eq> n!=\Gamma(n+1)=\int_0^{+\infty} x^n e^{-x}\,\mathrm{d}x </eq>。因此 <eq> \Gamma(s+1) </eq> 可以看成 <eq> n! </eq> 的推广。</p>
-<p><strong>3. B函数的另一表达式</strong></p>
-<section><eqn> \mathrm{B}(p,q)=2\int_0^{\pi/2}\cos^{2p-1}\theta\sin^{2q-1}\theta\,\mathrm{d}\theta. </eqn></section><p>这只要在 <eq> \mathrm{B}(p,q)=\int_0^1 x^{p-1}(1-x)^{q-1}\,\mathrm{d}x </eq> 中令 <eq> x=\cos^2\theta </eq>，那么 <eq> x^{p-1}=\cos^{2p-2}\theta </eq>，<eq> (1-x)^{q-1}=\sin^{2q-2}\theta </eq>，<eq> \mathrm{d}x=-2\sin\theta\cos\theta\,\mathrm{d}\theta </eq>，于是得到 <eq> \mathrm{B}(p,q)=2\int_0^{\pi/2}\cos^{2p-1}\theta\sin^{2q-1}\theta\,\mathrm{d}\theta </eq>。</p>
-<p><strong>4. 写出（但略去证明）B函数和Γ函数的关系</strong></p>
-<section><eqn> \mathrm{B}(p,q)=\frac{\Gamma(p)\Gamma(q)}{\Gamma(p+q)}\quad(p&gt;0,q&gt;0). </eqn></section><p>这一关系式表明，B函数可以用Γ函数表示，有了Γ函数值，就可以求得B函数的值。</p>
-<h3 id="例题-4">例题</h3>
-<p><strong>例 5</strong>　求二项式积分 <eq> \int_0^1 x^{p-1}(1-x^m)^{q-1}\,\mathrm{d}x </eq>（<eq> p,q,m&gt;0 </eq>）之值。</p>
-<p><strong>解</strong>　作代换 <eq> x^m=t </eq>，便有</p>
-<section><eqn> \int_0^1 x^{p-1}(1-x^m)^{q-1}\,\mathrm{d}x=\frac{1}{m}\int_0^1 t^{\frac{p}{m}-1}(1-t)^{q-1}\,\mathrm{d}t </eqn></section><section><eqn> =\frac{1}{m}\mathrm{B}\left(\frac{p}{m},q\right)=\frac{1}{m}\frac{\Gamma\left(\frac{p}{m}\right)\Gamma(q)}{\Gamma\left(\frac{p}{m}+q\right)}. </eqn></section><p><strong>例 6</strong>　求积分 <eq> \int_0^{+\infty} e^{-x^2}\,\mathrm{d}x </eq> 的值。</p>
-<p><strong>解</strong>　令 <eq> x^2=t </eq>，则</p>
-<section><eqn> \int_0^{+\infty} e^{-x^2}\,\mathrm{d}x=\frac{1}{2}\int_0^{+\infty} t^{-\frac{1}{2}}e^{-t}\,\mathrm{d}t=\frac{1}{2}\Gamma\left(\frac{1}{2}\right). </eqn></section><p>利用 B 函数与 Γ 函数的关系式得</p>
-<section><eqn> \mathrm{B}\left(\frac{1}{2},\frac{1}{2}\right)=\frac{\Gamma\left(\frac{1}{2}\right)\Gamma\left(\frac{1}{2}\right)}{\Gamma(1)}=\left(\Gamma\left(\frac{1}{2}\right)\right)^2, </eqn></section><p>再利用 B 函数的另一表达式，得</p>
-<section><eqn> \mathrm{B}\left(\frac{1}{2},\frac{1}{2}\right)=2\int_0^{\pi/2}\mathrm{d}\theta=\pi, </eqn></section><p>所以</p>
-<section><eqn> \Gamma\left(\frac{1}{2}\right)=\sqrt{\pi},\quad \int_0^{+\infty} e^{-x^2}\,\mathrm{d}x=\frac{\sqrt{\pi}}{2}. </eqn></section>]]></content>
-      <categories>
-        <category>Mathematics</category>
-        <category>数学分析</category>
-      </categories>
-  </entry>
-  <entry>
-    <title>数分笔记 · 阿贝尔判别法与狄利克雷判别法总览</title>
-    <url>/2026/11/04/analysis-abel-dirichlet-overview/</url>
-    <content><![CDATA[<h2 id="一、结论">一、结论</h2>
-<p>数项级数、无穷限反常积分、无界函数反常积分、函数项级数、含参变量的反常积分五类对象上，阿贝尔判别法与狄利克雷判别法做的是同一件事：判断</p>
-<section><eqn> \sum a_n b_n \quad\text{或}\quad \int f g\,\mathrm{d}x </eqn></section><p>是否收敛。两个因子中，一个要求「本身收敛」或「部分和（部分积分）有界」，另一个要求「单调」。</p>
-<p>两条判别法的条件区别只有一处：</p>
-<ul>
-<li><strong>阿贝尔判别法</strong>：要求 <eq> b </eq> 的级数（或积分）<strong>本身收敛</strong>，要求 <eq> a </eq>（或 <eq> g </eq>）<strong>单调有界</strong>。</li>
-<li><strong>狄利克雷判别法</strong>：要求 <eq> b </eq> 的部分和（部分积分）<strong>有界</strong>，但要求 <eq> a </eq>（或 <eq> g </eq>）<strong>单调且趋于零</strong>。</li>
-</ul>
-<p>所以先看 <eq> b </eq>：<eq> b </eq> 的级数（积分）本身收敛就用阿贝尔判别法，只是部分和有界而本身不收敛（如 <eq> \sin x </eq>、<eq> (-1)^{n+1} </eq>）就用狄利克雷判别法。</p>
-<h2 id="二、五种情形的对照">二、五种情形的对照</h2>
-<table>
-<thead>
-<tr>
-<th>对象</th>
-<th>阿贝尔判别法</th>
-<th>狄利克雷判别法</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>数项级数</strong><br><eq> \sum\limits_{n=1}^{\infty}a_n b_n </eq></td>
-<td>① <eq> \sum\limits_{n=1}^{\infty}b_n </eq> 收敛<br>② <eq> \{a_n\} </eq> 单调有界，<eq> \lvert a_n\rvert\le K </eq></td>
-<td>① <eq> \sum\limits_{n=1}^{\infty}b_n </eq> 的部分和 <eq> B_n </eq> 有界，<eq> \lvert B_n\rvert\le M </eq><br>② <eq> \{a_n\} </eq> 单调，且 <eq> a_n\to 0 </eq></td>
-</tr>
-<tr>
-<td><strong>无穷限反常积分</strong><br><eq> \int_a^{+\infty}f g\,\mathrm{d}x </eq></td>
-<td>① <eq> \int_a^{+\infty}f\,\mathrm{d}x </eq> 收敛<br>② <eq> g </eq> 单调有界</td>
-<td>① <eq> \left\lvert\int_a^A f\,\mathrm{d}x\right\rvert\le K </eq> 对一切 <eq> A&gt;a </eq> 成立<br>② <eq> g </eq> 单调，且 <eq> g\to 0\ (x\to+\infty) </eq></td>
-</tr>
-<tr>
-<td><strong>无界函数反常积分</strong><br><eq> \int_a^b f g\,\mathrm{d}x </eq>（<eq> a </eq> 为奇点）</td>
-<td>① <eq> \int_a^b f\,\mathrm{d}x </eq> 收敛<br>② <eq> g </eq> 单调有界</td>
-<td>① <eq> \int_{a+\eta}^b f\,\mathrm{d}x </eq> 是 <eq> \eta </eq> 的有界函数<br>② <eq> g </eq> 单调，且 <eq> g\to 0\ (x\to a) </eq></td>
-</tr>
-<tr>
-<td><strong>函数项级数</strong><br><eq> \sum\limits_{n=1}^{\infty}a_n(x)b_n(x) </eq> 在 <eq> X </eq> 上一致收敛</td>
-<td>① <eq> \sum\limits_{n=1}^{\infty}b_n(x) </eq> 在 <eq> X </eq> 上<strong>一致</strong>收敛<br>② 每个 <eq> x </eq> 上 <eq> \{a_n(x)\} </eq> 单调，且<strong>一致有界</strong> <eq> \lvert a_n(x)\rvert\le L </eq></td>
-<td>① <eq> \sum\limits_{n=1}^{\infty}b_n(x) </eq> 的部分和 <eq> B_n(x) </eq> 在 <eq> X </eq> 上<strong>一致</strong>有界<br>② 每个 <eq> x </eq> 上 <eq> \{a_n(x)\} </eq> 单调，且 <eq> \{a_n(x)\} </eq> <strong>一致</strong>收敛于零</td>
-</tr>
-<tr>
-<td><strong>含参变量的反常积分</strong><br><eq> \int_a^{+\infty}f(x,y)g(x,y)\,\mathrm{d}x </eq> 关于 <eq> y </eq> 在 <eq> [c,d] </eq> 上一致收敛</td>
-<td>① <eq> \int_a^{+\infty}f(x,y)\,\mathrm{d}x </eq> 关于 <eq> y\in[c,d] </eq> <strong>一致</strong>收敛<br>② <eq> g(x,y) </eq> 对 <eq> x </eq> 单调，且关于 <eq> y </eq> 为<strong>一致有界</strong>：<eq> \lvert g(x,y)\rvert&lt;L </eq></td>
-<td>① <eq> \left\lvert\int_a^A f(x,y)\,\mathrm{d}x\right\rvert\le K </eq> 对 <eq> A\ge a </eq>、<eq> y\in[c,d] </eq> <strong>一致</strong>有界<br>② <eq> g(x,y) </eq> 对 <eq> x </eq> 单调，且当 <eq> x\to+\infty </eq> 时关于 <eq> y\in[c,d] </eq> <strong>一致</strong>趋于零</td>
-</tr>
-</tbody>
-</table>
-<p>从数项级数推广到函数项级数、或推广到含参变量的反常积分，唯一需要改动的地方是把所有「有界」「收敛」加强为「一致有界」「一致收敛」。</p>
-<h2 id="三、证明所依据的工具">三、证明所依据的工具</h2>
-<p>五种情形用的是同一个方法，只是分部求和的对象不同：</p>
-<table>
-<thead>
-<tr>
-<th>对象</th>
-<th>依据</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>数项级数、函数项级数</td>
-<td><strong>阿贝尔变换</strong>，进而用<strong>阿贝尔引理</strong></td>
-</tr>
-<tr>
-<td>反常积分、含参变量的反常积分</td>
-<td><strong>第二中值定理</strong>（分部积分形式）</td>
-</tr>
-</tbody>
-</table>
-<p><strong>阿贝尔变换</strong>　记 <eq> B_i=b_1+b_2+\cdots+b_i </eq>，则</p>
-<section><eqn> \sum_{i=1}^{m}a_i b_i=\sum_{i=1}^{m-1}(a_i-a_{i+1})B_i+a_m B_m. </eqn></section><p>它把逐项乘积改写为「相邻差乘以部分和」。因为 <eq> \{a_i\} </eq> 单调，所有 <eq> a_i-a_{i+1} </eq> 同号，于是差分的绝对值可以直接相加，得到</p>
-<p><strong>阿贝尔引理</strong>　若 <eq> \{a_i\} </eq> 单调，且 <eq> \lvert B_i\rvert\le M </eq>，则</p>
-<section><eqn> \left|\sum_{i=1}^{m}a_i b_i\right|\le M\left(\lvert a_1\rvert+2\lvert a_m\rvert\right). </eqn></section><p><strong>积分形式（第二中值定理）</strong>　<eq> g </eq> 单调时，在 <eq> [A,A&#x27;] </eq> 上存在 <eq> \xi </eq> 使</p>
-<section><eqn> \int_A^{A&#x27;}f(x)g(x)\,\mathrm{d}x=g(A)\int_A^{\xi}f(x)\,\mathrm{d}x+g(A&#x27;)\int_{\xi}^{A&#x27;}f(x)\,\mathrm{d}x. </eqn></section><p>两者得到的形式相同：右端都是「<eq> f </eq> 的局部积分或部分和」乘以「<eq> g </eq> 或 <eq> a </eq> 的值」。由于 <eq> f </eq> 的局部积分（部分和）被 <eq> \varepsilon </eq> 控制、<eq> g </eq> 有界或趋于零，整体被 <eq> \varepsilon </eq> 的常数倍控制，再用柯西收敛原理即得收敛。</p>
-<h2 id="四、逻辑关系">四、逻辑关系</h2>
-<section><eqn> \text{狄利克雷判别法}\ \Longrightarrow\ \text{阿贝尔判别法}\ \Longrightarrow\ \text{莱布尼茨定理} </eqn></section><p><strong>狄利克雷判别法推出阿贝尔判别法</strong>　由阿贝尔判别法的条件知 <eq> \{a_n\} </eq> 单调有界，故极限存在，记 <eq> a=\lim\limits_{n\to\infty}a_n </eq>。于是</p>
-<section><eqn> \sum_{n=1}^{\infty}a_n b_n=\sum_{n=1}^{\infty}(a_n-a)b_n+a\sum_{n=1}^{\infty}b_n . </eqn></section><p>右端第一项：<eq> \{a_n-a\} </eq> 单调趋于零，而 <eq> \sum b_n </eq> 的部分和有界，符合狄利克雷判别法的条件；第二项是常数乘收敛级数。故和收敛。</p>
-<p><strong>狄利克雷判别法推出莱布尼茨定理</strong>　取 <eq> a_n=u_n </eq>（单调趋于零）、<eq> b_n=(-1)^{n+1} </eq>，其部分和只在 <eq> 1 </eq> 与 <eq> 0 </eq> 之间取值，有界。狄利克雷判别法的条件成立，即得莱布尼茨定理。</p>
-<p>所以理论上只需记住狄利克雷判别法一条。但实际做题时，阿贝尔判别法与莱布尼茨定理的条件更好验证，用起来更直接。</p>
-<h2 id="五、选用对照">五、选用对照</h2>
-<table>
-<thead>
-<tr>
-<th>遇到</th>
-<th>选</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><eq> \sum a_n\sin nx </eq>、<eq> \sum a_n\cos nx </eq>，其中 <eq> a_n </eq> 单调趋于零</td>
-<td><strong>狄利克雷判别法</strong>（<eq> \sum\sin nx </eq> 的部分和有界）</td>
-</tr>
-<tr>
-<td>已知 <eq> \sum u_n </eq> 收敛，问 <eq> \sum\dfrac{u_n}{n} </eq>、<eq> \sum\dfrac{u_n}{\sqrt{n}} </eq>、<eq> \sum\dfrac{nu_n}{n+1} </eq> 是否收敛</td>
-<td><strong>阿贝尔判别法</strong>（<eq> \sum u_n </eq> 收敛，<eq> \left\{\frac1n\right\} </eq> 单调有界）</td>
-</tr>
-<tr>
-<td><eq> \sum(-1)^{n+1}u_n </eq>，<eq> u_n </eq> 单调趋于零</td>
-<td><strong>莱布尼茨定理</strong>（狄利克雷判别法的特例）</td>
-</tr>
-<tr>
-<td><eq> \int_1^{+\infty}\dfrac{\sin x}{x}\,\mathrm{d}x </eq></td>
-<td><strong>狄利克雷判别法</strong>（<eq> \int\sin x\,\mathrm{d}x </eq> 有界，<eq> \frac1x\searrow 0 </eq>）</td>
-</tr>
-<tr>
-<td><eq> \int_1^{+\infty}\dfrac{\sin x}{x^{\lambda}}\arctan x\,\mathrm{d}x </eq></td>
-<td><strong>阿贝尔判别法</strong>（<eq> \int\frac{\sin x}{x^\lambda}\,\mathrm{d}x </eq> 收敛，<eq> \arctan x </eq> 单调有界）</td>
-</tr>
-<tr>
-<td>幂级数在端点 <eq> x=\pm R </eq> 处的一致收敛</td>
-<td><strong>阿贝尔判别法</strong>（用于证明阿贝尔第二定理）</td>
-</tr>
-<tr>
-<td><eq> \int_0^{+\infty}e^{-\alpha x}\dfrac{\sin x}{x}\,\mathrm{d}x </eq> 关于 <eq> \alpha </eq> 在 <eq> [0,+\infty) </eq> 上一致收敛</td>
-<td><strong>阿贝尔判别法</strong>（<eq> \int_0^{+\infty}\frac{\sin x}{x}\,\mathrm{d}x </eq> 收敛，与 <eq> \alpha </eq> 无关；<eq> e^{-\alpha x} </eq> 对 <eq> x </eq> 单调且 <eq> 0\le e^{-\alpha x}\le 1 </eq> 关于 <eq> \alpha </eq> 一致有界）</td>
-</tr>
-</tbody>
-</table>
-<h2 id="六、另外两条以阿贝尔命名、但不是判别法的定理">六、另外两条以阿贝尔命名、但不是判别法的定理</h2>
-<p>第十一章幂级数部分还有两条定理，很容易与阿贝尔判别法混淆，一并列出：</p>
-<p><strong>阿贝尔第一定理</strong>　若 <eq> \sum\limits_{n=0}^{\infty}a_n(x-x_0)^n </eq> 在点 <eq> x=\xi </eq> 收敛，那么它必在 <eq> \lvert x-x_0\rvert&lt;\lvert\xi-x_0\rvert </eq> 内绝对收敛；又若在 <eq> x=\xi </eq> 发散，则它必在 <eq> \lvert x-x_0\rvert&gt;\lvert\xi-x_0\rvert </eq> 也发散。</p>
-<p>这一条的作用是由一个点的收敛性决定整个区间的收敛性，从而定义收敛半径 <eq> R </eq>。</p>
-<p><strong>阿贝尔第二定理</strong>　若 <eq> \sum\limits_{n=0}^{\infty}a_n(x-x_0)^n </eq> 的收敛半径为 <eq> R </eq>，则此级数在 <eq> (x_0-R,x_0+R) </eq> 内的任一个闭区间 <eq> [a,b] </eq> 上一致收敛（即内闭一致收敛）；又若级数在 <eq> x_0+R </eq> 点收敛，则它必在 <eq> [a,x_0+R] </eq> 上一致收敛。同理，当级数在 <eq> x_0-R </eq> 收敛时可得类似结论。</p>
-<p>这一条的作用是把一致收敛延拓到端点，用来证明和函数在端点连续，例如不必实际求和即可断定 <eq> \arctan x </eq> 在 <eq> x=\pm1 </eq> 处仍等于对应的幂级数。</p>
-<h2 id="七、其余几章的情况">七、其余几章的情况</h2>
-<ul>
-<li><strong>第十二章（傅里叶级数）</strong>：没有再出现以阿贝尔、狄利克雷命名的判别法。本章的「傅里叶级数的收敛判别法」判定的是傅里叶级数在一点的收敛性（条件为左右极限与两个广义单侧导数都存在），证明中用到狄利克雷积分、黎曼引理、局部性定理、迪尼定理、利普希茨判别法。</li>
-<li><strong>第十七章（含参变量的积分）</strong>：只讨论含参变量积分的连续性、可微性、可积性（积分号下求导、积分号下积分），没有这两条判别法。</li>
-<li><strong>第十八章（含参变量的反常积分）</strong>：第 4 节给出阿贝尔判别法与狄利克雷判别法，用于判断含参变量反常积分的一致收敛，已并入第二节表格的最后一行。</li>
-</ul>
-]]></content>
-      <categories>
-        <category>Mathematics</category>
-        <category>数学分析</category>
-      </categories>
-  </entry>
-  <entry>
-    <title>大一租房（图片太大传不上来）</title>
-    <url>/2026/10/13/freshman-year-renting/</url>
-    <content><![CDATA[<p>上面这几张图是第一套，洗衣机，床，各种架子和沙发套，桌布都是自己买的，但是洗澡水压太小，找了自来水公司的人和买增压喷头都没用，刚好又在网上看到第二套这个有人出租，所以违约了没要回来押金也搬走了（当时一次性付了一年房租，没住满只退了一部分）</p>
-<p>这是第二套，房间特别大，月租只要900，但是商用水电没有暖气。之前是办公室，没有床。搬过来的时候把洗衣机和床一起搬过来叫货拉拉还花了好几百。但是因为没有暖气，只有开电暖，房间又大，导致晚上睡觉特别冷，洗澡的卫生间也极冷。电暖还花的电费还特别贵，算下来每月水电会花200块（电暖只晚上开的情况下）。租了几个月后在今年4月搬回宿舍住了，洗衣机和床也没办法带走，只有200块卖了，最开始床是700买的洗衣机是800。</p>
-<p>这是上学期开学3月在附近租的，老板把这几个房间都租出去了，相当于合租，都是东大的学生，每个月800，但是房间靠马路晚上很吵，加上不太喜欢合租就走了，只住了2天（只是过来看看合不合适，合适就打算从第二套那里搬出来了，最后不喜欢所以还是接着租了第二套到四月）</p>
-<p>租房的时候什么都要自己干，加上总是碰到大大小小的问题，刚开始还觉得新鲜，一直改造房间，后来就只感觉累。加上我在学校本来也没什么朋友，住的地方还没人说话，太难受感觉要玉玉了，所以就搬回宿舍了，到现在感觉还行</p>
-]]></content>
-      <categories>
-        <category>Life</category>
-      </categories>
-      <tags>
-        <tag>Essay</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>你好，世界</title>
-    <url>/2026/09/29/hello-world/</url>
-    <content><![CDATA[<h2 id="为什么要有这个博客">为什么要有这个博客</h2>
-<p>想法这种东西，放在脑子里会慢慢蒸发。写下来，它才真正属于你。</p>
-<p>所以有了这里。不为流量，不为更新频率，只为一个能长期存放和检索自己想法的地方。</p>
-<h2 id="以后会写什么">以后会写什么</h2>
-<p>大致三类：</p>
-<table>
-<thead>
-<tr>
-<th>类型</th>
-<th>说明</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>技术笔记</strong></td>
-<td>踩过的坑、读过的源码、想明白的原理</td>
-</tr>
-<tr>
-<td><strong>读书摘要</strong></td>
-<td>读完之后还想再翻一遍的部分</td>
-</tr>
-<tr>
-<td><strong>随笔</strong></td>
-<td>没什么用，但想说</td>
-</tr>
-</tbody>
-</table>
-<h2 id="它是怎么运作的">它是怎么运作的</h2>
-<p>这个站点用 <a href="https://hexo.io/">Hexo</a> 生成，主题是 <a href="https://butterfly.js.org/">Butterfly</a>，托管在 GitHub Pages 上。</p>
-<p>发布流程很短：</p>
-<ol>
-<li>把文章交给 AI 助手</li>
-<li>助手写入 Markdown 并运行发布脚本</li>
-<li>GitHub Pages 自动构建，一两分钟后上线</li>
-</ol>
-<p>没有后台，没有数据库，也没有需要维护的服务器。</p>
-<h2 id="开始吧">开始吧</h2>
-<pre class="line-numbers language-text" data-language="text"><code class="language-text">Stay hungry, stay foolish.<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
-<p>—— 就用这句话开个头。</p>
-]]></content>
-      <categories>
-        <category>Life</category>
-      </categories>
-      <tags>
-        <tag>Essay</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>给阿嬷的情书</title>
-    <url>/2026/10/05/letter-to-grandma/</url>
-    <content><![CDATA[<p>非常好看。南枝真有实力，如果我是南枝我肯定选择和那个少爷走了，很真实。幸运咖9.9的拿铁很好喝，很有性价比。本来今天想出去吃北京烤鸭，看中了全聚德，结果竟然美团团购没有单人套餐，评论区又说分量很足，点2人餐肯定吃不完，所以晚上去二食堂吃了肥牛，米饭+素材4块，肥牛14，有点凉了。</p>
-]]></content>
-      <categories>
-        <category>Life</category>
-      </categories>
-      <tags>
-        <tag>Musings</tag>
-      </tags>
   </entry>
   <entry>
     <title>全聚德</title>
@@ -1243,6 +913,413 @@ e^{-\alpha x}\dfrac{\sin x}{x}, &amp; x\ne 0,
       </categories>
   </entry>
   <entry>
+    <title>你好，世界</title>
+    <url>/2026/09/29/hello-world/</url>
+    <content><![CDATA[<h2 id="为什么要有这个博客">为什么要有这个博客</h2>
+<p>想法这种东西，放在脑子里会慢慢蒸发。写下来，它才真正属于你。</p>
+<p>所以有了这里。不为流量，不为更新频率，只为一个能长期存放和检索自己想法的地方。</p>
+<h2 id="以后会写什么">以后会写什么</h2>
+<p>大致三类：</p>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>技术笔记</strong></td>
+<td>踩过的坑、读过的源码、想明白的原理</td>
+</tr>
+<tr>
+<td><strong>读书摘要</strong></td>
+<td>读完之后还想再翻一遍的部分</td>
+</tr>
+<tr>
+<td><strong>随笔</strong></td>
+<td>没什么用，但想说</td>
+</tr>
+</tbody>
+</table>
+<h2 id="它是怎么运作的">它是怎么运作的</h2>
+<p>这个站点用 <a href="https://hexo.io/">Hexo</a> 生成，主题是 <a href="https://butterfly.js.org/">Butterfly</a>，托管在 GitHub Pages 上。</p>
+<p>发布流程很短：</p>
+<ol>
+<li>把文章交给 AI 助手</li>
+<li>助手写入 Markdown 并运行发布脚本</li>
+<li>GitHub Pages 自动构建，一两分钟后上线</li>
+</ol>
+<p>没有后台，没有数据库，也没有需要维护的服务器。</p>
+<h2 id="开始吧">开始吧</h2>
+<pre class="line-numbers language-text" data-language="text"><code class="language-text">Stay hungry, stay foolish.<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+<p>—— 就用这句话开个头。</p>
+]]></content>
+      <categories>
+        <category>Life</category>
+      </categories>
+      <tags>
+        <tag>Essay</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>大一租房（图片太大传不上来）</title>
+    <url>/2026/10/13/freshman-year-renting/</url>
+    <content><![CDATA[<p>上面这几张图是第一套，洗衣机，床，各种架子和沙发套，桌布都是自己买的，但是洗澡水压太小，找了自来水公司的人和买增压喷头都没用，刚好又在网上看到第二套这个有人出租，所以违约了没要回来押金也搬走了（当时一次性付了一年房租，没住满只退了一部分）</p>
+<p>这是第二套，房间特别大，月租只要900，但是商用水电没有暖气。之前是办公室，没有床。搬过来的时候把洗衣机和床一起搬过来叫货拉拉还花了好几百。但是因为没有暖气，只有开电暖，房间又大，导致晚上睡觉特别冷，洗澡的卫生间也极冷。电暖还花的电费还特别贵，算下来每月水电会花200块（电暖只晚上开的情况下）。租了几个月后在今年4月搬回宿舍住了，洗衣机和床也没办法带走，只有200块卖了，最开始床是700买的洗衣机是800。</p>
+<p>这是上学期开学3月在附近租的，老板把这几个房间都租出去了，相当于合租，都是东大的学生，每个月800，但是房间靠马路晚上很吵，加上不太喜欢合租就走了，只住了2天（只是过来看看合不合适，合适就打算从第二套那里搬出来了，最后不喜欢所以还是接着租了第二套到四月）</p>
+<p>租房的时候什么都要自己干，加上总是碰到大大小小的问题，刚开始还觉得新鲜，一直改造房间，后来就只感觉累。加上我在学校本来也没什么朋友，住的地方还没人说话，太难受感觉要玉玉了，所以就搬回宿舍了，到现在感觉还行</p>
+]]></content>
+      <categories>
+        <category>Life</category>
+      </categories>
+      <tags>
+        <tag>Essay</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>给阿嬷的情书</title>
+    <url>/2026/10/05/letter-to-grandma/</url>
+    <content><![CDATA[<p>非常好看。南枝真有实力，如果我是南枝我肯定选择和那个少爷走了，很真实。幸运咖9.9的拿铁很好喝，很有性价比。本来今天想出去吃北京烤鸭，看中了全聚德，结果竟然美团团购没有单人套餐，评论区又说分量很足，点2人餐肯定吃不完，所以晚上去二食堂吃了肥牛，米饭+素材4块，肥牛14，有点凉了。</p>
+]]></content>
+      <categories>
+        <category>Life</category>
+      </categories>
+      <tags>
+        <tag>Musings</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>常见积分表 · 考研难度</title>
+    <url>/2026/12/23/integral-table/</url>
+    <content><![CDATA[<h2 id="一、基本不定积分（必须熟记）">一、基本不定积分（必须熟记）</h2>
+<table>
+<thead>
+<tr>
+<th>积分</th>
+<th>结果</th>
+<th>条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><eq> \int k\,dx </eq></td>
+<td><eq> kx+C </eq></td>
+<td><eq> k </eq> 为常数</td>
+</tr>
+<tr>
+<td><eq> \int x^{\mu}\,dx </eq></td>
+<td><eq> \dfrac{x^{\mu+1}}{\mu+1}+C </eq></td>
+<td><eq> \mu\ne-1 </eq></td>
+</tr>
+<tr>
+<td><eq> \int \dfrac{dx}{x} </eq></td>
+<td><eq> \ln\lvert x\rvert+C </eq></td>
+<td></td>
+</tr>
+<tr>
+<td><eq> \int a^{x}\,dx </eq></td>
+<td><eq> \dfrac{a^{x}}{\ln a}+C </eq></td>
+<td><eq> a&gt;0,\ a\ne1 </eq></td>
+</tr>
+<tr>
+<td><eq> \int e^{x}\,dx </eq></td>
+<td><eq> e^{x}+C </eq></td>
+<td></td>
+</tr>
+<tr>
+<td><eq> \int \sin x\,dx </eq></td>
+<td><eq> -\cos x+C </eq></td>
+<td></td>
+</tr>
+<tr>
+<td><eq> \int \cos x\,dx </eq></td>
+<td><eq> \sin x+C </eq></td>
+<td></td>
+</tr>
+<tr>
+<td><eq> \int \sec^{2}x\,dx </eq></td>
+<td><eq> \tan x+C </eq></td>
+<td></td>
+</tr>
+<tr>
+<td><eq> \int \csc^{2}x\,dx </eq></td>
+<td><eq> -\cot x+C </eq></td>
+<td></td>
+</tr>
+<tr>
+<td><eq> \int \sec x\tan x\,dx </eq></td>
+<td><eq> \sec x+C </eq></td>
+<td></td>
+</tr>
+<tr>
+<td><eq> \int \csc x\cot x\,dx </eq></td>
+<td><eq> -\csc x+C </eq></td>
+<td></td>
+</tr>
+<tr>
+<td><eq> \int \tan x\,dx </eq></td>
+<td><eq> -\ln\lvert\cos x\rvert+C </eq></td>
+<td></td>
+</tr>
+<tr>
+<td><eq> \int \cot x\,dx </eq></td>
+<td><eq> \ln\lvert\sin x\rvert+C </eq></td>
+<td></td>
+</tr>
+<tr>
+<td><eq> \int \sec x\,dx </eq></td>
+<td><eq> \ln\lvert\sec x+\tan x\rvert+C </eq></td>
+<td></td>
+</tr>
+<tr>
+<td><eq> \int \csc x\,dx </eq></td>
+<td><eq> \ln\lvert\csc x-\cot x\rvert+C </eq></td>
+<td></td>
+</tr>
+<tr>
+<td><eq> \int \dfrac{dx}{a^{2}+x^{2}} </eq></td>
+<td><eq> \dfrac{1}{a}\arctan\dfrac{x}{a}+C </eq></td>
+<td><eq> a&gt;0 </eq></td>
+</tr>
+<tr>
+<td><eq> \int \dfrac{dx}{x^{2}-a^{2}} </eq></td>
+<td><eq> \dfrac{1}{2a}\ln\left\lvert\dfrac{x-a}{x+a}\right\rvert+C </eq></td>
+<td><eq> a&gt;0 </eq></td>
+</tr>
+<tr>
+<td><eq> \int \dfrac{dx}{a^{2}-x^{2}} </eq></td>
+<td><eq> \dfrac{1}{2a}\ln\left\lvert\dfrac{a+x}{a-x}\right\rvert+C </eq></td>
+<td><eq> a&gt;0 </eq></td>
+</tr>
+<tr>
+<td><eq> \int \dfrac{dx}{\sqrt{a^{2}-x^{2}}} </eq></td>
+<td><eq> \arcsin\dfrac{x}{a}+C </eq></td>
+<td><eq> a&gt;0 </eq></td>
+</tr>
+<tr>
+<td><eq> \int \dfrac{dx}{\sqrt{x^{2}\pm a^{2}}} </eq></td>
+<td><eq> \ln\left\lvert x+\sqrt{x^{2}\pm a^{2}}\right\rvert+C </eq></td>
+<td></td>
+</tr>
+<tr>
+<td><eq> \int \sqrt{a^{2}-x^{2}}\,dx </eq></td>
+<td><eq> \dfrac{x}{2}\sqrt{a^{2}-x^{2}}+\dfrac{a^{2}}{2}\arcsin\dfrac{x}{a}+C </eq></td>
+<td><eq> a&gt;0 </eq></td>
+</tr>
+<tr>
+<td><eq> \int \sqrt{x^{2}\pm a^{2}}\,dx </eq></td>
+<td><eq> \dfrac{x}{2}\sqrt{x^{2}\pm a^{2}}\pm\dfrac{a^{2}}{2}\ln\left\lvert x+\sqrt{x^{2}\pm a^{2}}\right\rvert+C </eq></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="二、分部积分常用结果">二、分部积分常用结果</h2>
+<table>
+<thead>
+<tr>
+<th>积分</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><eq> \int x e^{ax}\,dx </eq></td>
+<td><eq> e^{ax}\left(\dfrac{x}{a}-\dfrac{1}{a^{2}}\right)+C </eq></td>
+</tr>
+<tr>
+<td><eq> \int x^{2}e^{ax}\,dx </eq></td>
+<td><eq> e^{ax}\left(\dfrac{x^{2}}{a}-\dfrac{2x}{a^{2}}+\dfrac{2}{a^{3}}\right)+C </eq></td>
+</tr>
+<tr>
+<td><eq> \int x\sin x\,dx </eq></td>
+<td><eq> -x\cos x+\sin x+C </eq></td>
+</tr>
+<tr>
+<td><eq> \int x\cos x\,dx </eq></td>
+<td><eq> x\sin x+\cos x+C </eq></td>
+</tr>
+<tr>
+<td><eq> \int \ln x\,dx </eq></td>
+<td><eq> x\ln x-x+C </eq></td>
+</tr>
+<tr>
+<td><eq> \int x^{m}\ln x\,dx </eq></td>
+<td><eq> \dfrac{x^{m+1}}{m+1}\ln x-\dfrac{x^{m+1}}{(m+1)^{2}}+C </eq></td>
+</tr>
+<tr>
+<td><eq> \int \arctan x\,dx </eq></td>
+<td><eq> x\arctan x-\dfrac{1}{2}\ln(1+x^{2})+C </eq></td>
+</tr>
+<tr>
+<td><eq> \int \arcsin x\,dx </eq></td>
+<td><eq> x\arcsin x+\sqrt{1-x^{2}}+C </eq></td>
+</tr>
+<tr>
+<td><eq> \int e^{ax}\sin bx\,dx </eq></td>
+<td><eq> \dfrac{e^{ax}(a\sin bx-b\cos bx)}{a^{2}+b^{2}}+C </eq></td>
+</tr>
+<tr>
+<td><eq> \int e^{ax}\cos bx\,dx </eq></td>
+<td><eq> \dfrac{e^{ax}(a\cos bx+b\sin bx)}{a^{2}+b^{2}}+C </eq></td>
+</tr>
+<tr>
+<td><eq> \int \sin(\ln x)\,dx </eq></td>
+<td><eq> \dfrac{x}{2}\left(\sin\ln x-\cos\ln x\right)+C </eq></td>
+</tr>
+<tr>
+<td><eq> \int \cos(\ln x)\,dx </eq></td>
+<td><eq> \dfrac{x}{2}\left(\sin\ln x+\cos\ln x\right)+C </eq></td>
+</tr>
+</tbody>
+</table>
+<h2 id="三、定积分常用结论">三、定积分常用结论</h2>
+<h3 id="1-对称性与区间再现">1. 对称性与区间再现</h3>
+<section><eqn> \int_{-a}^{a}f(x)\,\mathrm{d}x=
+\begin{cases}
+0, &amp; f\ \text{为奇函数},\\[1mm]
+2\displaystyle\int_0^{a}f(x)\,\mathrm{d}x, &amp; f\ \text{为偶函数},
+\end{cases} </eqn></section><section><eqn> \int_a^{b}f(x)\,\mathrm{d}x=\int_a^{b}f(a+b-x)\,\mathrm{d}x </eqn></section><section><eqn> \int_0^{\pi}x f(\sin x)\,\mathrm{d}x=\frac{\pi}{2}\int_0^{\pi}f(\sin x)\,\mathrm{d}x </eqn></section><section><eqn> \int_0^{\pi/2}f(\sin x)\,\mathrm{d}x=\int_0^{\pi/2}f(\cos x)\,\mathrm{d}x </eqn></section><h3 id="2-Wallis-公式">2. Wallis 公式</h3>
+<section><eqn> \int_0^{\pi/2}\sin^{n}x\,\mathrm{d}x=\int_0^{\pi/2}\cos^{n}x\,\mathrm{d}x=
+\begin{cases}
+\dfrac{(n-1)!!}{n!!}\cdot\dfrac{\pi}{2}, &amp; n\ \text{为偶数},\\[2mm]
+\dfrac{(n-1)!!}{n!!}, &amp; n\ \text{为奇数}.
+\end{cases} </eqn></section><h3 id="3-常见定积分值">3. 常见定积分值</h3>
+<table>
+<thead>
+<tr>
+<th>积分</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><eq> \int_0^{\pi/2}\ln\sin x\,\mathrm{d}x </eq></td>
+<td><eq> -\dfrac{\pi}{2}\ln 2 </eq></td>
+</tr>
+<tr>
+<td><eq> \int_0^{1}\ln x\,\mathrm{d}x </eq></td>
+<td><eq> -1 </eq></td>
+</tr>
+<tr>
+<td><eq> \int_0^{1}x^{m}(1-x)^{n}\,\mathrm{d}x </eq></td>
+<td><eq> \dfrac{m!\,n!}{(m+n+1)!} </eq></td>
+</tr>
+<tr>
+<td><eq> \int_0^{\pi}\dfrac{x\sin x}{1+\cos^{2}x}\,\mathrm{d}x </eq></td>
+<td><eq> \dfrac{\pi^{2}}{4} </eq></td>
+</tr>
+<tr>
+<td><eq> \int_0^{1}\dfrac{\ln x}{1-x}\,\mathrm{d}x </eq></td>
+<td><eq> -\dfrac{\pi^{2}}{6} </eq></td>
+</tr>
+<tr>
+<td><eq> \int_0^{+\infty}x^{n}e^{-x}\,\mathrm{d}x </eq></td>
+<td><eq> n! </eq></td>
+</tr>
+<tr>
+<td><eq> \int_0^{+\infty}e^{-x^{2}}\,\mathrm{d}x </eq></td>
+<td><eq> \dfrac{\sqrt{\pi}}{2} </eq></td>
+</tr>
+<tr>
+<td><eq> \int_0^{+\infty}\dfrac{\sin x}{x}\,\mathrm{d}x </eq></td>
+<td><eq> \dfrac{\pi}{2} </eq></td>
+</tr>
+</tbody>
+</table>
+<h3 id="4-递推型">4. 递推型</h3>
+<section><eqn> \int\frac{\mathrm{d}x}{(x^{2}+a^{2})^{n}}
+=\frac{x}{2(n-1)a^{2}(x^{2}+a^{2})^{n-1}}
++\frac{2n-3}{2(n-1)a^{2}}\int\frac{\mathrm{d}x}{(x^{2}+a^{2})^{n-1}} </eqn></section><h2 id="四、常用欧拉积分">四、常用欧拉积分</h2>
+<section><eqn> \Gamma(x)=\int_0^{+\infty}t^{x-1}e^{-t}\,\mathrm{d}t,\qquad
+B(x,y)=\int_0^{1}t^{x-1}(1-t)^{y-1}\,\mathrm{d}t </eqn></section><table>
+<thead>
+<tr>
+<th>结论</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><eq> \Gamma(n+1) </eq></td>
+<td><eq> n! </eq></td>
+</tr>
+<tr>
+<td><eq> \Gamma\left(\dfrac{1}{2}\right) </eq></td>
+<td><eq> \sqrt{\pi} </eq></td>
+</tr>
+<tr>
+<td><eq> \Gamma(x+1) </eq></td>
+<td><eq> x\Gamma(x) </eq></td>
+</tr>
+<tr>
+<td><eq> \Gamma(x)\Gamma(1-x) </eq></td>
+<td><eq> \dfrac{\pi}{\sin\pi x} </eq></td>
+</tr>
+<tr>
+<td><eq> B(x,y) </eq></td>
+<td><eq> \dfrac{\Gamma(x)\Gamma(y)}{\Gamma(x+y)} </eq></td>
+</tr>
+</tbody>
+</table>
+<h2 id="五、技巧清单">五、技巧清单</h2>
+<table>
+<thead>
+<tr>
+<th>被积函数类型</th>
+<th>处理办法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>有理函数 <eq> \dfrac{P(x)}{Q(x)} </eq></td>
+<td>部分分式分解</td>
+</tr>
+<tr>
+<td>三角有理式 <eq> R(\sin x,\cos x) </eq></td>
+<td>万能代换 <eq> t=\tan\dfrac{x}{2} </eq>；或 <eq> \sin x,\cos x </eq> 同时变号时用 <eq> t=\tan x </eq></td>
+</tr>
+<tr>
+<td><eq> \sin x,\cos x </eq> 的整数幂</td>
+<td>奇次幂拆出一个凑微分；偶次幂降幂</td>
+</tr>
+<tr>
+<td>含 <eq> \sqrt{a^{2}-x^{2}} </eq></td>
+<td>令 <eq> x=a\sin t </eq></td>
+</tr>
+<tr>
+<td>含 <eq> \sqrt{x^{2}+a^{2}} </eq></td>
+<td>令 <eq> x=a\tan t </eq></td>
+</tr>
+<tr>
+<td>含 <eq> \sqrt{x^{2}-a^{2}} </eq></td>
+<td>令 <eq> x=a\sec t </eq></td>
+</tr>
+<tr>
+<td>含 <eq> \sqrt[n]{ax+b} </eq></td>
+<td>令 <eq> \sqrt[n]{ax+b}=t </eq>（一次根式）</td>
+</tr>
+<tr>
+<td>含 <eq> \ln x </eq>、<eq> \arctan x </eq>、<eq> \arcsin x </eq></td>
+<td>分部积分时<strong>留作 <eq> u </eq></strong></td>
+</tr>
+<tr>
+<td>含 <eq> e^{x} </eq>、<eq> \sin x </eq>、<eq> \cos x </eq></td>
+<td>分部积分时<strong>凑进 <eq> \mathrm{d}v </eq></strong></td>
+</tr>
+<tr>
+<td>定积分算不出原函数</td>
+<td>考虑<strong>对称性</strong>、<strong>区间再现</strong>、<strong>周期性</strong></td>
+</tr>
+</tbody>
+</table>
+]]></content>
+      <categories>
+        <category>Mathematics</category>
+        <category>数学分析</category>
+      </categories>
+  </entry>
+  <entry>
     <title>有人从秦皇岛来了</title>
     <url>/2026/10/03/someone-from-qinhuangdao/</url>
     <content><![CDATA[<p>昨天有人从秦皇岛校区来了，也是数学系的，带着他的室友。他们那的宿舍竟然还有校外的，他们那届数学系就住在校外的宿舍里。那个宿舍有四人寝有六人寝而且都是带着独立卫浴的。有个宿舍楼没有空调而且修成了回字形，夏天热死，学校还只给每人发个小风扇，为啥不安空调呢，不过倒是暖气全覆盖。秦皇岛校区从南门一眼望过去就能望到头，只有一座靠学校外部的高楼，学校里的路还很窄，他室友说有次差点被别人的自行车撞了。他说秦皇岛比沈阳差多了，他们那的食堂也差，很羡慕这，唯一的是食堂里有家蜜雪冰城，不过竟然还没一食堂一楼那个奶茶店便宜，培训食堂的也挺便宜的。</p>
@@ -1259,15 +1336,268 @@ e^{-\alpha x}\dfrac{\sin x}{x}, &amp; x\ne 0,
       </tags>
   </entry>
   <entry>
-    <title>龙利鱼和甲鱼粥</title>
-    <url>/2026/10/03/basa-and-turtle-congee/</url>
-    <content><![CDATA[<p>二食堂的孜然龙利鱼感觉是深圳蛇口甲鱼粥的下位替代。龙利鱼是配上小米粥，甲鱼粥是配上炸豆腐，都是一个炸的配上粥蘸着吃，且都有味道，不过一个主要在炸的东西上，一个主要在粥上。龙利鱼配小米粥刚开始几口特别好吃，吃饱了后就感觉腻了，而炸豆腐配甲鱼粥就算肚子饱了，嘴巴还是想吃，所以龙利鱼是甲鱼粥的下位替代。但这龙利鱼可能不是真的龙利鱼，毕竟半盘也就不到10块。</p>
-]]></content>
+    <title>数分笔记 · 第十七章 含参变量的积分</title>
+    <url>/2026/12/21/analysis-17-integrals-with-parameters/</url>
+    <content><![CDATA[<p><img src="/img/mindmap/ch17.png" alt="第十七章 含参变量的积分 思维导图"></p>
+<h2 id="含参变量的积分">含参变量的积分</h2>
+<h3 id="定义与定理">定义与定理</h3>
+<p><strong>定义</strong>　设函数 <eq> f(x,y) </eq> 在矩形 <eq> [a,b;c,d] </eq>（即 <eq> a\le x\le b,\ c\le y\le d </eq>）上连续。如果把 <eq> y </eq> 固定为 <eq> [c,d] </eq> 上的一点 <eq> y_0 </eq>，函数 <eq> f(x,y_0) </eq> 就成为一个变量 <eq> x </eq> 的函数了。若这个函数在 <eq> [a,b] </eq> 上可积，则 <eq> \int_a^b f(x,y_0)\,\mathrm{d}x </eq> 就是一个唯一确定的数，这个数当然与 <eq> y_0 </eq> 有关。当 <eq> y </eq> 在 <eq> [c,d] </eq> 上变动时，所得到的积分值一般说来是不同的，记为</p>
+<section><eqn> I(y)=\int_a^b f(x,y)\,\mathrm{d}x, </eqn></section><p>它是 <eq> y </eq> 的函数，定义域为 <eq> [c,d] </eq>。称积分 <eq> \int_a^b f(x,y)\,\mathrm{d}x </eq> 为含参变量的积分，参变量是 <eq> y </eq>。</p>
+<h3 id="例题">例题</h3>
+<p><strong>例 1</strong>　设 <eq> F(y)=\int_y^{y^2}\dfrac{\sin yx}{x}\,\mathrm{d}x </eq>，求 <eq> F&#x27;(y) </eq>。</p>
+<p><strong>解</strong>　容易知道定理 4 的条件是满足的，应用定理 4，有</p>
+<section><eqn> F&#x27;(y)=\int_y^{y^2}\cos yx\,\mathrm{d}x+2y\cdot\frac{\sin y^3}{y^2}-1\cdot\frac{\sin y^2}{y} </eqn></section><section><eqn> =\left.\frac{\sin yx}{y}\right|_y^{y^2}+\frac{2\sin y^3}{y}-\frac{\sin y^2}{y}=\frac{3\sin y^3-2\sin y^2}{y}. </eqn></section><p><strong>例 2</strong>　求 <eq> I(\theta)=\int_0^\pi\ln(1+\theta\cos x)\,\mathrm{d}x </eq>，其中 <eq> |\theta|&lt;1 </eq>。</p>
+<p><strong>解</strong>　利用积分号下求导数来求这个积分。对 <eq> |\theta|&lt;1 </eq> 中任一定值 <eq> \theta </eq>，一定存在 <eq> b </eq>，使 <eq> |\theta|\le b&lt;1 </eq>。这时 <eq> f(x,\theta) </eq> 和 <eq> f_\theta(x,\theta) </eq> 是 <eq> 0\le x\le\pi </eq>，<eq> -b\le\theta\le b </eq> 上的连续函数，利用定理 2，有</p>
+<section><eqn> I&#x27;(\theta)=\int_0^\pi\frac{\cos x}{1+\theta\cos x}\,\mathrm{d}x=\frac{1}{\theta}\int_0^\pi\left(1-\frac{1}{1+\theta\cos x}\right)\mathrm{d}x </eqn></section><section><eqn> =\frac{\pi}{\theta}-\frac{1}{\theta}\int_0^\pi\frac{\mathrm{d}x}{1+\theta\cos x}, </eqn></section><p>对最后一个积分，作代换 <eq> t=\tan\dfrac{x}{2} </eq>，求得一个原函数</p>
+<section><eqn> \int\frac{\mathrm{d}x}{1+\theta\cos x}=\int\frac{\dfrac{2}{1+t^2}\,\mathrm{d}t}{1+\theta\dfrac{1-t^2}{1+t^2}}=\int\frac{2\,\mathrm{d}t}{(1+\theta)+(1-\theta)t^2} </eqn></section><section><eqn> =\frac{2}{\sqrt{1-\theta^2}}\arctan\left(\sqrt{\frac{1-\theta}{1+\theta}}\tan\frac{x}{2}\right), </eqn></section><p>所以</p>
+<section><eqn> I&#x27;(\theta)=\frac{\pi}{\theta}-\frac{2}{\theta\sqrt{1-\theta^2}}\cdot\frac{\pi}{2}=\pi\left(\frac{1}{\theta}-\frac{1}{\theta\sqrt{1-\theta^2}}\right), </eqn></section><p>这个结论对于 <eq> -1&lt;\theta&lt;1 </eq> 中一切 <eq> \theta </eq> 是成立的。</p>
+<p>再对 <eq> \theta </eq> 积分，得</p>
+<section><eqn> I(\theta)=\pi\left(\ln\theta+\ln\frac{1+\sqrt{1-\theta^2}}{\theta}\right)+C=\pi\ln(1+\sqrt{1-\theta^2})+C, </eqn></section><p>现在再来确定常数 <eq> C </eq>。由原来的定义知 <eq> I(0)=0 </eq>，于是由上面的式子得</p>
+<section><eqn> C=-\pi\ln 2=\pi\ln\frac{1}{2}, </eqn></section><p>最后得</p>
+<section><eqn> I(\theta)=\pi\ln\frac{1+\sqrt{1-\theta^2}}{2}. </eqn></section><p><strong>例 3</strong>　求 <eq> I=\int_0^1\dfrac{x^b-x^a}{\ln x}\,\mathrm{d}x </eq>（<eq> a&gt;0,b&gt;0 </eq>）。</p>
+<p><strong>解</strong>　已经知道</p>
+<section><eqn> \int_a^b x^y\,\mathrm{d}y=\frac{x^b-x^a}{\ln x}, </eqn></section><p>所以</p>
+<section><eqn> I=\int_0^1\mathrm{d}x\int_a^b x^y\,\mathrm{d}y, </eqn></section><p>变换积分顺序得（定理 5 的条件是满足的）</p>
+<section><eqn> I=\int_a^b\mathrm{d}y\int_0^1 x^y\,\mathrm{d}x=\int_a^b\frac{1}{1+y}\,\mathrm{d}y=\ln\frac{1+b}{1+a}. </eqn></section>]]></content>
       <categories>
-        <category>Life</category>
+        <category>Mathematics</category>
+        <category>数学分析</category>
       </categories>
-      <tags>
-        <tag>Musings</tag>
-      </tags>
+  </entry>
+  <entry>
+    <title>数分笔记 · 第十二章 傅里叶级数和傅里叶变换</title>
+    <url>/2026/12/21/analysis-12-fourier-series-transform/</url>
+    <content><![CDATA[<p><img src="/img/mindmap/ch12.png" alt="第十二章 傅里叶级数和傅里叶变换 思维导图"></p>
+<h2 id="§1-函数的傅里叶级数展开">§1 函数的傅里叶级数展开</h2>
+<h3 id="定义与定理">定义与定理</h3>
+<p><strong>定义</strong>　设 <eq> c </eq> 是任意实数，<eq> [c,c+2\pi] </eq> 是长度为 <eq> 2\pi </eq> 的区间，由于三角函数 <eq> \cos kx </eq>，<eq> \sin kx </eq> 是周期为 <eq> 2\pi </eq> 的函数，经过简单计算，有</p>
+<section><eqn> \begin{aligned}
+&amp;\int_c^{c+2\pi}\cos kx\,\mathrm{d}x=\int_0^{2\pi}\cos kx\,\mathrm{d}x=0,\\
+&amp;\int_c^{c+2\pi}\sin kx\,\mathrm{d}x=\int_0^{2\pi}\sin kx\,\mathrm{d}x=0,
+\end{aligned}\quad k=1,2,\cdots. \tag{1} </eqn></section><section><eqn> \begin{aligned}
+&amp;\int_c^{c+2\pi}\sin kx\cos lx\,\mathrm{d}x=0,\\
+&amp;\int_c^{c+2\pi}\sin kx\sin lx\,\mathrm{d}x=0,\quad k\ne l;\ k,l=1,2,\cdots,\\
+&amp;\int_c^{c+2\pi}\cos kx\cos lx\,\mathrm{d}x=0,
+\end{aligned} \tag{2} </eqn></section><p>还有</p>
+<section><eqn> \begin{aligned}
+&amp;\int_c^{c+2\pi}\cos^2 kx\,\mathrm{d}x=\int_0^{2\pi}\cos^2 kx\,\mathrm{d}x=\int_0^{2\pi}\frac{1+\cos 2kx}{2}\,\mathrm{d}x=\pi,\\
+&amp;\int_c^{c+2\pi}\sin^2 kx\,\mathrm{d}x=\pi,\quad k=1,2,\cdots,\\
+&amp;\int_c^{c+2\pi}1^2\,\mathrm{d}x=2\pi,
+\end{aligned} \tag{3} </eqn></section><p>现在考察三角函数系</p>
+<section><eqn> \{1,\cos x,\sin x,\cos 2x,\sin 2x,\cdots,\cos nx,\sin nx,\cdots\}, </eqn></section><p>其中每一个函数在长为 <eq> 2\pi </eq> 的区间上定义，其中任何两个不同的函数的乘积沿区间上的积分等于零（见(1),(2)），而每个函数自身平方的积分非零（见(3)）。称这个函数系在长为 <eq> 2\pi </eq> 的区间上具有正交性；以后为确定起见，长度为 <eq> 2\pi </eq> 的区间常取为 <eq> [-\pi,\pi] </eq> 或 <eq> [0,2\pi] </eq>。</p>
+<p><strong>定义</strong>　设周期为 <eq> 2\pi </eq> 的函数 <eq> f(x) </eq> 在区间 <eq> [-\pi,\pi] </eq> 上可积和绝对可积。按欧拉-傅里叶公式</p>
+<section><eqn> a_k=\frac{1}{\pi}\int_{-\pi}^{\pi}f(x)\cos kx\,\mathrm{d}x\quad(k=0,1,2,\cdots), </eqn></section><section><eqn> b_k=\frac{1}{\pi}\int_{-\pi}^{\pi}f(x)\sin kx\,\mathrm{d}x\quad(k=1,2,\cdots) </eqn></section><p>来确定所有的数 <eq> a_k,b_k </eq>，从而作出三角级数</p>
+<section><eqn> \frac{a_0}{2}+\sum_{k=1}^{\infty}(a_k\cos kx+b_k\sin kx), </eqn></section><p>称这级数是 <eq> f(x) </eq> 关于三角函数系 <eq> \{1,\cos x,\sin x,\cdots\} </eq> 的傅里叶级数，而 <eq> a_k,b_k </eq> 称为 <eq> f(x) </eq> 的傅里叶系数，记为</p>
+<section><eqn> f(x)\sim\frac{a_0}{2}+\sum_{k=1}^{\infty}(a_k\cos kx+b_k\sin kx). </eqn></section><p><strong>傅里叶级数的收敛判别法</strong>　设函数 <eq> f(x) </eq> 在 <eq> [-\pi,\pi] </eq> 上可积和绝对可积</p>
+<section><eqn> f(x)\sim\frac{a_0}{2}+\sum_{n=1}^{\infty}(a_n\cos nx+b_n\sin nx). </eqn></section><p>若 <eq> f(x) </eq> 在 <eq> x </eq> 点的左右极限 <eq> f(x-0) </eq> 和 <eq> f(x+0) </eq> 都存在，并且两个广义单侧导数</p>
+<section><eqn> \lim_{\Delta x\to+0}\frac{f(x+\Delta x)-f(x+0)}{\Delta x},\qquad
+\lim_{\Delta x\to-0}\frac{f(x+\Delta x)-f(x-0)}{\Delta x} </eqn></section><p>都存在，则 <eq> f(x) </eq> 的傅里叶级数在 <eq> x </eq> 点收敛。当 <eq> x </eq> 是 <eq> f(x) </eq> 的连续点时它收敛于 <eq> f(x) </eq>，当 <eq> x </eq> 是 <eq> f(x) </eq> 的间断点（一定是第一类间断点）时收敛于 <eq> \dfrac{1}{2}[f(x+0)+f(x-0)] </eq>。</p>
+<p>特别，若 <eq> f(x) </eq> 在 <eq> x </eq> 点可导或两个单侧导数 <eq> f&#x27;_-(x) </eq> 和 <eq> f&#x27;_+(x) </eq> 都存在，则 <eq> f(x) </eq> 的傅里叶级数在 <eq> x </eq> 点收敛于 <eq> f(x) </eq>。</p>
+<p><strong>证明</strong>　如果 <eq> f(x) </eq> 在 <eq> x </eq> 点有有限导数 <eq> f&#x27;(x) </eq>，或是有两个单侧的有限导数</p>
+<section><eqn> f&#x27;_+(x)=\lim_{u\to+0}\frac{f(x+u)-f(x)}{u}, </eqn></section><section><eqn> f&#x27;_-(x)=\lim_{u\to+0}\frac{f(x-u)-f(x)}{-u}, </eqn></section><p>甚至只是有更一般的有限导数</p>
+<section><eqn> \lim_{u\to+0}\frac{f(x+u)-f(x+0)}{u},\qquad
+\lim_{u\to+0}\frac{f(x-u)-f(x-0)}{-u}, </eqn></section><p>那么 <eq> f(x) </eq> 的傅里叶级数在 <eq> x </eq> 点收敛于 <eq> f(x) </eq> 或</p>
+<section><eqn> \frac{f(x+0)+f(x-0)}{2}. </eqn></section><p>因为这时对于函数 <eq> f(x) </eq> 在 <eq> x </eq> 点的 <eq> \alpha=1 </eq> 的利普希茨条件是成立的。</p>
+<p><strong>傅里叶级数的复数形式</strong>　由欧拉公式</p>
+<section><eqn> \cos\theta=\frac{1}{2}\left(\mathrm{e}^{\mathrm{i}\theta}+\mathrm{e}^{-\mathrm{i}\theta}\right), </eqn></section><section><eqn> \sin\theta=\frac{1}{2\mathrm{i}}\left(\mathrm{e}^{\mathrm{i}\theta}-\mathrm{e}^{-\mathrm{i}\theta}\right)=-\frac{\mathrm{i}}{2}\left(\mathrm{e}^{\mathrm{i}\theta}-\mathrm{e}^{-\mathrm{i}\theta}\right), </eqn></section><p>得</p>
+<section><eqn> \begin{aligned}
+&amp;\frac{a_0}{2}+\sum_{n=1}^{\infty}(a_n\cos n\omega t+b_n\sin n\omega t)\\
+&amp;\quad=\frac{a_0}{2}+\sum_{n=1}^{\infty}\left(\frac{a_n-\mathrm{i}b_n}{2}\mathrm{e}^{\mathrm{i}n\omega t}+\frac{a_n+\mathrm{i}b_n}{2}\mathrm{e}^{-\mathrm{i}n\omega t}\right).
+\end{aligned} </eqn></section><p>如果记 <eq> a_0=c_0 </eq>，<eq> a_n-\mathrm{i}b_n=c_n </eq>，<eq> a_n+\mathrm{i}b_n=c_{-n} </eq> <eq> (n=1,2,\cdots) </eq>，那么上面的傅里叶级数就化成一个简洁的形式</p>
+<section><eqn> \frac{1}{2}\sum_{n=-\infty}^{+\infty}c_n\mathrm{e}^{\mathrm{i}n\omega t}, </eqn></section><p>这就是傅里叶级数的复数形式，<eq> c_n </eq> 为复振幅，<eq> c_n </eq> 与 <eq> c_{-n} </eq> 是一对共轭复数。又</p>
+<section><eqn> \begin{aligned}
+c_n&amp;=a_n-\mathrm{i}b_n\\
+&amp;=\frac{2}{T}\int_{-T/2}^{T/2}f(t)\cos n\omega t\,\mathrm{d}t-\mathrm{i}\frac{2}{T}\int_{-T/2}^{T/2}f(t)\sin n\omega t\,\mathrm{d}t\\
+&amp;=\frac{2}{T}\int_{-T/2}^{T/2}f(t)\mathrm{e}^{-\mathrm{i}n\omega t}\,\mathrm{d}t\quad(n=1,2,\cdots),
+\end{aligned} </eqn></section><p>同样可得</p>
+<section><eqn> c_{-n}=a_n+\mathrm{i}b_n=\frac{2}{T}\int_{-T/2}^{T/2}f(t)\mathrm{e}^{\mathrm{i}n\omega t}\,\mathrm{d}t\quad(n=1,2,\cdots), </eqn></section><section><eqn> c_0=a_0=\frac{2}{T}\int_{-T/2}^{T/2}f(t)\,\mathrm{d}t, </eqn></section><p>归结成一个形式，就有</p>
+<section><eqn> c_n=\frac{2}{T}\int_{-T/2}^{T/2}f(t)\mathrm{e}^{-\mathrm{i}n\omega t}\,\mathrm{d}t\qquad\left(\text{其中 }\omega=\frac{2\pi}{T},\ n=0,\pm 1,\pm 2,\cdots\right). </eqn></section><p><strong>定义</strong>　<eq> S_n[f(x)] </eq> 的下列积分表达式都称为狄利克雷积分：</p>
+<section><eqn> S_n[f(x)]=\frac{1}{\pi}\int_{-\pi}^{\pi}f(x+u)\frac{\sin\frac{2n+1}{2}u}{2\sin\frac{u}{2}}\,\mathrm{d}u </eqn></section><section><eqn> =\frac{1}{\pi}\int_0^{\pi}[f(x+u)+f(x-u)]\frac{\sin\frac{2n+1}{2}u}{2\sin\frac{u}{2}}\,\mathrm{d}u. </eqn></section><p>又因为</p>
+<section><eqn> \frac{2}{\pi}\int_0^{\pi}\frac{\sin\frac{2n+1}{2}u}{2\sin\frac{u}{2}}\,\mathrm{d}u=\frac{2}{\pi}\int_0^{\pi}\left(\frac{1}{2}+\sum_{k=1}^{n}\cos ku\right)\mathrm{d}u=1, </eqn></section><p>所以</p>
+<section><eqn> S_n[f(x)]-s=\frac{1}{\pi}\int_0^{\pi}[f(x+u)+f(x-u)-2s]\frac{\sin\frac{2n+1}{2}u}{2\sin\frac{u}{2}}\,\mathrm{d}u. </eqn></section><p><strong>黎曼引理</strong>　设函数 <eq> \psi(u) </eq> 在区间 <eq> [a,b] </eq> 上可积和绝对可积，那么以下的极限式成立</p>
+<section><eqn> \lim_{p\to+\infty}\int_a^b\psi(u)\sin pu\,\mathrm{d}u=0,\qquad
+\lim_{p\to+\infty}\int_a^b\psi(u)\cos pu\,\mathrm{d}u=0. </eqn></section><p><strong>证明</strong>　<eq> 1^\circ </eq> 先设 <eq> \psi(u) </eq> 在 <eq> [a,b] </eq> 上有界可积。注意到对任意区间 <eq> [a,b] </eq>，有</p>
+<section><eqn> \left|\int_a^b\sin pu\,\mathrm{d}u\right|=\left|\frac{-\cos pb+\cos pa}{p}\right|\le\frac{2}{p}. </eqn></section><p>现在把区间 <eq> [a,b] </eq> 分为小区间：<eq> a=u_0&lt;u_1&lt;\cdots&lt;u_n=b </eq>，<eq> \Delta u_i=u_i-u_{i-1} </eq>，<eq> M_i,m_i </eq> 分别是 <eq> \psi(u) </eq> 在 <eq> [u_{i-1},u_i] </eq> 上的上、下确界，<eq> \omega_i=M_i-m_i </eq>，就有</p>
+<section><eqn> \begin{aligned}
+\left|\int_a^b\psi(u)\sin pu\,\mathrm{d}u\right|
+&amp;=\left|\sum_{i=1}^{n}\int_{u_{i-1}}^{u_i}\psi(u)\sin pu\,\mathrm{d}u\right|\\
+&amp;=\left|\sum_{i=1}^{n}\int_{u_{i-1}}^{u_i}[\psi(u)-m_i]\sin pu\,\mathrm{d}u+\sum_{i=1}^{n}\int_{u_{i-1}}^{u_i}m_i\sin pu\,\mathrm{d}u\right|\\
+&amp;\le\sum_{i=1}^{n}\int_{u_{i-1}}^{u_i}|\psi(u)-m_i|\,\mathrm{d}u+\sum_{i=1}^{n}|m_i|\left|\int_{u_{i-1}}^{u_i}\sin pu\,\mathrm{d}u\right|\\
+&amp;\le\sum_{i=1}^{n}\omega_i\Delta u_i+\frac{2}{p}\sum_{i=1}^{n}|m_i|,
+\end{aligned} </eqn></section><p>由于 <eq> \psi(u) </eq> 可积，对于任意正数 <eq> \varepsilon </eq>，存在划分，使</p>
+<section><eqn> \sum_{i=1}^{n}\omega_i\Delta u_i&lt;\frac{\varepsilon}{2}, </eqn></section><p>这时 <eq> \sum\limits_{i=1}^{n}|m_i| </eq> 已定，再取 <eq> p </eq> 充分大 <eq> p\ge p_0 </eq>，可使</p>
+<section><eqn> \frac{2}{p}\sum_{i=1}^{n}|m_i|&lt;\frac{\varepsilon}{2}, </eqn></section><p>因此，只要 <eq> p\ge p_0 </eq>，就有</p>
+<section><eqn> \left|\int_a^b\psi(u)\sin pu\,\mathrm{d}u\right|&lt;\varepsilon, </eqn></section><p>此即</p>
+<section><eqn> \lim_{p\to+\infty}\int_a^b\psi(u)\sin pu\,\mathrm{d}u=0. </eqn></section><p><eq> 2^\circ </eq> 设 <eq> \psi(u) </eq> 是无界且绝对可积的，不妨设只有 <eq> b </eq> 点是奇点。因为 <eq> |\psi(u)| </eq> 可积，所以对 <eq> \varepsilon&gt;0 </eq>，存在 <eq> \eta&gt;0 </eq>，使</p>
+<section><eqn> \int_{b-\eta}^{b}|\psi(u)|\,\mathrm{d}u&lt;\varepsilon, </eqn></section><p>从而</p>
+<section><eqn> \left|\int_a^b\psi(u)\sin pu\,\mathrm{d}u\right|\le\left|\int_a^{b-\eta}\psi(u)\sin pu\,\mathrm{d}u\right|+\left|\int_{b-\eta}^{b}\psi(u)\sin pu\,\mathrm{d}u\right|, </eqn></section><p>右边的第一项根据 <eq> 1^\circ </eq>，当 <eq> p </eq> 充分大，可使它小于 <eq> \varepsilon </eq>；而后一积分的绝对值小于 <eq> \int_{b-\eta}^{b}|\psi(u)|\,\mathrm{d}u&lt;\varepsilon </eq>，所以当 <eq> p </eq> 充分大时</p>
+<section><eqn> \left|\int_a^b\psi(u)\sin pu\,\mathrm{d}u\right|&lt;2\varepsilon, </eqn></section><p>即</p>
+<section><eqn> \lim_{p\to+\infty}\int_a^b\psi(u)\sin pu\,\mathrm{d}u=0. </eqn></section><p>同理可证</p>
+<section><eqn> \lim_{p\to+\infty}\int_a^b\psi(u)\cos pu\,\mathrm{d}u=0. </eqn></section><p><strong>局部性定理</strong>　函数 <eq> f(x) </eq> 的傅里叶级数在 <eq> x </eq> 点的收敛和发散情况，只和 <eq> f(x) </eq> 在这一点 <eq> x </eq> 的充分邻近区域的值有关。</p>
+<p><strong>证明</strong>　将 <eq> S_n[f(x)] </eq> 的积分分成两部分</p>
+<section><eqn> \frac{1}{\pi}\int_0^{\pi}[f(x+u)+f(x-u)]\frac{\sin\frac{2n+1}{2}u}{2\sin\frac{u}{2}}\,\mathrm{d}u=\frac{1}{\pi}\left[\int_0^{\delta}+\int_{\delta}^{\pi}\right], </eqn></section><p>这里 <eq> 0&lt;\delta&lt;\pi </eq>。把第二个积分写为</p>
+<section><eqn> \frac{1}{\pi}\int_{\delta}^{\pi}\frac{f(x+u)+f(x-u)}{2\sin\frac{u}{2}}\cdot\sin\left(n+\frac{1}{2}\right)u\,\mathrm{d}u, </eqn></section><p>积分号下的分式函数是可积和绝对可积的函数 <eq> f(x+u)+f(x-u) </eq> 同有界连续函数 <eq> \dfrac{1}{2\sin\frac{u}{2}} </eq> 的乘积，因此也是可积和绝对可积的。由黎曼引理推知，当 <eq> n\to\infty </eq> 时，这一积分趋于零，所以 <eq> S_n[f(x)] </eq> 的收敛问题就完全决定于积分</p>
+<section><eqn> \frac{1}{\pi}\int_0^{\delta}[f(x+u)+f(x-u)]\frac{\sin\frac{2n+1}{2}u}{2\sin\frac{u}{2}}\,\mathrm{d}u </eqn></section><p>当 <eq> n\to\infty </eq> 的极限情况。但在这积分中只涉及函数 <eq> f(x) </eq> 在区间 <eq> [x-\delta,x+\delta] </eq> 内的值，又 <eq> \delta </eq> 是任意正数，这就证明了结论。</p>
+<p><strong>迪尼定理（迪尼判别法）</strong>　设能取到适当的 <eq> s </eq>，使由函数 <eq> f(x) </eq> 以及 <eq> x </eq> 点所作出的 <eq> \varphi(u)=f(x+u)+f(x-u)-2s </eq> 满足条件：对某正数 <eq> h </eq>，使在 <eq> [0,h] </eq> 上，<eq> \dfrac{\varphi(u)}{u} </eq> 为可积和绝对可积，那么 <eq> f(x) </eq> 的傅里叶级数在 <eq> x </eq> 点收敛于 <eq> s </eq>。</p>
+<p><strong>证明</strong>　因为 <eq> f </eq> 可积和绝对可积，所以</p>
+<section><eqn> \frac{\varphi(u)}{u}=\frac{f(x+u)+f(x-u)-2s}{u} </eqn></section><p>在 <eq> [h,\pi] </eq> 上可积和绝对可积，又由假定 <eq> \dfrac{\varphi(u)}{u} </eq> 在 <eq> [0,h] </eq> 上也是如此。由黎曼引理知道</p>
+<section><eqn> \lim_{n\to+\infty}\frac{1}{\pi}\int_0^{\pi}\frac{\varphi(u)}{u}\sin\frac{2n+1}{2}u\,\mathrm{d}u=0, </eqn></section><p>这表示</p>
+<section><eqn> \lim_{n\to+\infty}S_n[f(x)]=s. </eqn></section><p>通常遇到的函数中，在点 <eq> x </eq> 连续或是有第一类间断的情形是常见的，这时 <eq> f(x+0) </eq> 和 <eq> f(x-0) </eq> 存在，以后只讨论这种函数的收敛性问题，而常假设</p>
+<section><eqn> s=\frac{f(x+0)+f(x-0)}{2} </eqn></section><p>来进行讨论。特别当 <eq> f(x) </eq> 在点 <eq> x </eq> 连续时，取 <eq> s=f(x) </eq>。利用迪尼定理可以得到一些收敛的充分条件。</p>
+<p>对于上面所说的点 <eq> x </eq>，在取了这样的 <eq> s </eq> 以后，可写出</p>
+<section><eqn> \frac{\varphi(u)}{u}=\frac{f(x+u)+f(x-u)-f(x+0)-f(x-0)}{u}=\frac{f(x+u)-f(x+0)}{u}+\frac{f(x-u)-f(x-0)}{u}, </eqn></section><p>显然，如果 <eq> \dfrac{f(x+u)-f(x+0)}{u} </eq> 和 <eq> \dfrac{f(x-u)-f(x-0)}{u} </eq> 在 <eq> [0,h] </eq> 上是可积和绝对可积的，<eq> \dfrac{\varphi(u)}{u} </eq> 就能满足迪尼定理的条件，从而 <eq> f(x) </eq> 的傅里叶级数在 <eq> x </eq> 点收敛于 <eq> \dfrac{f(x+0)+f(x-0)}{2} </eq>。</p>
+<p><strong>利普希茨（Lipschitz）判别法（迪尼判别法的一个推论）</strong>　如果函数 <eq> f(x) </eq> 在 <eq> x </eq> 点连续，并且对于充分小的正数 <eq> u </eq>，在 <eq> x </eq> 点的利普希茨条件</p>
+<section><eqn> |f(x\pm u)-f(x)|&lt;Lu^{\alpha}\quad(0&lt;u\le h) </eqn></section><p>成立，其中 <eq> L,\alpha </eq> 皆是正数，且 <eq> \alpha\le 1 </eq>，那么 <eq> f(x) </eq> 的傅里叶级数在 <eq> x </eq> 点收敛于 <eq> f(x) </eq>。更一般地，如果对于充分小的 <eq> u </eq> 成立，即</p>
+<section><eqn> |f(x\pm u)-f(x\pm 0)|&lt;Lu^{\alpha}, </eqn></section><p><eq> L,\alpha </eq> 同前，那么 <eq> f(x) </eq> 的傅里叶级数在 <eq> x </eq> 点收敛于</p>
+<section><eqn> \frac{f(x+0)+f(x-0)}{2}. </eqn></section><p><strong>证明</strong>　设 <eq> \alpha=1 </eq>，<eq> \dfrac{f(x\pm u)-f(x\pm 0)}{u} </eq> 在 <eq> [0,h] </eq> 上有界可积，所以适合迪尼定理的条件。</p>
+<p>设 <eq> \alpha&lt;1 </eq>，<eq> \left|\dfrac{f(x\pm u)-f(x\pm 0)}{u}\right|\le\dfrac{L}{u^{1-\alpha}} </eq>。因为 <eq> 1-\alpha&lt;1 </eq>，所以 <eq> \dfrac{f(x\pm u)-f(x\pm 0)}{u} </eq> 在 <eq> [0,h] </eq> 上可积和绝对可积，也适合迪尼定理的条件，从而结论成立。</p>
+<p>在本节中，我们将不加证明地介绍傅里叶级数的几个重要性质。</p>
+<p><strong>1. 一致收敛性</strong>　（1）设周期为 <eq> 2\pi </eq> 的可积和绝对可积函数 <eq> f(x) </eq> 在比 <eq> [a,b] </eq> 更宽的区间 <eq> [a-\delta,b+\delta] </eq>（其中 <eq> \delta&gt;0 </eq>）上有有界导数 <eq> f&#x27;(x) </eq>，那么 <eq> f(x) </eq> 的傅里叶级数在区间 <eq> [a,b] </eq> 上一致收敛于 <eq> f(x) </eq>。</p>
+<p>（2）设周期为 <eq> 2\pi </eq> 的可积和绝对可积函数 <eq> f(x) </eq> 在比 <eq> [a,b] </eq> 更宽的区间 <eq> [a-\delta,b+\delta] </eq>（其中 <eq> \delta&gt;0 </eq>）上连续且为分段单调函数，那么 <eq> f(x) </eq> 的傅里叶级数在区间 <eq> [a,b] </eq> 上一致收敛于 <eq> f(x) </eq>。</p>
+<p><strong>2. 傅里叶级数的逐项求积和逐项求导</strong>　设 <eq> f(x) </eq> 是 <eq> [-\pi,\pi] </eq> 上的分段连续函数，它的傅里叶级数是</p>
+<section><eqn> f(x)\sim\frac{a_0}{2}+\sum_{n=1}^{\infty}a_n\cos nx+b_n\sin nx. </eqn></section><p>我们并不假定右端级数的和是 <eq> f(x) </eq>，甚至也不假定它收敛，然而它却可以逐项积分，设 <eq> c </eq> 和 <eq> x </eq> 是 <eq> [-\pi,\pi] </eq> 上任意两点，则有</p>
+<section><eqn> \int_c^x f(t)\,\mathrm{d}t=\frac{a_0}{2}(x-c)+\sum_{n=1}^{\infty}\int_c^x(a_n\cos nt+b_n\sin nt)\,\mathrm{d}t. </eqn></section><p>要留意的是，一般而言傅里叶级数不能逐项求导。</p>
+<p><strong>3. 最佳平方平均逼近</strong>　设 <eq> T_n(x) </eq> 是任意一个 <eq> n </eq> 次三角多项式</p>
+<section><eqn> T_n(x)=\frac{A_0}{2}+\sum_{k=1}^{n}A_k\cos kx+B_k\sin kx, </eqn></section><p>其中 <eq> A_0,A_k,B_k\ (k=1,2,\cdots) </eq> 都是常数。又设 <eq> f(x) </eq> 是 <eq> [-\pi,\pi] </eq> 上可积和平方可积函数，称</p>
+<section><eqn> \delta^2(f,T_n)=\frac{1}{2\pi}\int_{-\pi}^{\pi}(f(x)-T_n(x))^2\,\mathrm{d}x </eqn></section><p>是用三角多项式 <eq> T_n(x) </eq> 在平方平均意义下逼近 <eq> f(x) </eq> 的偏差。我们问：选择怎样的三角多项式能够使这一偏差最小。</p>
+<p>设 <eq> f(x) </eq> 的傅里叶级数是</p>
+<section><eqn> f(x)\sim\frac{a_0}{2}+\sum_{n=1}^{\infty}a_n\cos nx+b_n\sin nx, </eqn></section><p>我们并不假定右端的级数是否收敛以及是否收敛于 <eq> f(x) </eq>，但它的 <eq> n </eq> 次部分和</p>
+<section><eqn> S_n(x)=\frac{a_0}{2}+\sum_{k=1}^{n}a_k\cos kx+b_k\sin kx </eqn></section><p>是 <eq> f(x) </eq> 的最佳平方平均逼近，亦即对任何 <eq> n </eq> 次三角多项式 <eq> T_n(x) </eq>，都有</p>
+<section><eqn> \delta^2(f,S_n)\le\delta^2(f,T_n). </eqn></section><h3 id="例题">例题</h3>
+<p><strong>例 1</strong>　在 <eq> [-\pi,\pi] </eq> 上展开函数 <eq> f(x)=x </eq> 为傅里叶级数。</p>
+<p><strong>解</strong>　在 <eq> [-\pi,\pi] </eq> 上，<eq> x </eq> 是奇函数，所以 <eq> a_k=0 </eq>；</p>
+<section><eqn> \begin{aligned}
+b_k&amp;=\frac{2}{\pi}\int_0^{\pi}x\sin kx\,\mathrm{d}x=\frac{2}{\pi}\left[-\frac{x\cos kx}{k}\Big|_0^{\pi}+\frac{1}{k}\int_0^{\pi}\cos kx\,\mathrm{d}x\right]\\
+&amp;=\frac{(-1)^{k-1}\cdot 2}{k},
+\end{aligned} </eqn></section><p>于是</p>
+<section><eqn> f(x)\sim 2\left(\sin x-\frac{\sin 2x}{2}+\frac{\sin 3x}{3}-\cdots+(-1)^{k-1}\frac{\sin kx}{k}+\cdots\right). </eqn></section><p>右边级数在 <eq> [-\pi,\pi] </eq> 上的收敛情况根据收敛判别法知</p>
+<section><eqn> f(x)\sim 2\sum_{k=1}^{\infty}\frac{(-1)^{k-1}}{k}\sin kx=
+\begin{cases}
+x, &amp; -\pi&lt;x&lt;\pi,\\
+0, &amp; x=\pm\pi,
+\end{cases} </eqn></section><p>而在其他区间上，例如在 <eq> [\pi,3\pi] </eq> 上为</p>
+<section><eqn> 2\sum_{k=1}^{\infty}\frac{(-1)^{k-1}}{k}\sin kx=
+\begin{cases}
+x-2\pi, &amp; \pi&lt;x&lt;3\pi,\\
+0, &amp; x=\pi,3\pi,
+\end{cases} </eqn></section><p>其傅里叶级数的图形如图 12-1 所示。</p>
+<p><strong>例 2</strong>　在 <eq> [-\pi,\pi] </eq> 上展开函数</p>
+<section><eqn> f(x)=\begin{cases}
+c_1, &amp; -\pi&lt;x&lt;0,\\
+c_2, &amp; 0&lt;x&lt;\pi
+\end{cases} </eqn></section><p>为傅里叶级数。</p>
+<p><strong>解</strong></p>
+<section><eqn> a_0=\frac{1}{\pi}\int_{-\pi}^{\pi}f(x)\,\mathrm{d}x=\frac{1}{\pi}\left(\int_{-\pi}^0 c_1\,\mathrm{d}x+\int_0^{\pi}c_2\,\mathrm{d}x\right)=c_1+c_2, </eqn></section><section><eqn> a_k=\frac{1}{\pi}\left(\int_{-\pi}^0 c_1\cos kx\,\mathrm{d}x+\int_0^{\pi}c_2\cos kx\,\mathrm{d}x\right)=0, </eqn></section><section><eqn> \begin{aligned}
+b_k&amp;=\frac{1}{\pi}\left(\int_{-\pi}^0 c_1\sin kx\,\mathrm{d}x+\int_0^{\pi}c_2\sin kx\,\mathrm{d}x\right)\\
+&amp;=\frac{(-1)^k-1}{\pi k}(c_1-c_2)=
+\begin{cases}
+0, &amp; k\text{ 为偶数},\\
+\dfrac{2(c_2-c_1)}{\pi k}, &amp; k\text{ 为奇数},
+\end{cases}
+\end{aligned} </eqn></section><p>所以</p>
+<section><eqn> \begin{aligned}
+f(x)&amp;\sim\frac{c_1+c_2}{2}+\frac{2(c_2-c_1)}{\pi}\left[\sin x+\frac{\sin 3x}{3}+\cdots+\frac{\sin(2k+1)x}{2k+1}+\cdots\right]\\
+&amp;=\begin{cases}
+c_1, &amp; -\pi&lt;x&lt;0,\\
+c_2, &amp; 0&lt;x&lt;\pi,\\
+\dfrac{c_1+c_2}{2}, &amp; x=0,\pm\pi.
+\end{cases}
+\end{aligned} </eqn></section><p><strong>例 3</strong>　在 <eq> [0,2\pi] </eq> 上展开 <eq> f(x)=x </eq> 为傅里叶级数。</p>
+<p><strong>解</strong></p>
+<section><eqn> a_0=\frac{1}{\pi}\int_0^{2\pi}x\,\mathrm{d}x=2\pi, </eqn></section><section><eqn> a_k=\frac{1}{\pi}\int_0^{2\pi}x\cos kx\,\mathrm{d}x=\frac{1}{k\pi}x\sin kx\Big|_0^{2\pi}-\frac{1}{k\pi}\int_0^{2\pi}\sin kx\,\mathrm{d}x=0, </eqn></section><section><eqn> b_k=\frac{1}{\pi}\int_0^{2\pi}x\sin kx\,\mathrm{d}x=-\frac{2}{k}, </eqn></section><section><eqn> \begin{aligned}
+f(x)&amp;\sim\pi-2\left(\sin x+\frac{\sin 2x}{2}+\cdots+\frac{\sin kx}{k}+\cdots\right)\\
+&amp;=\begin{cases}
+x, &amp; 0&lt;x&lt;2\pi,\\
+\pi, &amp; x=0,2\pi,
+\end{cases}
+\end{aligned} </eqn></section><p>从此得到</p>
+<section><eqn> \frac{\pi-x}{2}=\sin x+\frac{\sin 2x}{2}+\cdots+\frac{\sin kx}{k}+\cdots\quad(0&lt;x&lt;2\pi). </eqn></section><p>其傅里叶级数的图形如图 12-2 所示。</p>
+<p><strong>例 4</strong>　将 <eq> f(x)=x </eq> 在 <eq> [0,\pi] </eq> 上展开为余弦级数。</p>
+<p><strong>解</strong>　这一函数只在 <eq> [0,\pi] </eq> 上有定义，因此需要把它延拓为整个实轴上有定义的周期函数，再根据题意，还必须把它延拓为偶函数。图 12-3 是根据上述要求画出的延拓后的函数图形。</p>
+<section><eqn> a_0=\frac{2}{\pi}\int_0^{\pi}x\,\mathrm{d}x=\pi, </eqn></section><section><eqn> \begin{aligned}
+a_k&amp;=\frac{2}{\pi}\int_0^{\pi}x\cos kx\,\mathrm{d}x\\
+&amp;=\frac{2}{k^2\pi}\left[(-1)^k-1\right]=
+\begin{cases}
+0, &amp; k\text{ 为偶数},\\
+-\dfrac{4}{\pi k^2}, &amp; k\text{ 为奇数},
+\end{cases}
+\end{aligned} </eqn></section><section><eqn> b_k=0\quad(\text{因为延拓后的函数为偶函数}), </eqn></section><p>故有</p>
+<section><eqn> x=\frac{\pi}{2}-\frac{4}{\pi}\left(\cos x+\frac{\cos 3x}{3^2}+\cdots+\frac{\cos(2k-1)x}{(2k-1)^2}+\cdots\right)\quad(0\le x\le\pi), </eqn></section><p>在 <eq> [-\pi,0] </eq> 上，右边的级数之和为 <eq> -x </eq>。</p>
+<p><strong>例 5</strong>　将以下函数展开为正弦级数</p>
+<section><eqn> f(x)=\begin{cases}
+\sin\dfrac{\pi x}{l}, &amp; 0&lt;x&lt;\dfrac{l}{2},\\[2mm]
+0, &amp; \dfrac{l}{2}&lt;x&lt;l.
+\end{cases} </eqn></section><p><strong>解</strong>　与例 4 相仿，必须先将 <eq> f(x) </eq> 作奇函数延拓，延拓后得</p>
+<section><eqn> a_k=0\quad(k=0,1,2,\cdots), </eqn></section><section><eqn> b_1=\frac{2}{l}\int_0^{l/2}\sin^2\frac{\pi x}{l}\,\mathrm{d}x=\frac{2}{\pi}\int_0^{\pi/2}\sin^2 t\,\mathrm{d}t=\frac{1}{2}, </eqn></section><section><eqn> \begin{aligned}
+b_k&amp;=\frac{2}{l}\int_0^{l/2}\sin\frac{\pi x}{l}\sin\frac{k\pi x}{l}\,\mathrm{d}x\\
+&amp;=\begin{cases}
+0, &amp; k&gt;1,\ k\text{ 为奇数},\\
+-\dfrac{(-1)^{\frac{k}{2}}2k}{\pi(k^2-1)}, &amp; k\text{ 为偶数},
+\end{cases}
+\end{aligned} </eqn></section><section><eqn> \begin{aligned}
+f(x)&amp;\sim\frac{1}{2}\sin\frac{\pi x}{l}-\frac{4}{\pi}\sum_{n=1}^{\infty}\frac{(-1)^n n}{4n^2-1}\sin\frac{2n\pi x}{l}\\
+&amp;=\begin{cases}
+\sin\dfrac{\pi x}{l}, &amp; 0&lt;x&lt;\dfrac{l}{2},\\[2mm]
+0, &amp; \dfrac{l}{2}&lt;x&lt;l,\\[2mm]
+\dfrac{1}{2}, &amp; x=\dfrac{l}{2},\\[2mm]
+0, &amp; x=0,l.
+\end{cases}
+\end{aligned} </eqn></section><p>其傅里叶级数的图形如图 12-4 所示。</p>
+<h2 id="§2-傅里叶变换">§2 傅里叶变换</h2>
+<h3 id="定义与定理-2">定义与定理</h3>
+<p><strong>定义</strong>　称</p>
+<section><eqn> \int_{-\infty}^{+\infty}f(x)\mathrm{e}^{-\mathrm{i}\omega x}\,\mathrm{d}x </eqn></section><p>是 <eq> f(x) </eq> 的傅里叶变换，并把它记为 <eq> F(f) </eq> 或 <eq> \hat f(\omega) </eq>。即</p>
+<section><eqn> F(f)=\hat f(\omega)=\int_{-\infty}^{+\infty}f(x)\mathrm{e}^{-\mathrm{i}\omega x}\,\mathrm{d}x. </eqn></section><p>由 <eq> f(x) </eq> 的绝对可积性以及 <eq> |\mathrm{e}^{-\mathrm{i}\omega x}|=1 </eq>，可以证明（见习题 1,2）：</p>
+<p>（1）<eq> \hat f(\omega) </eq> 是 <eq> \omega\in(-\infty,+\infty) </eq> 内的连续函数；</p>
+<p>（2）黎曼引理：<eq> \lim\limits_{\omega\to\infty}\hat f(\omega)=0 </eq>。</p>
+<p>并称</p>
+<section><eqn> f(x)=\frac{1}{2\pi}\int_{-\infty}^{+\infty}\hat f(\omega)\mathrm{e}^{\mathrm{i}\omega x}\,\mathrm{d}\omega </eqn></section><p>是 <eq> \hat f(\omega) </eq> 的傅里叶逆变换，又称</p>
+<section><eqn> f(x)=\frac{1}{2\pi}\int_{-\infty}^{+\infty}\left[\int_{-\infty}^{+\infty}f(x)\mathrm{e}^{-\mathrm{i}\omega x}\,\mathrm{d}x\right]\mathrm{e}^{\mathrm{i}\omega x}\,\mathrm{d}x </eqn></section><p>是 <eq> f(x) </eq> 的傅里叶积分公式。</p>
+<p><strong>傅里叶积分的三角形式</strong></p>
+<section><eqn> \begin{aligned}
+f(x)&amp;=\frac{1}{2\pi}\int_{-\infty}^{+\infty}\left[\int_{-\infty}^{+\infty}f(\tau)\mathrm{e}^{-\mathrm{i}\omega\tau}\,\mathrm{d}\tau\right]\mathrm{e}^{\mathrm{i}\omega x}\,\mathrm{d}\omega\\
+&amp;=\frac{1}{2\pi}\int_{-\infty}^{+\infty}\left[\int_{-\infty}^{+\infty}f(\tau)\mathrm{e}^{\mathrm{i}\omega(x-\tau)}\,\mathrm{d}\tau\right]\mathrm{d}\omega\\
+&amp;=\frac{1}{2\pi}\int_{-\infty}^{+\infty}\left[\int_{-\infty}^{+\infty}f(\tau)\cos\omega(x-\tau)\,\mathrm{d}\tau+\mathrm{i}\int_{-\infty}^{+\infty}f(\tau)\sin\omega(x-\tau)\,\mathrm{d}\tau\right]\mathrm{d}\omega,
+\end{aligned} </eqn></section><p>记</p>
+<section><eqn> G(\omega)=\int_{-\infty}^{+\infty}f(\tau)\sin\omega(x-\tau)\,\mathrm{d}\tau, </eqn></section><p>它是一个奇函数，因此 <eq> \int_{-\infty}^{+\infty}G(\omega)\,\mathrm{d}\omega=0 </eq>，于是</p>
+<section><eqn> f(x)=\frac{1}{2\pi}\int_{-\infty}^{+\infty}\left[\int_{-\infty}^{+\infty}f(\tau)\cos\omega(x-\tau)\,\mathrm{d}\tau\right]\mathrm{d}\omega, </eqn></section><p>这就是傅里叶积分的三角形式。或者，由于 <eq> \int_{-\infty}^{+\infty}f(\tau)\cos\omega(x-\tau)\,\mathrm{d}\tau </eq> 是 <eq> \omega </eq> 的偶函数，上述公式又可写为</p>
+<section><eqn> f(x)=\frac{1}{\pi}\int_0^{+\infty}\left[\int_{-\infty}^{+\infty}f(\tau)\cos\omega(x-\tau)\,\mathrm{d}\tau\right]\mathrm{d}\omega. </eqn></section><p><strong>性质 1（线性）</strong>　<eq> F(a_1f_1+a_2f_2)=a_1F(f_1)+a_2F(f_2) </eq>，其中 <eq> a_1,a_2 </eq> 是两个任意给定的常数。</p>
+<p><strong>证明</strong>　根据傅里叶变换的定义，证明是很明显的。</p>
+<p><strong>性质 2（平移）</strong>　对任何函数 <eq> f(x) </eq>，设 <eq> \tau_sf(x)=f(x-s) </eq>（即 <eq> f(x) </eq> 的平移），那么 <eq> F(\tau_sf)=\mathrm{e}^{-\mathrm{i}s\omega}F(f) </eq>。这个性质表明平移后的傅里叶变换等于未作平移的傅里叶变换乘 <eq> \mathrm{e}^{-\mathrm{i}s\omega} </eq>。</p>
+<p><strong>证明</strong></p>
+<section><eqn> \begin{aligned}
+F(\tau_sf)&amp;=\int_{-\infty}^{+\infty}f(x-s)\mathrm{e}^{-\mathrm{i}\omega x}\,\mathrm{d}x=\int_{-\infty}^{+\infty}f(t)\mathrm{e}^{-\mathrm{i}\omega(t+s)}\,\mathrm{d}t\\
+&amp;=\mathrm{e}^{-\mathrm{i}s\omega}\int_{-\infty}^{+\infty}f(t)\mathrm{e}^{-\mathrm{i}\omega t}\,\mathrm{d}t=\mathrm{e}^{-\mathrm{i}s\omega}F(f).
+\end{aligned} </eqn></section><p><strong>性质 3（导数）</strong>　设 <eq> f(x)\to 0\ (x\to\pm\infty) </eq>，则</p>
+<section><eqn> F\left(\frac{\mathrm{d}}{\mathrm{d}x}f\right)=\mathrm{i}\omega F(f)
+\quad\text{或}\quad
+\hat f&#x27;=\mathrm{i}\omega\hat f. </eqn></section><p>这一性质告诉我们，求导运算在傅里叶变换下成为乘积运算。</p>
+<p><strong>证明</strong>　利用分部积分公式，有</p>
+<section><eqn> \begin{aligned}
+\hat f&#x27;(\omega)&amp;=\int_{-\infty}^{+\infty}f&#x27;(x)\mathrm{e}^{-\mathrm{i}\omega x}\,\mathrm{d}x\\
+&amp;=f(x)\mathrm{e}^{-\mathrm{i}\omega x}\Big|_{-\infty}^{+\infty}+\mathrm{i}\omega\int_{-\infty}^{+\infty}f(x)\mathrm{e}^{-\mathrm{i}\omega x}\,\mathrm{d}x\\
+&amp;=\mathrm{i}\omega\hat f(\omega).
+\end{aligned} </eqn></section><h3 id="例题-2">例题</h3>
+<p><strong>例 1</strong>　求单个矩形脉冲</p>
+<section><eqn> f(x)=\begin{cases}
+h, &amp; |x|&lt;\dfrac{\tau}{2},\\[2mm]
+0, &amp; |x|&gt;\dfrac{\tau}{2}
+\end{cases} </eqn></section><p>的傅里叶变换和傅里叶积分公式。</p>
+<p><strong>解</strong></p>
+<section><eqn> \begin{aligned}
+\hat f(\omega)&amp;=\int_{-\infty}^{+\infty}f(x)\mathrm{e}^{-\mathrm{i}\omega x}\,\mathrm{d}x=\int_{-\tau/2}^{\tau/2}h\mathrm{e}^{-\mathrm{i}\omega x}\,\mathrm{d}x\\
+&amp;=\frac{2h}{\omega}\sin\frac{\omega\tau}{2}\quad(\omega\ne 0),
+\end{aligned} </eqn></section><section><eqn> \hat f(0)=\int_{-\infty}^{+\infty}f(x)\,\mathrm{d}x=h\tau. </eqn></section><p>傅里叶积分公式为</p>
+<section><eqn> f(x)=\frac{1}{2\pi}\int_{-\infty}^{+\infty}\frac{2h}{\omega}\sin\frac{\omega\tau}{2}\mathrm{e}^{\mathrm{i}\omega x}\,\mathrm{d}\omega. </eqn></section><p><strong>例 2</strong>　求衰减函数</p>
+<section><eqn> f(x)=\begin{cases}
+\mathrm{e}^{-ax}, &amp; x&gt;0,\\
+0, &amp; x\le 0
+\end{cases} </eqn></section><p>的傅里叶变换。</p>
+<p><strong>解</strong></p>
+<section><eqn> \hat f(\omega)=\int_0^{+\infty}\mathrm{e}^{-ax}\mathrm{e}^{-\mathrm{i}\omega x}\,\mathrm{d}x=\frac{1}{a+\mathrm{i}\omega}. </eqn></section>]]></content>
+      <categories>
+        <category>Mathematics</category>
+        <category>数学分析</category>
+      </categories>
   </entry>
 </search>
