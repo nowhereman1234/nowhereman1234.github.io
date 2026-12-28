@@ -11,6 +11,15 @@
   </url>
   
   <url>
+    <loc>https://nowhereman1234.github.io/2026/12/28/taylor-table/</loc>
+    
+    <lastmod>2026-12-28</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
     <loc>https://nowhereman1234.github.io/2026/12/28/convergence-tests/</loc>
     
     <lastmod>2026-12-28</lastmod>
@@ -209,14 +218,14 @@
 
   
   <url>
-    <loc>https://nowhereman1234.github.io/tags/Musings/</loc>
+    <loc>https://nowhereman1234.github.io/tags/Essay/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://nowhereman1234.github.io/tags/Essay/</loc>
+    <loc>https://nowhereman1234.github.io/tags/Musings/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
